@@ -610,8 +610,35 @@ export function numberFootnotes() {
   });
 }
 
+/* ------------------------------------------------------------------ global figures, on every page */
+/* Sources are linked inline because most pages have no footnote list. */
+function mountGlobalData() {
+  const main = document.getElementById('main');
+  if (!main) return;
+  const link = (id, text) => `<a href="${esc(SRC[id].url)}" target="_blank" rel="noopener noreferrer">${esc(text)}</a>`;
+  const items = [
+    ['589 million', 'adults live with diabetes worldwide, projected to reach 853 million by 2050', 'idf_atlas_2025', 'IDF Atlas, 2024 figures'],
+    ['18.6 million', 'people develop a diabetic foot ulcer each year', 'armstrong_jama_2023', 'JAMA, 2023'],
+    ['6.3%', 'of people with diabetes have a foot ulcer (5.5% in Asia)', 'zhang_2017', 'Annals of Medicine, 2017'],
+    ['80%', 'of diabetes-related lower-limb amputations follow a foot ulcer', 'armstrong_jama_2023', 'JAMA, 2023'],
+  ];
+  const html = `<section class="screen screen--tight" aria-labelledby="global-title">
+    <div class="wrap">
+      <h2 id="global-title" class="label" style="margin-bottom:20px">The global picture</h2>
+      <div class="stats stats--4">${items
+        .map(([v, l, id, src]) => `<div class="stat"><p class="stat__v">${countableUnit(v)}</p><p class="stat__l">${esc(l)}</p><p class="stat__src mono">${link(id, src)}</p></div>`)
+        .join('')}</div>
+      <p class="stat__note">Global market, commercial estimates: smart insoles ${link('vmr_smart_insole', 'US$202.1M in 2025, US$798.2M by 2033')}; diabetic foot ulcer treatment ${link('fbi_dfu', 'US$7.14B in 2025, US$12.46B by 2034')}.</p>
+    </div>
+  </section>`;
+  const sources = main.querySelector('[data-render^="sources"]')?.closest('section');
+  if (sources) sources.insertAdjacentHTML('beforebegin', html);
+  else main.insertAdjacentHTML('beforeend', html);
+}
+
 /** Render every [data-render] slot on the page, then number footnotes. */
 export function renderAll() {
+  mountGlobalData();
   document.querySelectorAll('[data-render]').forEach((el) => {
     const name = el.dataset.render;
     if (name === 'sources' || name === 'sources-all') return;

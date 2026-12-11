@@ -933,6 +933,43 @@ html.js-motion [data-stagger] > * {
     padding-left: 0;
   }
 }
+.stats--4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.stats--4 .stat__v {
+  font-size: clamp(40px, 4.6vw, 64px);
+}
+.stat__src,
+.stat__note {
+  font-size: 12px;
+  color: var(--fg-3);
+}
+.stat__src a,
+.stat__note a {
+  color: inherit;
+  text-underline-offset: 3px;
+}
+.stat__note {
+  margin-top: 20px;
+}
+@media (max-width: 960px) {
+  .stats--4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .stats--4 .stat:nth-child(odd) {
+    border-left: 0;
+    padding-left: 0;
+  }
+}
+@media (max-width: 520px) {
+  .stats--4 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .stats--4 .stat + .stat {
+    border-left: 0;
+    padding-left: 0;
+  }
+}
 .stats--col {
   grid-template-columns: minmax(0, 1fr);
   border: 0;
