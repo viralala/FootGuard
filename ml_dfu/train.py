@@ -129,7 +129,7 @@ def main():
         {"params": net.features[12:].parameters(), "lr": 1e-4},
         {"params": net.classifier.parameters(), "lr": 1e-3},
     ], weight_decay=1e-4)
-    epochs = 12
+    epochs = 6
     sched = torch.optim.lr_scheduler.CosineAnnealingLR(opt, epochs)
     loss_fn = nn.CrossEntropyLoss(label_smoothing=0.05)
 

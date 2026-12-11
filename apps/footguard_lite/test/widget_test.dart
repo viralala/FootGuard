@@ -1,30 +1,20 @@
-// This is a basic Flutter widget test.
-//
-// To perform an interaction with a widget in your test, use the WidgetTester
-// utility in the flutter_test package. For example, you can send tap and scroll
-// gestures. You can also use WidgetTester to find child widgets in the widget
-// tree, read text, and verify that the values of widget properties are correct.
-
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-
-import 'package:footguard_lite/main.dart';
+import 'package:footguard_lite/data.dart';
 
 void main() {
-  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
-    await tester.pumpWidget(const MyApp());
+  Flag f({double score = 0, bool pain = false, bool fever = false, bool pus = false, double heat = 0}) =>
+      triage(score: score, pain: pain, fever: fever, pus: pus, heat: heat);
 
-    // Verify that our counter starts at 0.
-    expect(find.text('0'), findsOneWidget);
-    expect(find.text('1'), findsNothing);
+  test('red-flag symptoms are urgent whatever the photo says', () {
+    expect(f(fever: true), Flag.urgent);
+    expect(f(pus: true), Flag.urgent);
+  });
 
-    // Tap the '+' icon and trigger a frame.
-    await tester.tap(find.byIcon(Icons.add));
-    await tester.pump();
-
-    // Verify that our counter has incremented.
-    expect(find.text('0'), findsNothing);
-    expect(find.text('1'), findsOneWidget);
+  test('model score, pain and heat raise the flag', () {
+    expect(f(), Flag.ok);
+    expect(f(score: 0.5), Flag.check);
+    expect(f(score: 0.9), Flag.urgent);
+    expect(f(pain: true), Flag.check);
+    expect(f(heat: 2.4), Flag.check);
   });
 }

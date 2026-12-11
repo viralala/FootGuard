@@ -1,0 +1,9 @@
+{
+  "dataset": "Kaggle laithjj/diabetic-foot-ulcer-dfu (patches)",
+  "train_images": 685,
+  "test_images": 370,
+  "accuracy": 0.984,
+  "sensitivity": 0.98,
+  "specificity": 0.985,
+  "roc_auc": 1.0
+}

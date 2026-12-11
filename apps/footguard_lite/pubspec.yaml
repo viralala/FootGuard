@@ -1,5 +1,5 @@
 name: footguard_lite
-description: "A new Flutter project."
+description: "FootGuard: on-device foot screening demo (not a medical device)."
 # The following line prevents the package from being accidentally published to
 # pub.dev using `flutter pub publish`. This is preferred for private packages.
 publish_to: 'none' # Remove this line if you wish to publish to pub.dev
@@ -34,11 +34,8 @@ dependencies:
   # The following adds the Cupertino Icons font to your application.
   # Use with the CupertinoIcons class for iOS style icons.
   cupertino_icons: ^1.0.8
-  opencv_dart: ^2.2.2
   image_picker: ^1.2.4
   share_plus: ^13.3.1
-  shared_preferences: ^2.5.6
-  path_provider: ^2.1.6
   camera: ^0.12.2
 
 dev_dependencies:
@@ -62,6 +59,15 @@ flutter:
   # included with your application, so that you can use the icons in
   # the material Icons class.
   uses-material-design: true
+
+  assets:
+    - assets/model/dfu.onnx
+    - assets/samples/
+
+  fonts:
+    - family: Geist
+      fonts:
+        - asset: assets/fonts/Geist.ttf
 
   # To add assets to your application, add an assets section, like this:
   # assets:
@@ -93,3 +99,8 @@ flutter:
   #
   # For details regarding fonts from package dependencies,
   # see https://flutter.dev/to/font-from-package
+
+
+dependency_overrides:
+  # Newer releases need the Android NDK (via package:jni).
+  path_provider_android: 2.2.17

@@ -24,3 +24,5 @@ data/kaggle_dfu/
 ml_dfu/*.pt
 
 .vercel
+release/
+apps/footguard_lite/test/shots/

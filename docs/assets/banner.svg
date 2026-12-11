@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 360" width="1200" height="360" role="img" aria-label="FootGuard 360 AI: catch it before it opens">
+  <style>
+    .h { font-family: Impact, 'Anton', 'Arial Narrow', sans-serif; fill: #faf7f2; }
+    .m { font-family: Consolas, Menlo, monospace; letter-spacing: 3px; }
+    .s { font-family: Georgia, serif; font-style: italic; fill: #faf7f2; }
+    .rise { animation: rise .9s cubic-bezier(.2,.8,.2,1) both; }
+    .d1 { animation-delay: .15s } .d2 { animation-delay: .35s } .d3 { animation-delay: .55s }
+    .pulse { stroke-dasharray: 1400; animation: draw 4s linear infinite; }
+    .glow { animation: glow 2.4s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+    .g2 { animation-delay: .5s } .g3 { animation-delay: 1s } .g4 { animation-delay: 1.5s }
+    .ring { animation: ring 2.4s ease-out infinite; transform-box: fill-box; transform-origin: center; }
+    @keyframes rise { from { opacity: 0; transform: translateY(22px) } to { opacity: 1; transform: none } }
+    @keyframes draw { 0% { stroke-dashoffset: 1400 } 70%, 100% { stroke-dashoffset: 0 } }
+    @keyframes glow { 0%, 100% { opacity: .45; transform: scale(.85) } 50% { opacity: 1; transform: scale(1.15) } }
+    @keyframes ring { from { opacity: .9; transform: scale(.4) } to { opacity: 0; transform: scale(2.2) } }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important } }
+  </style>
+  <defs>
+    <radialGradient id="hot"><stop offset="0" stop-color="#ff7a3d"/><stop offset="1" stop-color="#ff7a3d" stop-opacity="0"/></radialGradient>
+    <radialGradient id="cool"><stop offset="0" stop-color="#6f8dff"/><stop offset="1" stop-color="#6f8dff" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="1200" height="360" rx="24" fill="#191919"/>
+
+  <g class="rise"><text class="m" x="70" y="78" font-size="20" fill="#8aa6ff">DIABETIC-FOOT MONITORING</text></g>
+  <g class="rise d1"><text class="h" x="68" y="172" font-size="92">FOOTGUARD <tspan fill="#3f6ae6">360</tspan> AI</text></g>
+  <g class="rise d2"><text class="s" x="70" y="222" font-size="34">Catch it before it opens.</text></g>
+  <g class="rise d3"><text class="m" x="70" y="262" font-size="16" fill="#b9b4ac">SMART INSOLE · PATIENT APP · DOCTOR PORTAL</text></g>
+
+  <path class="pulse" fill="none" stroke="#3f6ae6" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"
+        d="M70 312 H300 L320 312 334 288 354 338 372 300 386 312 H620 L634 296 650 326 664 312 H830"/>
+
+  <g transform="translate(900 34)">
+    <path fill="#f4efe7" d="M96 20 C150 8 196 40 194 98 C192 146 160 160 158 204 C156 244 172 292 120 300 C70 306 62 262 62 226 C60 176 26 156 24 108 C22 62 52 30 96 20 Z"/>
+    <circle class="glow" cx="66" cy="62" r="34" fill="url(#cool)"/>
+    <circle class="glow g2" cx="148" cy="108" r="36" fill="url(#cool)"/>
+    <circle class="glow g3" cx="106" cy="190" r="34" fill="url(#cool)"/>
+    <circle class="glow g4" cx="114" cy="262" r="38" fill="url(#cool)"/>
+    <circle class="glow" cx="76" cy="112" r="46" fill="url(#hot)"/>
+    <circle class="ring" cx="76" cy="112" r="20" fill="none" stroke="#ff7a3d" stroke-width="3"/>
+    <g fill="#191919"><circle cx="66" cy="62" r="5"/><circle cx="76" cy="112" r="5"/><circle cx="112" cy="104" r="5"/><circle cx="148" cy="108" r="5"/><circle cx="106" cy="190" r="5"/><circle cx="114" cy="262" r="5"/></g>
+  </g>
+</svg>
