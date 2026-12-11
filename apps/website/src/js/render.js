@@ -384,6 +384,32 @@ R.sizing = () => {
     </div></div>`;
 };
 
+/* global scenario: one-time pair sales; every share is an assumption */
+R['sizing-global'] = () => {
+  const rows = [
+    ['TAM', 'US$3.8–7.6 billion', '59–118 million pairs', '10–20% of 589 million adults with diabetes (assumed high-risk share)'],
+    ['SAM', 'US$380–760 million', '5.9–11.8 million pairs', '10% of TAM within reach (assumption)'],
+    ['SOM', 'US$3.8–7.6 million', '59,000–118,000 pairs', '1% of SAM as early share (assumption)'],
+  ];
+  return `<div class="grid grid--3">${rows
+    .map(([k, value, pairs, how], i) =>
+      card(['cobalt', 'plum', 'green'][i], { icon: 'chart', label: k, title: value, body: `${esc(pairs)}. ${esc(how)}${k === 'TAM' ? fn('idf_atlas_2025') : ''}.` })
+    )
+    .join('')}</div>
+  <p class="note" style="margin-top:20px">One-time hardware sales at US$65 a pair (about ₹5,999). A planning scenario, not observed market data.</p>`;
+};
+
+R.cagr = () =>
+  `<div class="stats stats--4">${[
+    ['7.7%', 'Diabetic footwear, global', 'US$13.98bn by 2030 (2025–2030)', 'gvr_footwear'],
+    ['11.9%', 'In-shoe sensors, global', 'US$186M in 2025 to US$570.5M by 2035', 'emergen_inshoe'],
+    ['18.7%', 'Smart insoles, global', 'US$202.1M in 2025 to US$798.2M by 2033; rate worked out from these two values', 'vmr_smart_insole'],
+    ['9.36%', 'Diabetic footwear, India', 'US$40.3M in 2025 to US$90.2M by 2034', 'dmi_india_footwear'],
+  ]
+    .map(([v, l, d, id]) => `<div class="stat"><p class="stat__v">${countable(v)}</p><p class="stat__l">${esc(l)}${fn(id)}</p><p class="stat__src mono">${esc(d)}</p></div>`)
+    .join('')}</div>
+  <p class="note" style="margin-top:20px">Commercial estimates for neighbouring markets, not for FootGuard. Publishers disagree widely on size.</p>`;
+
 R.streams = () =>
   bm.streams
     .map((s, i) =>
