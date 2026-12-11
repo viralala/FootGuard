@@ -22,3 +22,5 @@ Thumbs.db
 # Kaggle data and training checkpoints
 data/kaggle_dfu/
 ml_dfu/*.pt
+
+.vercel

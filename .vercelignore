@@ -1,0 +1,17 @@
+.git
+.vercel
+**/node_modules/**
+**/.venv/**
+**/build/**
+**/dist/**
+**/.dart_tool/**
+**/.pub-cache/**
+**/.pytest_cache/**
+**/__pycache__/**
+**/.gradle/**
+**/.env*
+backend/footguard.db
+backend/models_store/*.joblib
+backend/uploads/**
+data/kaggle_dfu/**
+ml_dfu/*.pt
