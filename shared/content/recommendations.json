@@ -1,0 +1,144 @@
+{
+  "_meta": {
+    "version": "0.1.0-demo",
+    "status": "DRAFT - must be reviewed and approved by the team's clinicians before any real use",
+    "approved_by": null,
+    "approved_on": null,
+    "review_every_months": 6,
+    "note": "The recommendation engine may only show items from this file. It never generates free-text medical advice."
+  },
+  "items": [
+    {
+      "id": "red_flag_seek_care",
+      "kind": "urgent",
+      "triggers": ["red_flag_symptom"],
+      "en": "You reported a sign that needs a clinician today (such as a wound, discharge, spreading redness, swelling with fever, or a black or blue toe). Call your clinic now. If you feel very unwell, call 112.",
+      "hi": "आपने ऐसा लक्षण बताया है जिसे आज ही डॉक्टर को दिखाना ज़रूरी है (जैसे घाव, मवाद, फैलती लालिमा, बुखार के साथ सूजन, या काला/नीला अंगूठा)। अभी अपने क्लिनिक को कॉल करें। बहुत तबीयत खराब लगे तो 112 पर कॉल करें।"
+    },
+    {
+      "id": "glucose_urgent",
+      "kind": "urgent",
+      "triggers": ["glucose_low", "glucose_very_high"],
+      "en": "Your sugar reading is outside the safe range your doctor set. Follow the plan your doctor gave you for this and call your clinic. If you feel faint, confused or very unwell, call 112.",
+      "hi": "आपकी शुगर रीडिंग डॉक्टर द्वारा तय सुरक्षित सीमा से बाहर है। इसके लिए डॉक्टर की दी हुई योजना का पालन करें और क्लिनिक को कॉल करें। चक्कर, उलझन या बहुत तबीयत खराब लगे तो 112 पर कॉल करें।"
+    },
+    {
+      "id": "hotspot_reduce_walking",
+      "kind": "review",
+      "triggers": ["hotspot_2day"],
+      "en": "One area of your {foot} foot ({site}) has been warmer than the same area on the other foot for 2 days. This can be an early sign of inflammation. Cut down walking and standing until your care team reviews it. A visit has been requested for you.",
+      "hi": "आपके {foot} पैर का एक हिस्सा ({site}) 2 दिनों से दूसरे पैर की उसी जगह से ज़्यादा गर्म है। यह सूजन का शुरुआती संकेत हो सकता है। जब तक आपकी केयर टीम इसे न देखे, चलना और खड़े रहना कम करें। आपके लिए विज़िट का अनुरोध भेज दिया गया है।"
+    },
+    {
+      "id": "hotspot_watch",
+      "kind": "watch",
+      "triggers": ["hotspot_1day"],
+      "en": "One area of your {foot} foot ({site}) was warmer than usual today. Look at both feet carefully tonight and rest your feet when you can. We will check again tomorrow.",
+      "hi": "आज आपके {foot} पैर का एक हिस्सा ({site}) सामान्य से ज़्यादा गर्म था। आज रात दोनों पैरों को ध्यान से देखें और जब हो सके पैरों को आराम दें। हम कल फिर जाँच करेंगे।"
+    },
+    {
+      "id": "pressure_offload",
+      "kind": "review",
+      "triggers": ["high_pressure", "ml_pressure_pattern"],
+      "en": "More pressure than usual is going through your {foot} {site}. Wear only your prescribed footwear, and sit down to take weight off this area during the day. Your care team will review your footwear or insole.",
+      "hi": "आपके {foot} पैर के {site} पर सामान्य से ज़्यादा दबाव पड़ रहा है। केवल डॉक्टर द्वारा बताए गए जूते पहनें और दिन में बैठकर इस हिस्से से वज़न हटाएँ। आपकी केयर टीम आपके जूते या इनसोल की जाँच करेगी।"
+    },
+    {
+      "id": "sustained_load_break",
+      "kind": "watch",
+      "triggers": ["sustained_load"],
+      "en": "You stood or rested weight on one spot for a long time today. Sit for 10 minutes and shift your weight off your {foot} {site}.",
+      "hi": "आज आपने लंबे समय तक एक ही जगह पर वज़न डाले रखा। 10 मिनट बैठें और अपने {foot} पैर के {site} से वज़न हटाएँ।"
+    },
+    {
+      "id": "temperature_trend_watch",
+      "kind": "watch",
+      "triggers": ["ml_temperature_pattern"],
+      "en": "Your foot temperature pattern has changed compared with your usual days. Do a careful visual check of both feet, including between the toes and the soles.",
+      "hi": "आपके पैरों के तापमान का पैटर्न आपके सामान्य दिनों से बदला है। दोनों पैरों को ध्यान से देखें, उंगलियों के बीच और तलवों को भी।"
+    },
+    {
+      "id": "activity_change",
+      "kind": "watch",
+      "triggers": ["ml_activity_pattern"],
+      "en": "Your walking today was very different from your usual. If you have a warm or sore spot, rest your feet and tell your care team.",
+      "hi": "आज आपका चलना आपके सामान्य से बहुत अलग था। अगर कोई जगह गर्म या दर्द वाली है, तो पैरों को आराम दें और अपनी केयर टीम को बताएं।"
+    },
+    {
+      "id": "humidity_socks",
+      "kind": "watch",
+      "triggers": ["high_humidity"],
+      "en": "It has been damp inside your shoes. Change into clean, dry cotton socks, and dry your feet well, especially between the toes.",
+      "hi": "आपके जूतों के अंदर नमी रही है। साफ़ और सूखे सूती मोज़े पहनें और पैरों को अच्छी तरह सुखाएँ, खासकर उंगलियों के बीच।"
+    },
+    {
+      "id": "wear_insole",
+      "kind": "insufficient_data",
+      "triggers": ["low_wear", "no_sync"],
+      "en": "We did not get enough readings from your shoes. Wear them for at least {wear_target} hours a day and keep your phone nearby so they can sync.",
+      "hi": "हमें आपके जूतों से पर्याप्त रीडिंग नहीं मिली। उन्हें रोज़ कम से कम {wear_target} घंटे पहनें और फ़ोन पास रखें ताकि डेटा सिंक हो सके।"
+    },
+    {
+      "id": "sensor_unreliable",
+      "kind": "insufficient_data",
+      "triggers": ["sensor_fault"],
+      "en": "Some shoe sensors are not giving reliable readings. Your results today may be incomplete. Please keep doing your daily foot check.",
+      "hi": "जूते के कुछ सेंसर सही रीडिंग नहीं दे रहे हैं। आज के नतीजे अधूरे हो सकते हैं। कृपया रोज़ पैरों की जाँच करते रहें।"
+    },
+    {
+      "id": "symptom_neuropathy_report",
+      "kind": "watch",
+      "triggers": ["symptom_burning", "symptom_discomfort"],
+      "en": "You reported burning, tingling or discomfort. This has been shared with your care team. Do not use hot water, heating pads or hot bottles on your feet.",
+      "hi": "आपने जलन, झनझनाहट या बेचैनी बताई है। यह जानकारी आपकी केयर टीम को भेज दी गई है। पैरों पर गर्म पानी, हीटिंग पैड या गर्म बोतल का इस्तेमाल न करें।"
+    },
+    {
+      "id": "symptom_redness_swelling",
+      "kind": "review",
+      "triggers": ["symptom_redness"],
+      "en": "You reported redness or swelling. Keep weight off that foot and contact your care team today, even if the shoe readings look usual.",
+      "hi": "आपने लालिमा या सूजन बताई है। उस पैर पर वज़न न डालें और आज ही अपनी केयर टीम से संपर्क करें, भले ही जूते की रीडिंग सामान्य लगे।"
+    },
+    {
+      "id": "daily_inspection",
+      "kind": "routine",
+      "triggers": ["always"],
+      "en": "Check both feet today in good light, using a mirror for the soles. Look for cuts, blisters, redness, swelling or colour change.",
+      "hi": "आज अच्छी रोशनी में दोनों पैरों की जाँच करें, तलवों के लिए शीशे का इस्तेमाल करें। कट, छाले, लालिमा, सूजन या रंग में बदलाव देखें।"
+    },
+    {
+      "id": "prescribed_footwear",
+      "kind": "routine",
+      "triggers": ["always"],
+      "en": "Wear your prescribed shoes and clean socks whenever you are on your feet. Never walk barefoot, even at home.",
+      "hi": "जब भी खड़े हों या चलें, डॉक्टर द्वारा बताए गए जूते और साफ़ मोज़े पहनें। घर में भी कभी नंगे पैर न चलें।"
+    },
+    {
+      "id": "moisturise",
+      "kind": "routine",
+      "triggers": ["always"],
+      "en": "Wash and dry your feet well, especially between the toes. Moisturise the heels, but not between the toes.",
+      "hi": "पैरों को धोकर अच्छी तरह सुखाएँ, खासकर उंगलियों के बीच। एड़ियों पर मॉइस्चराइज़र लगाएँ, लेकिन उंगलियों के बीच नहीं।"
+    },
+    {
+      "id": "no_change_disclaimer",
+      "kind": "routine",
+      "triggers": ["no_change"],
+      "en": "No unusual change was found compared with your usual pattern. This is a screening result, not a check-up: it does not mean your feet are healthy. Keep your daily foot check and your clinic visits.",
+      "hi": "आपके सामान्य पैटर्न की तुलना में कोई असामान्य बदलाव नहीं मिला। यह एक स्क्रीनिंग नतीजा है, जाँच नहीं: इसका मतलब यह नहीं कि आपके पैर स्वस्थ हैं। रोज़ पैरों की जाँच और क्लिनिक विज़िट जारी रखें।"
+    }
+  ],
+  "site_names": {
+    "hallux": {"en": "big toe", "hi": "अंगूठा"},
+    "met1": {"en": "ball of the foot (inner)", "hi": "पंजे का अंदरूनी हिस्सा"},
+    "met3": {"en": "ball of the foot (middle)", "hi": "पंजे का बीच का हिस्सा"},
+    "met5": {"en": "ball of the foot (outer)", "hi": "पंजे का बाहरी हिस्सा"},
+    "midfoot": {"en": "middle of the foot", "hi": "तलवे का बीच का हिस्सा"},
+    "heel": {"en": "heel", "hi": "एड़ी"},
+    "forefoot": {"en": "forefoot", "hi": "पंजा"}
+  },
+  "foot_names": {
+    "L": {"en": "left", "hi": "बाएँ"},
+    "R": {"en": "right", "hi": "दाएँ"}
+  }
+}

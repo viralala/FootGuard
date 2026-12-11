@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Research · FootGuard 360 AI (concept demo)</title>
+  <meta name="description" content="The diabetic-foot problem in numbers, what trials say about temperature and pressure monitoring, how a pilot would be judged, and every source. Concept demo, not a medical device." />
+  <meta name="theme-color" content="#191919" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231d4ed8'/%3E%3Cpath d='M10 34h13l5-14 8 26 5-12h13' fill='none' stroke='%23fbf8f3' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <script>(function(d){var s=d.documentElement;s.classList.add('fg-loading');setTimeout(function(){s.classList.remove('fg-loading')},7000);try{var t=localStorage.getItem('fg-theme');if(t)s.dataset.theme=t;if(sessionStorage.getItem('fg-nav')){s.classList.add('is-enter');sessionStorage.removeItem('fg-nav')}}catch(e){}if(!matchMedia('(prefers-reduced-motion: reduce)').matches){s.classList.add('js-motion');setTimeout(function(){if(!window.__fgReady)s.classList.remove('js-motion')},9000)}})(document)</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Geist:wght@400;600&family=Geist+Mono:wght@400;500&family=Newsreader:wght@400&family=Noto+Sans+Devanagari:wght@400;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@800&text=FootGuard&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./src/styles/main.css" />
+</head>
+<body data-page="research">
+  <main id="main">
+<section class="hero hero--page" aria-labelledby="h1">
+      <div class="wrap hero__grid">
+        <div class="hero__copy" data-hero>
+          <p class="label eyebrow">Research</p>
+          <h1 id="h1" class="display hero__title">The problem, <em>in numbers</em></h1>
+          <p class="hero__sub">Every figure links to its source. Where evidence is weak, we say so.</p>
+          <div class="btn-row">
+            <a class="btn" href="#evidence">The evidence</a>
+            <a class="btn btn--ghost" href="#sources">Sources</a>
+          </div>
+        </div>
+        <div class="panel" data-reveal>
+          <div class="stats stats--col" data-render="home-stats"></div>
+        </div>
+      </div>
+    </section>
+
+    <div data-render="problem-screens"></div>
+
+    <section class="screen" id="evidence" aria-labelledby="ev-title">
+      <div class="wrap">
+        <div class="section-head" data-stagger>
+          <p class="label eyebrow">The evidence</p>
+          <h2 id="ev-title" class="display">What trials say</h2>
+        </div>
+        <div class="grid grid--2" data-render="evidence"></div>
+      </div>
+    </section>
+
+    <section class="screen" id="pilot" aria-labelledby="pilot-title">
+      <div class="wrap">
+        <div class="section-head" data-stagger>
+          <p class="label eyebrow">Pilot <span class="badge badge--warn mono" style="margin-left:8px">Proposed</span></p>
+          <h2 id="pilot-title" class="display">How a pilot is judged</h2>
+        </div>
+        <div class="grid grid--3" data-render="metrics"></div>
+      </div>
+    </section>
+
+    <section class="screen" id="sources" aria-labelledby="src-title">
+      <div class="wrap">
+        <div class="section-head" data-stagger>
+          <p class="label eyebrow">Sources</p>
+          <h2 id="src-title" class="display">Where the numbers come from</h2>
+        </div>
+        <ol class="sources sources--cols" data-render="sources-all"></ol>
+        <p style="margin-top:56px"><a class="btn" href="business.html">Next: the business <span class="arr" aria-hidden="true">→</span></a></p>
+      </div>
+    </section>
+  </main>
+  <script type="module" src="./src/js/main.js"></script>
+</body>
+</html>

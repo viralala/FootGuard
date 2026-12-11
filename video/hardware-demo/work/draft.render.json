@@ -1,0 +1,18 @@
+{
+ "comp": "D:\\Study SY\\SSETC Hackthon\\video\\hardware-demo\\comp.html",
+ "fps": 30,
+ "scale": 1,
+ "size": [
+  1920,
+  1080
+ ],
+ "shutter": 180.0,
+ "samples": 5,
+ "workers": 6,
+ "frames": 1659,
+ "still_frames": 241,
+ "cut_frames": 137,
+ "captures": 7572,
+ "seconds": 602.0,
+ "final": false
+}

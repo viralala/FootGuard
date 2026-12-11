@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>How it works · FootGuard 360 AI (concept demo)</title>
+  <meta name="description" content="How FootGuard 360 AI works: SoleSense insole sensors, the bilingual patient app, the doctor portal and the models that compare each day with your own baseline. Concept demo, simulated data." />
+  <meta name="theme-color" content="#191919" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231d4ed8'/%3E%3Cpath d='M10 34h13l5-14 8 26 5-12h13' fill='none' stroke='%23fbf8f3' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <script>(function(d){var s=d.documentElement;s.classList.add('fg-loading');setTimeout(function(){s.classList.remove('fg-loading')},7000);try{var t=localStorage.getItem('fg-theme');if(t)s.dataset.theme=t;if(sessionStorage.getItem('fg-nav')){s.classList.add('is-enter');sessionStorage.removeItem('fg-nav')}}catch(e){}if(!matchMedia('(prefers-reduced-motion: reduce)').matches){s.classList.add('js-motion');setTimeout(function(){if(!window.__fgReady)s.classList.remove('js-motion')},9000)}})(document)</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Geist:wght@400;600&family=Geist+Mono:wght@400;500&family=Newsreader:wght@400&family=Noto+Sans+Devanagari:wght@400;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@800&text=FootGuard&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./src/styles/main.css" />
+</head>
+<body data-page="how-it-works">
+  <main id="main">
+<section class="hero hero--page" aria-labelledby="h1">
+      <div class="wrap">
+        <div class="hero__copy" data-hero style="margin-bottom:clamp(40px,6vw,72px)">
+          <p class="label eyebrow">How it works</p>
+          <h1 id="h1" class="display hero__title">An insole, an app, a doctor and <em>a model that knows you</em></h1>
+        </div>
+        <div class="flow" data-render="flow"></div>
+      </div>
+    </section>
+
+    <section class="screen" id="insole" aria-labelledby="sole-title">
+      <div class="wrap split">
+        <div class="split__text" data-stagger>
+          <p class="label eyebrow">01 · Insole</p>
+          <h2 id="sole-title" class="display">A thermometer and a pressure map in your shoe</h2>
+          <p class="lead">Both feet are compared site by site. A hotter foot is an early warning.<sup class="fn" data-src="lavery_2007"></sup></p>
+          <ul class="checks" data-render="specs"></ul>
+        </div>
+        <figure class="feet-wrap panel" data-reveal>
+          <div data-render="feet"></div>
+          <figcaption class="legend mono"><span><i style="background:var(--fg)"></i>Pressure</span><span><i style="background:transparent;border:1.5px dashed var(--warn)"></i>Temperature</span><span>Simulated · scroll to warm the left forefoot</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="screen" id="ai" aria-labelledby="ai-title">
+      <div class="wrap split split--rev">
+        <div class="split__text" data-stagger>
+          <p class="label eyebrow">02 · The AI</p>
+          <h2 id="ai-title" class="display">Not the average patient. <em style="font-style:normal;color:var(--accent)">Your average.</em></h2>
+          <p class="lead">Each day is compared with your own last 28 days. Fixed clinical rules always win.</p>
+        </div>
+        <figure class="viz panel" data-reveal>
+          <div data-render="chart"></div>
+          <article class="msg msg--alert">
+            <header class="msg__head mono"><span>Ramesh (demo)</span><span>Simulated</span></header>
+            <p class="msg__body">Forefoot ΔT 3.31 °C · usual 0.31 °C. Doctor review requested.</p>
+          </article>
+        </figure>
+      </div>
+    </section>
+
+    <section class="screen" id="app" aria-labelledby="app-title">
+      <div class="wrap">
+        <div class="section-head" data-stagger>
+          <p class="label eyebrow">03 · Patient app</p>
+          <h2 id="app-title" class="display">Built for older eyes</h2>
+          <p class="lead">Large type, English or हिन्दी, read aloud. Try the switch.</p>
+        </div>
+        <div class="phones" data-render="phones" data-reveal></div>
+      </div>
+    </section>
+
+    <section class="screen" id="portal" aria-labelledby="portal-title">
+      <div class="wrap">
+        <div class="section-head" data-stagger>
+          <p class="label eyebrow">04 · Doctor portal</p>
+          <h2 id="portal-title" class="display">Riskiest first</h2>
+        </div>
+        <div data-render="dashboard" data-reveal></div>
+      </div>
+    </section>
+
+    <section class="screen" id="safety" aria-labelledby="safety-title">
+      <div class="wrap">
+        <div class="section-head" data-stagger>
+          <p class="label eyebrow">05 · Safety</p>
+          <h2 id="safety-title" class="display">Screens. Never diagnoses.</h2>
+        </div>
+        <div class="grid grid--2" data-render="safety"></div>
+      </div>
+    </section>
+
+    <section class="screen" aria-labelledby="cta-title">
+      <div class="wrap">
+        <div class="cta-card" data-reveal>
+          <h2 id="cta-title" class="display">See the evidence</h2>
+          <a class="btn" href="research.html">Read the research <span class="arr" aria-hidden="true">→</span></a>
+        </div>
+        <ol class="sources" data-render="sources" style="margin-top:56px"></ol>
+      </div>
+    </section>
+  </main>
+  <script type="module" src="./src/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,198 @@
+{
+  "meta": {
+    "title": "FootGuard 360 AI: research, market and business content",
+    "label": "CONCEPT DEMO – SIMULATED DATA",
+    "compiled": "2026-12-11",
+    "notes": [
+      "Every number links to a source_id in sources[]. Confidence and caveats per number are in docs/08-RESEARCH.md.",
+      "Pricing, unit economics, TAM/SAM/SOM shares and pilot metrics are HYPOTHESES built by the team, not findings.",
+      "FootGuard screens and escalates to a clinician. It does not diagnose, and no clinical performance has been measured."
+    ]
+  },
+  "stats": [
+    { "id": "india_diabetes", "value": "101 million", "label": "Indians living with diabetes", "detail": "11.4% of adults, the national ICMR-INDIAB survey of 113,043 people across 31 states and UTs. A further 15.3% have prediabetes.", "source_id": "icmr_indiab_2023" },
+    { "id": "global_diabetes", "value": "589 million", "label": "adults with diabetes worldwide", "detail": "About 1 in 9 adults aged 20–79 in 2024, projected to reach 853 million by 2050. Three in four live in low- and middle-income countries.", "source_id": "idf_atlas_2025" },
+    { "id": "lifetime_dfu_risk", "value": "19–34%", "label": "lifetime chance of a foot ulcer", "detail": "Between one in five and one in three people with diabetes will develop a diabetic foot ulcer in their lifetime.", "source_id": "armstrong_nejm_2017" },
+    { "id": "recurrence", "value": "~40%", "label": "of healed ulcers come back within a year", "detail": "Recurrence reaches about 65% by five years. Healing an ulcer is not the end of the risk; the foot stays 'in remission'.", "source_id": "armstrong_nejm_2017" },
+    { "id": "amputation_preceded", "value": "80%", "label": "of diabetes-related amputations start with a foot ulcer", "detail": "Catching the ulcer, or the warning signs before it, is where amputations are prevented.", "source_id": "armstrong_jama_2023" },
+    { "id": "mortality", "value": "~30%", "label": "five-year mortality after a diabetic foot ulcer", "detail": "Pooled five-year mortality is 30.5% after a foot ulcer and 56.6% after a major amputation, close to the 31% pooled figure for all reported cancers.", "source_id": "armstrong_jfar_2020" },
+    { "id": "temp_monitoring_rr", "value": "49% lower", "label": "ulcer risk with daily foot-temperature checks", "detail": "Meta-analysis of 5 trials (772 high-risk people): relative risk 0.51 when people checked left–right temperature daily and rested on 'hot spots' above 2.2 °C. Certainty of evidence: low.", "source_id": "golledge_2022" },
+    { "id": "catastrophic_spend", "value": "68.8%", "label": "of foot-ulcer patients faced catastrophic health spending", "detail": "South Indian tertiary-hospital study of 154 patients. Median out-of-pocket cost was ₹29,775 a year.", "source_id": "seshadri_iwj_2024" },
+    { "id": "smartmat_lead", "value": "37 days", "label": "average warning before an ulcer appeared", "detail": "A home temperature mat flagged 97% of plantar ulcers at the 2.22 °C threshold, but with a 57% false-positive rate. Warnings need a clinician to triage them.", "source_id": "frykberg_2017" },
+    { "id": "pressure_insole", "value": "71%", "label": "fewer plantar ulcers with pressure-alert insoles", "detail": "Proof-of-concept randomised trial, 58 completers: ulcer incidence rate ratio 0.29 when wearers got alerts to offload high pressure.", "source_id": "abbott_2019" },
+    { "id": "india_neuropathy", "value": "26.1%", "label": "of people with type 2 diabetes in urban Chennai had neuropathy", "detail": "Population-based CURES study. A 2025 follow-up found about 6 in 10 neuropathy-free people developed it over roughly a decade.", "source_id": "cures55_2008" },
+    { "id": "india_amputations", "value": "~45,000", "label": "legs amputated in India each year (estimate)", "detail": "Health Ministry draft guideline estimate; it notes no recent population data exist and that about 75% are probably preventable.", "source_id": "mohfw_stg_2016" },
+    { "id": "prevention_range", "value": "49–85%", "label": "fewer amputations reported with integrated foot-care teams", "detail": "A range quoted from older single-centre studies. A 2023 review gives odds ratio 0.40 for major amputation with multidisciplinary care.", "source_id": "patel_jvs_2021" }
+  ],
+  "sections": {
+    "problem": [
+      { "headline": "Diabetes is now a 100-million-person problem in India", "detail": "ICMR-INDIAB estimates 101 million people with diabetes and 136 million with prediabetes. IDF counts India second in the world by number of adults with diabetes.", "source_ids": ["icmr_indiab_2023", "idf_india_2024"] },
+      { "headline": "Nerve damage hides the injury", "detail": "Neuropathy removes the pain that would warn of a blister or pressure sore. In urban Chennai, 26.1% of people with type 2 diabetes already had it.", "source_ids": ["cures55_2008", "cures159_2025"] },
+      { "headline": "One in five to one in three will get a foot ulcer", "detail": "The lifetime risk of a diabetic foot ulcer is 19–34%. Worldwide about 18.6 million people develop one each year.", "source_ids": ["armstrong_nejm_2017", "armstrong_jama_2023"] },
+      { "headline": "Ulcers come back", "detail": "About 40% recur within a year of healing and about 65% within five years.", "source_ids": ["armstrong_nejm_2017", "armstrong_jama_2023"] },
+      { "headline": "Most amputations start as an ulcer", "detail": "Foot ulcers precede about 80% of diabetes-related lower-limb amputations. Five-year mortality after a major amputation is 56.6%.", "source_ids": ["armstrong_jama_2023", "armstrong_jfar_2020"] },
+      { "headline": "The bill lands on the family", "detail": "In a South Indian study, 68.8% of foot-ulcer patients faced catastrophic spending, and lost income was the biggest indirect cost. A five-country costing put a complex case ending in amputation at 5.7 years of average Indian income.", "source_ids": ["seshadri_iwj_2024", "cavanagh_2012"] },
+      { "headline": "Asia is not spared", "detail": "A global meta-analysis found foot ulcers in 6.3% of people with diabetes worldwide and 5.5% in Asia.", "source_ids": ["zhang_2017"] },
+      { "headline": "Care rarely reaches the foot in time", "detail": "India's draft national guideline describes late presentation, barefoot walking and few specialist visits as everyday barriers.", "source_ids": ["mohfw_stg_2016"] }
+    ],
+    "evidence": [
+      { "id": "temp_lavery", "headline": "A 2.2 °C difference is an early warning", "detail": "In a 173-person randomised trial, people who checked six foot sites daily and rested when one foot ran more than 2.2 °C hotter had 8.5% ulcers vs 29.3% with standard care.", "strength": "Single RCT, 2007; company-linked authors", "source_ids": ["lavery_2007"] },
+      { "id": "temp_meta", "headline": "Pooled trials agree, with low certainty", "detail": "Five RCTs, 772 high-risk people: relative risk 0.51. The authors rate certainty as low because three trials had high risk of bias.", "strength": "Meta-analysis, GRADE low", "source_ids": ["golledge_2022"] },
+      { "id": "temp_guideline", "headline": "International guidelines say 'consider' it", "detail": "IWGDF 2023 advises considering coaching moderate-to-high-risk people to self-monitor foot skin temperature once a day, and to cut activity and contact the care team if a foot is hot.", "strength": "Guideline, conditional", "source_ids": ["iwgdf_prevention_2023", "iwgdf_practical_2023"] },
+      { "id": "temp_mat", "headline": "Warnings can come weeks early, with false alarms", "detail": "A home temperature mat flagged 97% of plantar ulcers an average of 37 days ahead, with a 57% false-positive rate at 2.22 °C.", "strength": "Prospective cohort, 129 evaluable", "source_ids": ["frykberg_2017"] },
+      { "id": "pressure_insole", "headline": "Pressure alerts can cut recurrence", "detail": "An insole that alerted wearers to sustained high pressure cut plantar ulcer incidence by 71% (rate ratio 0.29) in a proof-of-concept RCT.", "strength": "Small RCT, industry co-funded", "source_ids": ["abbott_2019"] },
+      { "id": "footwear_adherence", "headline": "Offloading works only if it is worn", "detail": "Pressure-improved custom footwear showed no significant benefit overall, but in people who wore it for at least 80% of steps, recurrence fell from 47.8% to 25.7%.", "strength": "RCT, adherence subgroup", "source_ids": ["bus_2013"] },
+      { "id": "multidisciplinary", "headline": "Teams prevent amputations", "detail": "Multidisciplinary care is associated with lower major amputation rates (odds ratio 0.40). Pressure-relieving footwear: RR 0.49 for ulcers.", "strength": "Narrative review of trials and cohorts", "source_ids": ["armstrong_jama_2023"] },
+      { "id": "honest_note", "headline": "What this means for FootGuard", "detail": "The evidence supports temperature asymmetry and pressure offloading as warning signs that a clinician acts on. FootGuard has not been clinically tested. Its numbers come from simulated data, and it does not diagnose.", "strength": "Team statement", "source_ids": [] }
+    ],
+    "market": {
+      "tam": {
+        "headline": "26 million Indians with diabetes and nerve damage",
+        "patients": 26440000,
+        "annual_value_inr_crore": 9487,
+        "arithmetic": "101.3M adults with diabetes × 26.1% neuropathy = 26.44M people. × ₹3,588/yr (₹299/month hypothesis) = ₹9,487 crore/yr.",
+        "source_ids": ["icmr_indiab_2023", "cures55_2008"]
+      },
+      "sam": {
+        "headline": "4.5 million diagnosed patients within reach of partner clinics",
+        "patients": 4520000,
+        "annual_value_inr_crore": 1622,
+        "arithmetic": "26.44M × 57% diagnosed (IDF: 43% undiagnosed) × 30% in urban/peri-urban private-clinic catchment (ASSUMPTION) = 4.52M. × ₹3,588/yr = ₹1,622 crore/yr.",
+        "source_ids": ["idf_india_2024", "icmr_indiab_2017"]
+      },
+      "som": {
+        "headline": "45,000 monitored patients in five years",
+        "patients": 45000,
+        "annual_value_inr_crore": 16.1,
+        "arithmetic": "150 partner clinics × 300 monitored patients = 45,000 (≈1% of SAM). × ₹3,588/yr = ₹16.1 crore ARR (subscription only, excludes hardware).",
+        "source_ids": []
+      },
+      "assumptions": [
+        "Neuropathy share uses the CURES-55 urban Chennai figure (26.1%, 2008). No national Indian pooled estimate was found; real prevalence varies by region and test.",
+        "Diagnosed share uses IDF's 43% undiagnosed for India (2024). ICMR-INDIAB's 15-state paper found 47.3% undiagnosed.",
+        "The 30% clinic-catchment share and the 150-clinic × 300-patient SOM are team assumptions with no external source.",
+        "₹299 per patient per month is a pricing hypothesis (see business model), not a market price.",
+        "Using IDF's 89.8M (2024) instead of ICMR's 101.3M gives a TAM of 23.4M people."
+      ],
+      "reports": [
+        { "name": "Smart insole market, global", "value": "US$202.1M (2025) → US$798.2M (2033)", "publisher": "Verified Market Research", "year": 2025, "note": "Other publishers put 2024 between US$30.7M and US$195M. Treat as indicative.", "source_id": "vmr_smart_insole" },
+        { "name": "Diabetic foot ulcer treatment market, global", "value": "US$7.14B (2025) → US$12.46B (2034)", "publisher": "Fortune Business Insights", "year": 2025, "note": "Commercial estimate; scope differs across publishers (US$5.5–10B for 2024).", "source_id": "fbi_dfu" },
+        { "name": "Diabetic footwear market, India", "value": "US$40.3M (2025) → US$90.2M (2034), 9.36% CAGR", "publisher": "Deep Market Insights", "year": 2025, "note": "Single commercial estimate.", "source_id": "dmi_india_footwear" },
+        { "name": "Diabetes health expenditure, India", "value": "US$9.83B (2024)", "publisher": "IDF Diabetes Atlas, 11th ed.", "year": 2025, "note": "All diabetes care, not foot care alone. Read via secondary reporting of the IDF country page.", "source_id": "idf_india_2024" }
+      ]
+    },
+    "competitors": [
+      { "name": "Podimetrics SmartMat", "region": "USA", "what": "A bath-mat-style thermometric mat the patient stands on daily; nurses review left–right temperature asymmetry remotely.", "evidence": "FDA 510(k) K150557 (2015, Class I); cohort study with 37-day lead time and 57% false positives.", "difference": "FootGuard measures during walking, adds plantar pressure and steps, explains changes against a personal baseline, and speaks Hindi.", "source_ids": ["podimetrics_510k", "frykberg_2017"] },
+      { "name": "Siren Socks", "region": "USA", "what": "Prescription socks with temperature sensors; readings go to a nurse and the doctor through a plug-in hub, no smartphone needed.", "evidence": "Company states coverage by Medicare and other insurers.", "difference": "FootGuard adds pressure and activity, a two-way patient app, IVR for feature phones and an India-first price.", "source_ids": ["siren_site"] },
+      { "name": "Orpyx SI / SurroSense Rx", "region": "Canada / USA", "what": "Sensory insoles that monitor plantar pressure (and temperature) and cue the wearer to offload, via watch or phone.", "evidence": "Listed in FDA GUDID as exempt from premarket submission; 71% ulcer reduction in a proof-of-concept RCT.", "difference": "FootGuard targets a low-cost Indian BOM, adds ΔT hot-spot rules, a doctor dashboard with alert triage, and Hindi voice.", "source_ids": ["orpyx_gudid", "abbott_2019"] },
+      { "name": "Ayati Devices VibraSense", "region": "India", "what": "Handheld clinic screener that measures vibration perception to grade neuropathy risk.", "evidence": "Reported CDSCO-approved; diagnostic-accuracy study in 562 patients.", "difference": "Complementary, not competing: VibraSense screens in clinic once; FootGuard watches the foot every day at home.", "source_ids": ["ayati_biospectrum", "ayati_accuracy_2023"] },
+      { "name": "Diabetic footwear brands (e.g. Dr. Brinsley, pharmacy private labels)", "region": "India", "what": "Off-the-shelf or custom offloading footwear sold through pharmacies, clinics and online.", "evidence": "Market listings and press coverage only.", "difference": "Partners, not rivals: FootGuard insoles can ship inside their footwear and show whether offloading is working.", "source_ids": ["brinsley_tbi"] },
+      { "name": "Manual care: thermometer + foot exam", "region": "Everywhere", "what": "Hand-held infrared thermometer checks and annual foot screening, as in the original trials and IWGDF guidance.", "evidence": "RCT and guideline support (low certainty).", "difference": "FootGuard automates the same 2.2 °C check, logs it, and escalates without relying on daily self-measurement.", "source_ids": ["lavery_2007", "iwgdf_practical_2023"] }
+    ],
+    "differentiators": [
+      { "headline": "Your foot, your baseline", "detail": "ML compares each day with the same patient's last 28 days, so 'unusual for you' is flagged, not 'unusual for everyone'." },
+      { "headline": "Rules first, ML second", "detail": "Published clinical rules (ΔT > 2.2 °C, red-flag symptoms) always fire. ML can add a finding but can never silence one." },
+      { "headline": "Hindi voice and IVR", "detail": "Read-aloud recommendations and an IVR path reach patients who do not read English or own a smartphone." },
+      { "headline": "Doctor in the loop", "detail": "Every alert goes to a clinician dashboard to acknowledge and act on. The app never diagnoses or changes a dose." },
+      { "headline": "Built for an Indian price", "detail": "Off-the-shelf parts (ESP32, FSRs, DS18B20) and a transport-agnostic backend keep hardware cost low." }
+    ],
+    "business_model": {
+      "summary": "B2B2C. Clinics and hospitals pay per monitored patient; patients get the insole by purchase, lease or footwear bundle; government, insurers and CSR fund scale.",
+      "streams": [
+        { "name": "Clinic subscription", "who_pays": "Diabetology, podiatry and endocrine clinics; hospital foot-care units", "what": "Per monitored patient per month: dashboard, alerts, ML, IVR, reports." },
+        { "name": "Insole hardware", "who_pays": "Patient (via clinic) or clinic", "what": "Outright sale, or a monthly lease bundled with the subscription." },
+        { "name": "Footwear bundle", "who_pays": "Diabetic-footwear brands and their customers", "what": "Insole shipped inside offloading footwear; revenue share per pair." },
+        { "name": "Public and insurer programmes", "who_pays": "State NCD programmes, PM-JAY empanelled hospitals, insurers", "what": "Per-enrolled-patient fee for high-risk (IWGDF 2–3) patients, ASHA-assisted onboarding, ABHA-linked records." },
+        { "name": "Pharma and CSR partnerships", "who_pays": "Pharma patient-support programmes, CSR foundations", "what": "Sponsored devices for low-income high-risk patients; anonymised, consented programme reporting only." }
+      ],
+      "pricing_hypotheses": [
+        { "item": "Clinic subscription", "price": "₹199–₹399 per patient per month (base case ₹299)", "rationale": "A year at ₹299 is ₹3,588, about 12% of the ₹29,775 median annual out-of-pocket cost of treating one foot ulcer in a South Indian study.", "status": "HYPOTHESIS – to test with clinics", "source_ids": ["seshadri_iwj_2024"] },
+        { "item": "Insole pair, prototype", "price": "BOM ≈ ₹7,600", "rationale": "2× ESP32 (~₹420 each), 12× FSR402 (~₹350), 6× DS18B20 (~₹100), 2× DHT22 (~₹280), 2× Li-Po + charger (~₹310), wiring/insole/enclosure (~₹800). FSRs are ~55% of cost.", "status": "HYPOTHESIS – indicative Indian hobby-retail prices, not quotes", "source_ids": [] },
+        { "item": "Insole pair, at volume (10k units)", "price": "Target BOM ₹1,500–2,500; sale ₹3,999 or lease ₹149/month", "rationale": "Replace discrete FSRs with a printed piezoresistive sensor sheet, use one MCU module per shoe and a smaller humidity sensor.", "status": "HYPOTHESIS – needs DFM and supplier quotes", "source_ids": [] },
+        { "item": "Government / insurer programme", "price": "₹100–150 per enrolled patient per month", "rationale": "Lower price for volume, with ASHA-led onboarding and IVR instead of a smartphone app.", "status": "HYPOTHESIS", "source_ids": [] }
+      ],
+      "unit_economics": {
+        "headline": "About ₹166 contribution per patient per month; hardware paid back in about 10 months",
+        "per_patient_month_inr": {
+          "revenue": { "subscription": 299, "insole_lease": 149, "total": 448 },
+          "costs": { "hardware_amortisation_24m": 125, "cloud_sms_ivr": 30, "care_coordination_support": 60, "channel_commission_15pct": 67, "total": 282 },
+          "contribution": 166,
+          "contribution_margin_pct": 37
+        },
+        "payback_months": 10.3,
+        "arithmetic": "Hardware landed cost ₹3,000 (₹2,500 BOM + ₹500 assembly/logistics) ÷ 24 months = ₹125. Payback = ₹3,000 ÷ (₹448 − ₹157 non-hardware costs) = 10.3 months.",
+        "status": "HYPOTHESIS – every input is a team estimate"
+      },
+      "go_to_market": [
+        { "step": "1. Pilot clinics", "detail": "2–3 diabetic-foot clinics, high-risk (IWGDF 2–3) patients, clinician-reviewed content and an ethics-approved protocol." },
+        { "step": "2. Clinic network", "detail": "Diabetology chains and podiatry units buy per-patient subscriptions; the clinic's team triages alerts." },
+        { "step": "3. Footwear partners", "detail": "Diabetic-footwear brands bundle the insole; the clinic prescribes, the brand distributes." },
+        { "step": "4. Public programmes", "detail": "State NCD programmes and PM-JAY empanelled hospitals; ASHA workers onboard patients, IVR keeps feature-phone users in the loop, records link to ABHA." },
+        { "step": "5. Insurers and CSR", "detail": "Outcome-linked contracts once pilot data exist; CSR-sponsored devices for low-income patients." }
+      ],
+      "scale_context": [
+        { "fact": "73.98 crore ABHA accounts created (as of 6 Feb 2025)", "source_id": "pib_abha_2025" },
+        { "fact": "Over 10.29 lakh ASHA workers", "source_id": "pib_asha_2025" },
+        { "fact": "PM-JAY covers about 55 crore people in 12.37 crore families", "source_id": "rs_pmjay_2025" }
+      ]
+    },
+    "regulatory": [
+      { "headline": "CDSCO: Medical Devices Rules, 2017", "detail": "Devices are classed A (low) to D (high) by intended use. A monitoring insole plus software that flags temperature and pressure changes for clinician review is most likely Class B (low-moderate), licensed by the State authority. This is our reading, to be confirmed with CDSCO or a regulatory consultant.", "status": "Likely Class B – unconfirmed", "source_ids": ["cdsco_mdsw_2025"] },
+      { "headline": "Software as a medical device", "detail": "CDSCO's draft guidance on medical device software (Oct 2025) classes software by intended use. Software embedded in a device takes the device's class. Positioning: an adjunct to standard foot care that does not diagnose, the same intended use FDA accepted for the Podimetrics mat.", "status": "Draft guidance", "source_ids": ["cdsco_mdsw_2025", "podimetrics_510k"] },
+      { "headline": "DPDP Act 2023 and Rules 2025", "detail": "Foot data, symptoms and phone numbers are personal data. We need explicit consent, purpose limitation, breach reporting and deletion on request. The Rules were notified in November 2025 with an 18-month phase-in.", "status": "Applies", "source_ids": ["pib_dpdp_2025"] },
+      { "headline": "ABHA and ABDM", "detail": "Link records to the patient's ABHA so reports can move between clinics with consent.", "status": "Planned integration", "source_ids": ["pib_abha_2025"] },
+      { "headline": "Clinical safety by design", "detail": "Red flags override sensors, rules always fire, every reading is tagged live or simulated, and recommendation text comes only from a clinician-approved library.", "status": "Built into the demo backend", "source_ids": [] }
+    ],
+    "roadmap": [
+      { "phase": "Now · Hackathon demo", "items": ["Working backend: rules, personal-baseline ML, bilingual recommendations, chat router, mock IVR", "Patient app, doctor dashboard and website on simulated data", "One shoe wired live (Arduino Uno / DHT22), the rest simulated and labelled"] },
+      { "phase": "Next · Pilot", "items": ["ESP32 BLE insole pair with FSRs and skin-temperature probes, calibrated", "Clinician sign-off on content, native-speaker Hindi review", "Ethics approval; 2–3 partner clinics; DPDP-compliant consent flow", "Regulatory classification confirmed with CDSCO"] },
+      { "phase": "Then · v2", "items": ["Lower-cost printed pressure sheet; footwear-partner bundle", "Real IVR in Hindi and more Indian languages; ABHA linkage", "Models retrained and validated on pilot data, with outcomes"] },
+      { "phase": "Later", "items": ["Public-programme and insurer deployments with ASHA onboarding", "Prospective study of ulcer outcomes", "Expansion to other high-risk foot conditions"] }
+    ],
+    "impact_metrics": [
+      { "metric": "Wear-time adherence", "target": "≥ 6 h/day on ≥ 80% of days", "why": "Offloading and monitoring only work when worn (Bus 2013 adherence finding).", "status": "PROPOSED" },
+      { "metric": "Alert response time", "target": "≥ 90% of review/urgent alerts acknowledged by a clinician within 24 h", "why": "A warning is only useful if someone acts on it.", "status": "PROPOSED" },
+      { "metric": "Alert burden", "target": "False alerts per patient-month tracked and capped", "why": "Temperature-only monitoring has shown high false-positive rates (57% in Frykberg 2017).", "status": "PROPOSED" },
+      { "metric": "Lead time", "target": "Days between first alert and any clinically confirmed lesion", "why": "Measures early warning, not diagnosis.", "status": "PROPOSED" },
+      { "metric": "Ulcer incidence", "target": "Compared against matched usual-care patients", "why": "The outcome that matters; needs an ethics-approved study.", "status": "PROPOSED" },
+      { "metric": "Reach", "target": "Share of patients using Hindi voice or IVR; share without a smartphone", "why": "Tests whether the design reaches people current tools miss.", "status": "PROPOSED" }
+    ]
+  },
+  "sources": [
+    { "id": "icmr_indiab_2023", "title": "Metabolic non-communicable disease health report of India: the ICMR-INDIAB national cross-sectional study (ICMR-INDIAB-17)", "publisher": "The Lancet Diabetes & Endocrinology 11(7):474–489 (Anjana RM et al.)", "year": 2023, "url": "https://doi.org/10.1016/S2213-8587(23)00119-5" },
+    { "id": "icmr_indiab_2017", "title": "Prevalence of diabetes and prediabetes in 15 states of India: results from the ICMR-INDIAB population-based cross-sectional study", "publisher": "The Lancet Diabetes & Endocrinology 5(8):585–596 (Anjana RM et al.)", "year": 2017, "url": "https://doi.org/10.1016/S2213-8587(17)30174-2" },
+    { "id": "idf_atlas_2025", "title": "IDF Diabetes Atlas 11th edition: over 250 million people unaware they have diabetes", "publisher": "International Diabetes Federation", "year": 2025, "url": "https://idf.org/news-and-resources/news/idf-diabetes-atlas-11th-edition/" },
+    { "id": "idf_india_2024", "title": "IDF Diabetes Atlas – India country data (2024 estimates)", "publisher": "International Diabetes Federation", "year": 2025, "url": "https://diabetesatlas.org/data-by-location/country/india/" },
+    { "id": "armstrong_nejm_2017", "title": "Diabetic Foot Ulcers and Their Recurrence", "publisher": "New England Journal of Medicine 376:2367–2375 (Armstrong DG, Boulton AJM, Bus SA)", "year": 2017, "url": "https://doi.org/10.1056/NEJMra1615439" },
+    { "id": "armstrong_jama_2023", "title": "Diabetic Foot Ulcers: A Review", "publisher": "JAMA 330(1):62–75 (Armstrong DG et al.)", "year": 2023, "url": "https://doi.org/10.1001/jama.2023.10578" },
+    { "id": "armstrong_jfar_2020", "title": "Five year mortality and direct costs of care for people with diabetic foot complications are comparable to cancer", "publisher": "Journal of Foot and Ankle Research 13:16 (Armstrong DG et al.)", "year": 2020, "url": "https://doi.org/10.1186/s13047-020-00383-2" },
+    { "id": "lavery_2007", "title": "Preventing diabetic foot ulcer recurrence in high-risk patients: use of temperature monitoring as a self-assessment tool", "publisher": "Diabetes Care 30(1):14–20 (Lavery LA et al.)", "year": 2007, "url": "https://doi.org/10.2337/dc06-1600" },
+    { "id": "golledge_2022", "title": "Efficacy of at home monitoring of foot temperature for risk reduction of diabetes-related foot ulcer: a meta-analysis", "publisher": "Diabetes/Metabolism Research and Reviews 38(6):e3549 (Golledge J et al.)", "year": 2022, "url": "https://doi.org/10.1002/dmrr.3549" },
+    { "id": "iwgdf_prevention_2023", "title": "Guidelines on the prevention of foot ulcers in persons with diabetes (IWGDF 2023 update)", "publisher": "Diabetes/Metabolism Research and Reviews 40(3):e3651 (Bus SA et al.)", "year": 2023, "url": "https://doi.org/10.1002/dmrr.3651" },
+    { "id": "iwgdf_practical_2023", "title": "IWGDF Practical Guidelines on the prevention and management of diabetes-related foot disease", "publisher": "International Working Group on the Diabetic Foot", "year": 2023, "url": "https://iwgdfguidelines.org/wp-content/uploads/2023/07/IWGDF-2023-01-Practical-Guidelines.pdf" },
+    { "id": "frykberg_2017", "title": "Feasibility and Efficacy of a Smart Mat Technology to Predict Development of Diabetic Plantar Ulcers", "publisher": "Diabetes Care 40(7):973–980 (Frykberg RG et al.)", "year": 2017, "url": "https://doi.org/10.2337/dc16-2294" },
+    { "id": "abbott_2019", "title": "Innovative intelligent insole system reduces diabetic foot ulcer recurrence at plantar sites: a prospective, randomised, proof-of-concept study", "publisher": "The Lancet Digital Health 1(6):e308–e318 (Abbott CA et al.)", "year": 2019, "url": "https://doi.org/10.1016/S2589-7500(19)30128-1" },
+    { "id": "bus_2013", "title": "Effect of custom-made footwear on foot ulcer recurrence in diabetes: a multicenter randomized controlled trial", "publisher": "Diabetes Care 36(12):4109–4116 (Bus SA et al.)", "year": 2013, "url": "https://doi.org/10.2337/dc13-0996" },
+    { "id": "cures55_2008", "title": "Prevalence and risk factors for diabetic neuropathy in an urban south Indian population: CURES-55", "publisher": "Diabetic Medicine 25(4):407–412 (Pradeepa R et al.)", "year": 2008, "url": "https://doi.org/10.1111/j.1464-5491.2008.02397.x" },
+    { "id": "cures159_2025", "title": "Sex differences in the incidence of complications among people with diabetes in a South Indian population: 12 years follow up of CURES (CURES-159)", "publisher": "Indian Journal of Medical Research 162(6):863–872 (Mohan V et al.)", "year": 2025, "url": "https://doi.org/10.25259/IJMR_346_2025" },
+    { "id": "seshadri_iwj_2024", "title": "Out-of-pocket expenditure among patients with diabetic foot ulcer in a tertiary care hospital of south India: a cross-sectional study", "publisher": "International Wound Journal 21(4):e14552 (Seshadri H et al.)", "year": 2024, "url": "https://doi.org/10.1111/iwj.14552" },
+    { "id": "cavanagh_2012", "title": "Cost of treating diabetic foot ulcers in five different countries", "publisher": "Diabetes/Metabolism Research and Reviews 28 Suppl 1:107–111 (Cavanagh P et al.)", "year": 2012, "url": "https://doi.org/10.1002/dmrr.2245" },
+    { "id": "mohfw_stg_2016", "title": "Standard Treatment Guidelines – The Diabetic Foot: Prevention and management in India (Full background document, draft)", "publisher": "Ministry of Health & Family Welfare, Government of India", "year": 2016, "url": "https://clinicalestablishments.mohfw.gov.in/sites/default/files/standard-treatment-guidelines/5381.pdf" },
+    { "id": "zhang_2017", "title": "Global epidemiology of diabetic foot ulceration: a systematic review and meta-analysis", "publisher": "Annals of Medicine 49(2):106–116 (Zhang P et al.)", "year": 2017, "url": "https://doi.org/10.1080/07853890.2016.1231932" },
+    { "id": "patel_jvs_2021", "title": "Economic value of podiatry service in limb salvage alliance", "publisher": "Journal of Vascular Surgery (Patel N et al.)", "year": 2021, "url": "https://doi.org/10.1016/j.jvs.2021.07.126" },
+    { "id": "podimetrics_510k", "title": "K150557 – Podimetrics Remote Temperature Monitoring System", "publisher": "US FDA 510(k) database (via Innolitics FDA browser)", "year": 2015, "url": "https://fda.innolitics.com/device/K150557" },
+    { "id": "siren_site", "title": "Siren – Avoid Diabetic Foot Ulcers (patient page)", "publisher": "Siren Care, Inc. (company website)", "year": 2026, "url": "https://siren.care/patient" },
+    { "id": "orpyx_gudid", "title": "Orpyx SI sensory insoles – device record 18557100000045", "publisher": "FDA Global Unique Device Identification Database (AccessGUDID)", "year": 2026, "url": "https://accessgudid.nlm.nih.gov/devices/18557100000045" },
+    { "id": "ayati_biospectrum", "title": "Ayati Devices introduces diabetic neuropathy screener VibraSense", "publisher": "BioSpectrum India", "year": 2022, "url": "https://biospectrumindia.com/news/20/21483/ayati-devices-introduces-diabetic-neuropathy-screener-vibrasense.html" },
+    { "id": "ayati_accuracy_2023", "title": "Assessment of the diagnostic accuracy of Vibrasense compared to a biothesiometer and nerve conduction study for screening diabetic peripheral neuropathy", "publisher": "PubMed Central", "year": 2023, "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10537102/" },
+    { "id": "brinsley_tbi", "title": "Dr Brinsley: diabetic footwear brand from Chennai", "publisher": "The Better India", "year": 2021, "url": "https://www.thebetterindia.com/267222/dr-brinsley-diabetic-fashionable-footwear-chennai-engineer-vidhan-bhaiya-entrepreneur/" },
+    { "id": "vmr_smart_insole", "title": "Smart Insole Market size and forecast", "publisher": "Verified Market Research", "year": 2025, "url": "https://www.verifiedmarketresearch.com/product/smart-insole-market/" },
+    { "id": "fbi_dfu", "title": "Diabetic Foot Ulcer (DFU) Treatment Market", "publisher": "Fortune Business Insights", "year": 2025, "url": "https://www.fortunebusinessinsights.com/press-release/diabetic-foot-ulcer-dfu-treatment-market-9508" },
+    { "id": "dmi_india_footwear", "title": "India Diabetic Footwear Market", "publisher": "Deep Market Insights", "year": 2025, "url": "https://deepmarketinsights.com/vista/insights/diabetic-footwear-market/india" },
+    { "id": "cdsco_mdsw_2025", "title": "Guidance document on Medical Device Software under MDR 2017 (draft)", "publisher": "Central Drugs Standard Control Organisation", "year": 2025, "url": "https://www.cdsco.gov.in/opencms/export/sites/CDSCO_WEB/Pdf-documents/Guidance-document-on-Medical-Device-Software-under-MDR-2017.pdf" },
+    { "id": "pib_dpdp_2025", "title": "Digital Personal Data Protection Rules, 2025 (PIB backgrounder)", "publisher": "Press Information Bureau, Government of India", "year": 2025, "url": "https://pib.gov.in/PressReleasePage.aspx?PRID=2190655" },
+    { "id": "pib_abha_2025", "title": "Ayushman Bharat Digital Mission progress (ABHA accounts as of 6 Feb 2025)", "publisher": "Press Information Bureau, Ministry of Health and Family Welfare", "year": 2025, "url": "https://pib.gov.in/PressReleasePage.aspx?PRID=2101737" },
+    { "id": "pib_asha_2025", "title": "ASHA workforce under the National Health Mission", "publisher": "Press Information Bureau, Ministry of Health and Family Welfare", "year": 2025, "url": "https://pib.gov.in/PressReleasePage.aspx?PRID=2096075" },
+    { "id": "rs_pmjay_2025", "title": "Rajya Sabha reply on AB PM-JAY coverage (4 Feb 2025)", "publisher": "Rajya Sabha, Parliament of India", "year": 2025, "url": "https://rsdebate.nic.in/bitstream/123456789/757667/1/PQ_267_04022025_S26_p78_p81.pdf" }
+  ]
+}

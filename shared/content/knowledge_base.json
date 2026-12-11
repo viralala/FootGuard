@@ -1,0 +1,63 @@
+{
+  "_meta": {
+    "status": "DRAFT - clinician review required",
+    "note": "The chat AI lane answers ONLY by retrieving one of these entries. If nothing matches well, it hands over to a human."
+  },
+  "entries": [
+    {
+      "id": "kb_why_check_feet",
+      "keywords": ["why", "check", "feet", "daily", "inspect", "look", "neuropathy", "numb"],
+      "en": "High blood sugar over many years can damage the nerves in the feet, so a cut or blister may not hurt. Looking at both feet every day is how small problems are caught early.",
+      "hi": "कई सालों तक बढ़ी हुई शुगर पैरों की नसों को नुकसान पहुँचा सकती है, इसलिए कट या छाला दर्द नहीं करता। रोज़ दोनों पैरों को देखने से छोटी समस्याएँ जल्दी पकड़ में आती हैं।"
+    },
+    {
+      "id": "kb_nail_cutting",
+      "keywords": ["nail", "nails", "cut", "clip", "toenail", "trim"],
+      "en": "Cut toenails straight across and gently file the edges. Do not cut into the corners. If you cannot see or reach well, ask your care team or a trained person to do it.",
+      "hi": "पैर के नाखून सीधे काटें और किनारों को धीरे से रेती से घिसें। कोनों में न काटें। अगर ठीक से दिखता या पहुँचता नहीं है, तो केयर टीम या प्रशिक्षित व्यक्ति से कटवाएँ।"
+    },
+    {
+      "id": "kb_hot_water",
+      "keywords": ["hot", "water", "soak", "heat", "heating", "pad", "warm", "bottle", "sek"],
+      "en": "Do not soak your feet in hot water or use heating pads or hot bottles. Numb feet cannot feel burns. Test bath water with your elbow, not your foot.",
+      "hi": "पैरों को गर्म पानी में न डुबोएँ और हीटिंग पैड या गर्म बोतल का इस्तेमाल न करें। सुन्न पैर जलन महसूस नहीं करते। नहाने का पानी पैर से नहीं, कोहनी से जाँचें।"
+    },
+    {
+      "id": "kb_corns",
+      "keywords": ["corn", "callus", "hard", "skin", "blade", "remover"],
+      "en": "Do not cut corns or hard skin yourself, and do not use chemical corn removers. Show them to your care team.",
+      "hi": "कॉर्न या सख्त त्वचा को खुद न काटें और केमिकल कॉर्न रिमूवर का इस्तेमाल न करें। इन्हें अपनी केयर टीम को दिखाएँ।"
+    },
+    {
+      "id": "kb_shoes_socks",
+      "keywords": ["shoe", "shoes", "socks", "footwear", "slipper", "barefoot", "chappal"],
+      "en": "Wear your prescribed shoes with clean, seamless cotton socks. Check inside your shoes for stones before putting them on. Never walk barefoot, even at home.",
+      "hi": "डॉक्टर द्वारा बताए गए जूते साफ़, बिना सिलाई वाले सूती मोज़ों के साथ पहनें। पहनने से पहले जूतों के अंदर कंकड़ देखें। घर में भी कभी नंगे पैर न चलें।"
+    },
+    {
+      "id": "kb_hotspot",
+      "keywords": ["temperature", "warm", "hot spot", "hotspot", "difference", "alert", "shoe"],
+      "en": "The shoe compares the same spot on both feet. If one side stays more than 2.2 °C warmer for 2 days, it can be an early sign of inflammation. Walk less and let your care team review it.",
+      "hi": "जूता दोनों पैरों की एक ही जगह की तुलना करता है। अगर एक तरफ़ 2 दिनों तक 2.2 °C से ज़्यादा गर्म रहे, तो यह सूजन का शुरुआती संकेत हो सकता है। कम चलें और अपनी केयर टीम को दिखाएँ।"
+    },
+    {
+      "id": "kb_charge",
+      "keywords": ["charge", "battery", "charging", "sync", "bluetooth", "connect"],
+      "en": "Charge your shoes every night at the heel port. Keep your phone near you in the day so the shoes can sync.",
+      "hi": "हर रात एड़ी वाले पोर्ट से जूते चार्ज करें। दिन में फ़ोन पास रखें ताकि जूते सिंक हो सकें।"
+    },
+    {
+      "id": "kb_moisturise",
+      "keywords": ["dry", "crack", "cracked", "heel", "moisturise", "moisturize", "cream", "skin"],
+      "en": "Wash and dry your feet daily. Moisturise dry heels, but not between the toes, where damp skin can break down.",
+      "hi": "रोज़ पैर धोकर सुखाएँ। सूखी एड़ियों पर मॉइस्चराइज़र लगाएँ, लेकिन उंगलियों के बीच नहीं, जहाँ नमी से त्वचा खराब हो सकती है।"
+    },
+    {
+      "id": "kb_dose",
+      "keywords": ["dose", "insulin", "tablet", "medicine", "increase", "decrease", "stop", "dawai"],
+      "en": "I cannot change or advise on medicine doses. Please ask your doctor; I have flagged your question for the care team.",
+      "hi": "मैं दवा की खुराक नहीं बदल सकता और इस पर सलाह नहीं दे सकता। कृपया अपने डॉक्टर से पूछें; मैंने आपका सवाल केयर टीम को भेज दिया है।",
+      "handover": true
+    }
+  ]
+}

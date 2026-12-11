@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+# backend runtime
+backend/footguard.db
+backend/models_store/*.joblib
+backend/uploads/
+backend/.env
+# node
+node_modules/
+dist/
+.next/
+.vercel/
+# large generated sample (regenerate with backend/scripts/export_sample_data.py)
+data/sample/sim_raw_frames.csv
+# OS
+.DS_Store
+Thumbs.db
+
+# Kaggle data and training checkpoints
+data/kaggle_dfu/
+ml_dfu/*.pt

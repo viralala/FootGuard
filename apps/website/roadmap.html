@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Roadmap and regulatory path · FootGuard 360 AI (concept demo)</title>
+  <meta name="description" content="The proposed roadmap for FootGuard 360 AI from hackathon demo to pilot and beyond, and the regulatory path in India. Concept demo, not a medical device." />
+  <meta name="theme-color" content="#191919" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231d4ed8'/%3E%3Cpath d='M10 34h13l5-14 8 26 5-12h13' fill='none' stroke='%23fbf8f3' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <script>(function(d){var s=d.documentElement;s.classList.add('fg-loading');setTimeout(function(){s.classList.remove('fg-loading')},7000);try{var t=localStorage.getItem('fg-theme');if(t)s.dataset.theme=t;if(sessionStorage.getItem('fg-nav')){s.classList.add('is-enter');sessionStorage.removeItem('fg-nav')}}catch(e){}if(!matchMedia('(prefers-reduced-motion: reduce)').matches){s.classList.add('js-motion');setTimeout(function(){if(!window.__fgReady)s.classList.remove('js-motion')},9000)}})(document)</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Geist:wght@400;600&family=Geist+Mono:wght@400;500&family=Newsreader:wght@400&family=Noto+Sans+Devanagari:wght@400;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@800&text=FootGuard&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./src/styles/main.css" />
+</head>
+<body data-page="roadmap">
+  <main id="main">
+<section class="hero hero--page" aria-labelledby="h1">
+      <div class="wrap">
+        <div class="hero__copy" data-hero>
+          <p class="label eyebrow">Roadmap <span class="badge badge--warn mono" style="margin-left:8px">Proposed</span></p>
+          <h1 id="h1" class="display hero__title">From hackathon <em>to clinic</em></h1>
+          <p class="hero__sub">A plan, not a promise.</p>
+          <ol class="strip mono" aria-label="Phases in order"><li class="is-on">Now</li><li>Next</li><li>Then</li><li>Later</li></ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="screen" id="timeline" aria-labelledby="tl-title">
+      <div class="wrap">
+        <div class="section-head" data-stagger>
+          <p class="label eyebrow">The path</p>
+          <h2 id="tl-title" class="display">Four phases</h2>
+        </div>
+        <div class="timeline">
+          <div class="timeline__rail" aria-hidden="true"><i></i></div>
+          <ol style="display:contents" data-render="roadmap"></ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="screen" id="regulatory" aria-labelledby="reg-title">
+      <div class="wrap">
+        <div class="split" style="margin-bottom:clamp(40px,6vw,72px)">
+          <div class="split__text" data-stagger>
+            <p class="label eyebrow">Regulation · India</p>
+            <h2 id="reg-title" class="display">Most likely Class B</h2>
+            <p class="lead">Our reading of the Medical Devices Rules, 2017. Still to be confirmed.<sup class="fn" data-src="cdsco_mdsw_2025"></sup></p>
+          </div>
+          <div class="viz panel" data-reveal><div data-render="ladder"></div><p class="viz__cap label">Device classes, A (low) to D (high)</p></div>
+        </div>
+        <div class="reg-grid" data-render="regulatory"></div>
+      </div>
+    </section>
+
+    <section class="screen" aria-labelledby="cta-title">
+      <div class="wrap">
+        <div class="cta-card" data-reveal>
+          <h2 id="cta-title" class="display">Meet the team</h2>
+          <a class="btn" href="team.html">Team and contact <span class="arr" aria-hidden="true">→</span></a>
+        </div>
+        <h2 class="label" style="margin:64px 0 20px">Sources for the figures on this page</h2>
+        <ol class="sources sources--cols" data-render="sources"></ol>
+      </div>
+    </section>
+  </main>
+  <script type="module" src="./src/js/main.js"></script>
+</body>
+</html>

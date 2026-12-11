@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Pricing · FootGuard 360 AI (concept demo)</title>
+  <meta name="description" content="Indicative pricing tiers for FootGuard 360 AI, derived from the team's business model. All prices are hypotheses to be tested with clinics. Concept demo, nothing is for sale." />
+  <meta name="theme-color" content="#191919" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231d4ed8'/%3E%3Cpath d='M10 34h13l5-14 8 26 5-12h13' fill='none' stroke='%23fbf8f3' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <script>(function(d){var s=d.documentElement;s.classList.add('fg-loading');setTimeout(function(){s.classList.remove('fg-loading')},7000);try{var t=localStorage.getItem('fg-theme');if(t)s.dataset.theme=t;if(sessionStorage.getItem('fg-nav')){s.classList.add('is-enter');sessionStorage.removeItem('fg-nav')}}catch(e){}if(!matchMedia('(prefers-reduced-motion: reduce)').matches){s.classList.add('js-motion');setTimeout(function(){if(!window.__fgReady)s.classList.remove('js-motion')},9000)}})(document)</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Geist:wght@400;600&family=Geist+Mono:wght@400;500&family=Newsreader:wght@400&family=Noto+Sans+Devanagari:wght@400;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@800&text=FootGuard&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./src/styles/main.css" />
+</head>
+<body data-page="pricing">
+  <main id="main">
+<section class="hero hero--page" aria-labelledby="h1">
+      <div class="wrap hero__grid">
+        <div class="hero__copy" data-hero>
+          <p class="label eyebrow">Pricing <span class="badge badge--warn mono" style="margin-left:8px">Indicative</span></p>
+          <h1 id="h1" class="display hero__title">Priced for clinics, <em>built for India</em></h1>
+          <p class="hero__sub">Hypotheses to test with clinics. Nothing is for sale.</p>
+        </div>
+        <div class="viz panel" data-reveal><div data-render="price-compare"></div></div>
+      </div>
+    </section>
+
+    <section class="screen" id="tiers" aria-labelledby="t-title">
+      <div class="wrap">
+        <div class="section-head" data-stagger>
+          <p class="label eyebrow">Four tiers</p>
+          <h2 id="t-title" class="display">Who is paying?</h2>
+          <div class="switch" role="group" aria-label="Billing period" data-billing>
+            <button type="button" data-mode="monthly" aria-pressed="true">Monthly</button>
+            <button type="button" data-mode="yearly" aria-pressed="false">Yearly (× 12)</button>
+          </div>
+        </div>
+        <div class="tiers" data-render="tiers"></div>
+        <p class="note" style="margin-top:28px">Rupees, all hypotheses. Yearly is monthly × 12, no discount.</p>
+      </div>
+    </section>
+
+    <section class="screen" id="context" aria-labelledby="c-title">
+      <div class="wrap split">
+        <div class="split__text" data-stagger>
+          <p class="label eyebrow">Why this price</p>
+          <h2 id="c-title" class="display">A year costs a fraction of one ulcer</h2>
+          <p class="lead">₹3,588 a year of monitoring, against a median ₹29,775 a year out of pocket for one foot ulcer.</p>
+        </div>
+        <div class="viz panel" data-reveal data-render="price-context"></div>
+      </div>
+    </section>
+
+    <section class="screen" id="hardware" aria-labelledby="hw-title">
+      <div class="wrap split split--rev">
+        <div class="split__text" data-stagger>
+          <p class="label eyebrow">The insole</p>
+          <h2 id="hw-title" class="display">₹7,600 prototype, ₹3,999 product</h2>
+          <p class="lead">Volume parts aim at ₹1,500–2,500. Costs and prices share one scale.</p>
+        </div>
+        <div class="viz panel" data-reveal data-render="hardware-bars"></div>
+      </div>
+    </section>
+
+    <section class="screen" aria-labelledby="cta-title">
+      <div class="wrap">
+        <div class="cta-card" data-reveal>
+          <h2 id="cta-title" class="display">Where this goes</h2>
+          <a class="btn" href="roadmap.html">Open roadmap <span class="arr" aria-hidden="true">→</span></a>
+        </div>
+        <h2 class="label" style="margin:64px 0 20px">Sources for the figures on this page</h2>
+        <ol class="sources sources--cols" data-render="sources"></ol>
+      </div>
+    </section>
+  </main>
+  <script type="module" src="./src/js/main.js"></script>
+</body>
+</html>

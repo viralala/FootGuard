@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>FootGuard 360 AI · Catch it before it opens (concept demo)</title>
+  <meta name="description" content="FootGuard 360 AI: SoleSense sensor insoles, a bilingual patient app and a doctor portal that flag early warning signs of diabetic foot ulcers for clinician review. Concept demo with simulated data. Not a medical device." />
+  <meta name="theme-color" content="#191919" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231d4ed8'/%3E%3Cpath d='M10 34h13l5-14 8 26 5-12h13' fill='none' stroke='%23fbf8f3' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <script>(function(d){var s=d.documentElement;s.classList.add('fg-loading');setTimeout(function(){s.classList.remove('fg-loading')},7000);try{var t=localStorage.getItem('fg-theme');if(t)s.dataset.theme=t;if(sessionStorage.getItem('fg-nav')){s.classList.add('is-enter');sessionStorage.removeItem('fg-nav')}}catch(e){}if(!matchMedia('(prefers-reduced-motion: reduce)').matches){s.classList.add('js-motion');setTimeout(function(){if(!window.__fgReady)s.classList.remove('js-motion')},9000)}})(document)</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Geist:wght@400;600&family=Geist+Mono:wght@400;500&family=Newsreader:wght@400&family=Noto+Sans+Devanagari:wght@400;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@800&text=FootGuard&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./src/styles/main.css" />
+</head>
+<body data-page="home">
+  <main id="main">
+<!-- HERO -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap hero__grid">
+        <div class="hero__copy" data-hero>
+          <p class="label eyebrow">FootGuard 360 AI</p>
+          <h1 id="hero-title" class="display hero__title">Your feet can't tell you. <em>Your insoles can.</em></h1>
+          <p class="hero__sub">Insoles, an app and a doctor portal that spot the warm hot spots that come before a diabetic foot ulcer.</p>
+          <div class="btn-row">
+            <a class="btn" href="how-it-works.html">See how it works <span class="arr" aria-hidden="true">→</span></a>
+            <a class="btn btn--ghost" href="research.html">Read the research</a>
+          </div>
+        </div>
+        <div class="cardstack" aria-label="Illustration: a SoleSense reading with the left forefoot 2.4 degrees warmer than the right. Simulated data.">
+          <div class="cardstack__back"></div>
+          <div class="cardstack__front">
+            <div class="cardstack__top"><b>SOLESENSE</b><span class="mono">Insole · BLE</span></div>
+            <div class="cardstack__feet" data-render="hero-card"></div>
+            <div class="cardstack__bot"><span class="mono">6 pressure · 3 temperature sites</span><span class="mono tag-dark">Simulated</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- THE HARDWARE (demo video; files in public/media are optional) -->
+    <section class="screen" id="hardware" aria-labelledby="hw-title">
+      <div class="wrap">
+        <div class="section-head" data-stagger>
+          <p class="label eyebrow">The hardware</p>
+          <h2 id="hw-title" class="display">SoleSense, up close</h2>
+          <p class="lead">Six pressure sites and three temperature sites in one thin insole.</p>
+        </div>
+        <figure class="demo" data-demo data-reveal>
+          <div class="demo__bar mono" aria-hidden="true"><i></i><i></i><i></i><span>SoleSense · product demo</span><span class="demo__tag">Simulated</span></div>
+          <div class="demo__stage">
+            <div class="demo__ph" aria-hidden="true">
+              <svg viewBox="20 6 66 98" fill="currentColor"><path d="M 52 27 C 66 27 79 31 80 44 C 81 56 72 62 70 72 C 68 82 70 90 63 95 C 58 99 46 99 41 94 C 35 89 36 80 36 70 C 36 60 26 54 25 42 C 24 32 38 27 52 27 Z"/><circle cx="33" cy="15.5" r="7.4"/><circle cx="47" cy="11" r="4.9"/><circle cx="58.5" cy="12" r="4.4"/><circle cx="68" cy="16.5" r="3.9"/><circle cx="76" cy="23" r="3.2"/></svg>
+              <p class="mono">Demo video coming soon</p>
+            </div>
+            <video class="demo__video" muted loop playsinline preload="none" aria-label="Product demo of the SoleSense smart insole (simulated)"></video>
+            <button class="demo__play" type="button" aria-label="Play or pause the demo video"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></button>
+          </div>
+        </figure>
+      </div>
+    </section>
+
+    <!-- OVERVIEW -->
+    <section class="screen" aria-labelledby="ov-title">
+      <div class="wrap">
+        <div class="section-head" data-stagger>
+          <p class="label eyebrow">The idea</p>
+          <h2 id="ov-title" class="display">From the shoe to your doctor</h2>
+          <p class="lead">Ulcers rarely start with pain. We watch the signals that come first.</p>
+        </div>
+        <div class="flow" data-render="flow"></div>
+      </div>
+    </section>
+
+    <!-- NUMBERS -->
+    <section class="screen" aria-labelledby="num-title">
+      <div class="wrap">
+        <div class="section-head" data-stagger>
+          <p class="label eyebrow">Why it matters</p>
+          <h2 id="num-title" class="display">Three numbers</h2>
+        </div>
+        <div class="stats" data-render="home-stats"></div>
+      </div>
+    </section>
+
+    <!-- ALERT EXAMPLE -->
+    <section class="screen" aria-labelledby="alert-title">
+      <div class="wrap split">
+        <div class="split__text" data-stagger>
+          <p class="label eyebrow">A warning</p>
+          <h2 id="alert-title" class="display">Plain words, then a human</h2>
+          <p class="lead">The patient gets one sentence. The clinic is told too.</p>
+        </div>
+        <div class="msgs" data-stagger role="list" aria-label="Example notifications (simulated)">
+          <article class="msg" role="listitem">
+            <header class="msg__head mono"><span>From: left insole</span><span>06:42 AM</span></header>
+            <p class="msg__body">Your left forefoot is 2.4 °C warmer than your right. Second day in a row.</p>
+          </article>
+          <article class="msg msg--cobalt" role="listitem">
+            <header class="msg__head mono"><span>From: FootGuard</span><span>Now</span></header>
+            <p class="msg__body">Dr. Sharma has been alerted. A foot check is booked for tomorrow, 10:00.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPLORE -->
+    <section class="screen" aria-labelledby="explore-title">
+      <div class="wrap">
+        <div class="section-head" data-stagger>
+          <p class="label eyebrow">Explore</p>
+          <h2 id="explore-title" class="display">Six pages, one story</h2>
+        </div>
+        <div class="grid grid--3" data-render="teasers"></div>
+      </div>
+    </section>
+
+    <!-- SOURCES -->
+    <section class="screen screen--tight" aria-labelledby="src-title">
+      <div class="wrap">
+        <h2 id="src-title" class="label" style="margin-bottom:20px">Sources for the figures on this page</h2>
+        <ol class="sources" data-render="sources"></ol>
+      </div>
+    </section>
+  </main>
+  <script type="module" src="./src/js/main.js"></script>
+</body>
+</html>
