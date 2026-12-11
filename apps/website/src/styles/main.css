@@ -2778,3 +2778,24 @@ html.fg-loading:has(.fg-bars.is-intro)::before {
 .demo.is-playing:hover .demo__play {
   opacity: 0;
 }
+
+/* "Sound on" pill on the hardware video while it plays muted */
+.demo__sound {
+  position: absolute;
+  right: 16px;
+  bottom: 16px;
+  z-index: 3;
+  padding: 8px 14px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--fg);
+  color: var(--bg);
+  font: 600 13px/1 var(--f-mono, monospace);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.35);
+}
+.demo__sound[hidden] { display: none; }
+.demo__sound:focus-visible { outline: 2px solid var(--cobalt); outline-offset: 3px; }
+.demo { position: relative; }
