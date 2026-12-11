@@ -80,7 +80,7 @@ const TEASERS = [
   { href: 'business.html', tone: 'red', icon: 'coins', n: '03', tag: 'The market', title: 'Business', text: 'Who pays and how it adds up.' },
   { href: 'pricing.html', tone: 'plum', icon: 'building', n: '04', tag: 'Indicative', title: 'Pricing', text: 'Four tiers, labelled as hypotheses.' },
   { href: 'roadmap.html', tone: 'cobalt', icon: 'flag', n: '05', tag: 'Proposed', title: 'Roadmap', text: 'From demo to pilot, and the regulatory path.' },
-  { href: 'team.html', tone: 'green', icon: 'users', n: '06', tag: 'The people', title: 'Team', text: 'Who is building FootGuard.' },
+  { href: 'team.html', tone: 'green', icon: 'users', n: '06', tag: 'The project', title: 'About', text: 'Project overview, source and commit history.' },
 ];
 
 const R = {};

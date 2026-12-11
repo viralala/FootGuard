@@ -719,6 +719,69 @@ html.js-motion [data-stagger] > * {
   color: var(--on-card-2); /* beats .card p in the light theme too */
 }
 
+/* ------------------------------------------------------------------ about + commit history */
+.repo-card .btn {
+  justify-self: start;
+}
+.repo-card__meta {
+  color: var(--on-card-2);
+  font-size: 11px;
+}
+.commit-status {
+  margin-bottom: 20px;
+  color: var(--fg-3);
+}
+.commit-feed {
+  border-top: 1px solid var(--line);
+}
+.commit-entry {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 24px;
+  align-items: start;
+  padding-block: 24px;
+  border-bottom: 1px solid var(--line);
+}
+.commit-entry__main {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+}
+.commit-entry__message {
+  font-family: var(--f-serif);
+  font-size: clamp(20px, 2.4vw, 28px);
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+.commit-entry__message a {
+  text-decoration-color: transparent;
+  text-underline-offset: 4px;
+  transition: color 0.2s, text-decoration-color 0.2s;
+}
+.commit-entry__message a:hover {
+  color: var(--accent);
+  text-decoration-color: currentColor;
+}
+.commit-entry__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  color: var(--fg-3);
+  font-size: 11px;
+}
+.commit-entry__sha {
+  color: var(--accent);
+  text-decoration: none;
+}
+.commit-more {
+  margin-top: 24px;
+}
+@media (max-width: 640px) {
+  .commit-entry {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 /* teaser cards (home) */
 .tease {
   text-decoration: none;

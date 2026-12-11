@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Team and contact · FootGuard 360 AI (concept demo)</title>
-  <meta name="description" content="The team behind FootGuard 360 AI and how to contact them. Names and roles will be added by the team. Concept demo." />
+  <title>About FootGuard 360 AI · Project and commit history</title>
+  <meta name="description" content="Learn about the FootGuard 360 AI concept, browse its public source repository, and follow every commit." />
   <meta name="theme-color" content="#191919" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231d4ed8'/%3E%3Cpath d='M10 34h13l5-14 8 26 5-12h13' fill='none' stroke='%23fbf8f3' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
   <script>(function(d){var s=d.documentElement;s.classList.add('fg-loading');setTimeout(function(){s.classList.remove('fg-loading')},7000);try{var t=localStorage.getItem('fg-theme');if(t)s.dataset.theme=t;if(sessionStorage.getItem('fg-nav')){s.classList.add('is-enter');sessionStorage.removeItem('fg-nav')}}catch(e){}if(!matchMedia('(prefers-reduced-motion: reduce)').matches){s.classList.add('js-motion');setTimeout(function(){if(!window.__fgReady)s.classList.remove('js-motion')},9000)}})(document)</script>
@@ -19,15 +19,57 @@
 <section class="hero hero--page" aria-labelledby="h1">
       <div class="wrap">
         <div class="hero__copy" data-hero>
-          <p class="label eyebrow">Team</p>
-          <h1 id="h1" class="display hero__title">The people behind <em>the insole</em></h1>
-          <p class="hero__sub">Names and roles to be added.</p>
+          <p class="label eyebrow">About</p>
+          <h1 id="h1" class="display hero__title">FootGuard, <em>built in the open</em></h1>
+          <p class="hero__sub">A hackathon concept for foot-risk monitoring, with its source and development history open to follow.</p>
         </div>
+      </div>
+    </section>
+
+    <section class="screen" aria-labelledby="about-title">
+      <div class="wrap split">
+        <div class="split__text">
+          <p class="label eyebrow">The project</p>
+          <h2 id="about-title" class="display">A signal for clinician review</h2>
+          <p>FootGuard explores a sensor insole, a bilingual patient app and a clinician dashboard that surfaces changes for review. The demo uses simulated data; it is not a medical device and does not diagnose.</p>
+        </div>
+        <article class="card card--cobalt repo-card">
+          <div class="card__top">
+            <span class="card__icon" data-icon="globe"></span>
+            <span class="label">Public source</span>
+          </div>
+          <h3>viralala / FootGuard</h3>
+          <p>Website, app, backend, documentation and hardware prototypes.</p>
+          <a class="btn" href="https://github.com/viralala/FootGuard" target="_blank" rel="noopener noreferrer">
+            Open GitHub repository <span class="arr" aria-hidden="true">↗</span>
+          </a>
+          <p class="repo-card__meta mono">Main branch · <span data-commit-count>Loading commit history…</span></p>
+        </article>
+      </div>
+    </section>
+
+    <section class="screen" id="commit-history" aria-labelledby="commits-title">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="label eyebrow">Development history</p>
+          <h2 id="commits-title" class="display">Every commit, in order</h2>
+          <p>Commit messages link to their full changes on GitHub. Load older commits to browse the complete repository history.</p>
+        </div>
+        <p class="mono commit-status" data-commit-status aria-live="polite">Loading public commit history…</p>
+        <ol class="commit-feed" id="commit-list" data-commit-list></ol>
+        <button class="btn btn--ghost commit-more" type="button" data-commit-more aria-controls="commit-list" hidden>
+          Load older commits <span class="arr" aria-hidden="true">↓</span>
+        </button>
       </div>
     </section>
 
     <section class="screen" aria-labelledby="team-title">
       <div class="wrap">
+        <div class="section-head">
+          <p class="label eyebrow">Team</p>
+          <h2 id="team-title" class="display">The people behind the project</h2>
+          <p>Names and roles will be added by the team.</p>
+        </div>
         <ul class="grid grid--4" data-stagger data-render="team"></ul>
       </div>
     </section>

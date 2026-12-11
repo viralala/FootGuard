@@ -8,7 +8,7 @@ export const PAGES = [
   { href: 'business.html', key: 'business', label: 'Business' },
   { href: 'pricing.html', key: 'pricing', label: 'Pricing' },
   { href: 'roadmap.html', key: 'roadmap', label: 'Roadmap' },
-  { href: 'team.html', key: 'team', label: 'Team' },
+  { href: 'team.html', key: 'team', label: 'About' },
 ];
 
 const page = () => document.body.dataset.page || 'home';
