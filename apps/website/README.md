@@ -32,7 +32,7 @@ npm run preview    # serves dist/ on http://localhost:5174
 | `business.html` | Who-pays diagram, TAM/SAM/SOM circles, market report bars, revenue streams, unit-economics stacked bar, go-to-market steps, competitors table, differentiators |
 | `pricing.html` | Four indicative tiers (monthly/yearly switch), price comparison bars, ulcer-cost context, hardware cost vs price bars |
 | `roadmap.html` | Animated vertical timeline (Now, Next, Then, Later), CDSCO device-class ladder, regulatory notes |
-| `team.html` | Team placeholders and contact placeholders |
+| `team.html` | About, GitHub repository link, live paginated commit history, team/contact placeholders |
 
 ## Where things are
 
