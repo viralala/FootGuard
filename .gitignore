@@ -26,3 +26,8 @@ ml_dfu/*.pt
 .vercel
 release/
 apps/footguard_lite/test/shots/
+
+# regenerated media
+video/hardware-demo/work/
+video/hardware-demo/audio/*.wav
+pitch/assets/

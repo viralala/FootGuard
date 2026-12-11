@@ -34,7 +34,7 @@ A person with diabetes may not feel a hot spot or a pressure point on their foot
 
 <div align="center">
 
-<img src="docs/assets/hardware-demo.gif" alt="Animated demo: insole sensors, then the phone and care-team alert" width="90%">
+<img src="docs/assets/hardware-demo.gif" alt="Animated demo: insole swap, pressure switch, vibration check, family and doctor alerts" width="90%">
 
 ▶️ [Watch the full demo video](apps/website/public/media/hardware-demo.mp4)
 
@@ -291,6 +291,7 @@ FootGuard/
 ├── 🌍 shared/            Translations and clinician content
 ├── 📊 data/sample/       Simulated datasets
 ├── 🎬 video/             Hardware demo animation
+├── 📊 pitch/             5 minute pitch deck and its builder
 ├── 📝 survey/            Foot-health survey
 └── 📚 docs/              Design and analysis notes
 ```

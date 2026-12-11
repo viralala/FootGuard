@@ -2,437 +2,252 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>FootGuard SoleSense · hardware demo</title>
+<title>FootGuard SoleSense · product demo</title>
 <style>
 @font-face{font-family:'Anton';src:url('fonts/Anton-Regular.ttf')}
 @font-face{font-family:'Geist';src:url('fonts/Geist.ttf');font-weight:100 900}
 @font-face{font-family:'Geist Mono';src:url('fonts/GeistMono.ttf');font-weight:100 900}
-:root{--bg:#191919;--bg2:#222;--bone:#FBF8F3;--fg2:rgba(251,248,243,.78);--fg3:rgba(251,248,243,.55);--line:rgba(251,248,243,.16);
- --cobalt:#1d4ed8;--accent:#8aa9ff;--press:#7a72ff;--temp:#ee7634;--teal:#2bc29c;--tealD:#0f6b54}
+:root{--bg:#191919;--bone:#FBF8F3;--fg2:rgba(251,248,243,.78);--fg3:rgba(251,248,243,.55);--line:rgba(251,248,243,.16);
+ --cobalt:#1d4ed8;--red:#a11d1d;--green:#0f5f4b;--plum:#3e2150;--accent:#8aa9ff}
 html,body{margin:0;width:1920px;height:1080px;overflow:hidden;background:var(--bg)}
-body{font-family:'Geist',Inter,system-ui,sans-serif;color:var(--bone)}
-#stage{position:absolute;inset:0;overflow:hidden;
- background:radial-gradient(1200px 700px at 50% 55%,#242424 0%,#191919 70%),#191919}
+body{font-family:'Geist',system-ui,sans-serif;color:var(--bone)}
+#stage{position:absolute;inset:0;background:radial-gradient(1200px 700px at 50% 55%,#242424 0%,#191919 70%),#191919}
 #grid{position:absolute;inset:0;opacity:.5;background-image:radial-gradient(rgba(251,248,243,.09) 1.2px,transparent 1.5px);background-size:48px 48px}
+.scene{position:absolute;inset:0;opacity:0}
 svg{position:absolute;left:0;top:0;overflow:visible}
-.abs{position:absolute;left:0;top:0;will-change:transform,opacity}
-.mono{font-family:'Geist Mono',monospace;text-transform:uppercase;letter-spacing:.14em}
-#title{white-space:nowrap;font-family:'Anton';text-transform:uppercase;font-size:170px;line-height:1;letter-spacing:.012em;transform-origin:0 0}
-#title i{color:#3f6df0;font-style:normal;margin:0 .12em}
-#tag{font-size:26px;color:var(--fg2);white-space:nowrap}
-.card{position:absolute;width:700px;box-sizing:border-box;padding:30px 36px 32px;background:rgba(30,30,30,.92);border:1px solid var(--line);border-radius:22px;
- box-shadow:0 30px 70px -30px rgba(0,0,0,.7);will-change:transform,opacity}
-.card .k{font-size:21px;color:var(--fg2);display:flex;align-items:center;gap:14px}
-.card .k i{width:14px;height:14px;border-radius:4px;display:inline-block}
-.card h2{margin:16px 0 14px;font-family:'Anton';font-weight:400;text-transform:uppercase;font-size:66px;line-height:1.02;letter-spacing:.012em}
-.card p{margin:0;font-size:29px;line-height:1.38;color:var(--fg2)}
-.pill{display:inline-block;font-size:19px;padding:9px 16px;border:1px solid var(--line);border-radius:99px;color:var(--bone);margin:0 8px 8px 0;background:rgba(251,248,243,.05)}
-.pill.t{border-color:rgba(43,194,156,.6);color:#8be6cc}
-#progress{left:auto;right:64px;top:50px;display:flex;gap:10px;align-items:center;font-size:19px;color:var(--fg3)}
-#progress b{display:inline-block;width:34px;height:5px;border-radius:3px;background:rgba(251,248,243,.18)}
-.lt{position:absolute;font-size:21px;color:var(--fg2);white-space:nowrap}
-.lt b{display:block;font-family:'Geist';font-weight:500;text-transform:none;letter-spacing:0;font-size:25px;color:var(--bone);margin-top:6px}
-#cap{left:0;width:1920px;top:950px;text-align:center;font-size:38px;font-weight:500;color:var(--bone)}
-/* phone */
-#phone{left:0;top:0;width:340px;height:690px;border-radius:46px;background:#101010;border:2px solid rgba(251,248,243,.3);box-shadow:0 40px 90px -30px #000;overflow:hidden}
-#phone .bar{position:absolute;left:50%;top:12px;width:100px;height:24px;margin-left:-50px;background:#000;border-radius:14px;z-index:2}
-#phone .in{position:absolute;inset:0;padding:60px 26px 0}
-#phone .hd{font-size:19px;color:var(--fg3)}
-#phone .tt{font-size:34px;font-weight:600;margin-top:6px}
-#phone .map{position:relative;margin:14px auto 0;width:210px;height:330px}
-#phone .st{position:absolute;left:22px;right:22px;bottom:24px;border-radius:20px;background:#232323;border:1px solid var(--line);padding:16px 18px}
-#phone .st b{display:block;font-size:23px;font-weight:600}
-#phone .st span{display:block;font-size:18px;color:var(--fg2);margin-top:4px;line-height:1.3}
-#phone .chip{display:inline-block;margin-top:10px;font-size:15px;padding:7px 12px;border-radius:99px;background:var(--cobalt);color:#fff}
-#dash{width:470px;box-sizing:border-box;padding:28px 30px;border-radius:24px;background:#f4efe7;color:#191919;box-shadow:0 40px 90px -30px #000}
-#dash .h{font-size:17px;color:#6a665e;display:flex;justify-content:space-between}
-#dash .nm{font-size:34px;font-weight:600;margin-top:16px;letter-spacing:-.01em}
-#dash .sub{font-size:21px;color:#58544d;margin-top:4px}
-#dash .rv{margin-top:20px;display:inline-flex;align-items:center;gap:12px;background:var(--cobalt);color:#fff;border-radius:99px;padding:13px 24px;font-size:23px;font-weight:600}
-#dash .rv i{width:12px;height:12px;border-radius:50%;background:#fff}
-#dash .ln{margin-top:18px;font-size:22px;line-height:1.35;color:#2b2925}
-#dash .fn{margin-top:16px;padding-top:14px;border-top:1px solid rgba(25,25,25,.15);font-size:17px;color:#6a665e}
-.ex{font-size:15px;color:var(--fg3)}
-#end{left:0;top:0;width:1920px;height:1080px}
-#endt{position:absolute;left:0;width:1920px;top:392px;text-align:center;font-family:'Anton';text-transform:uppercase;font-size:200px;line-height:1;letter-spacing:.012em}
-#endt i{color:#3f6df0;font-style:normal}
-#ends{position:absolute;left:0;width:1920px;top:640px;text-align:center;font-size:32px;color:var(--fg2)}
+.a{position:absolute;box-sizing:border-box}
+.mono{font-family:'Geist Mono',monospace;text-transform:uppercase;letter-spacing:.13em}
+.disp{font-family:'Anton';text-transform:uppercase;font-weight:400;letter-spacing:.012em;line-height:1.04}
+#brand{left:64px;top:42px;font-size:34px;white-space:nowrap}
+#brand i{color:#3f6df0;font-style:normal;margin:0 .12em}
+#chap{right:64px;top:52px;font-size:20px;color:var(--fg2);white-space:nowrap}
+#note{right:64px;bottom:34px;font-size:16px;color:var(--fg3)}
+.head{left:110px;top:150px;width:900px}
+.head .k{font-size:21px;color:var(--fg2);display:flex;gap:14px;align-items:center}
+.head .k i{width:14px;height:14px;border-radius:4px}
+.head h2{margin:18px 0 16px;font-size:92px}
+.head p{margin:0;font-size:32px;line-height:1.4;color:var(--fg2);max-width:760px}
+.tag{font-size:21px;padding:11px 20px;border-radius:99px;border:1px solid var(--line);background:#222;white-space:nowrap}
+.btn{border-radius:99px;font-size:22px;font-weight:600;text-align:center;padding:13px 0}
+.phone{width:340px;height:660px;border-radius:46px;background:#101010;border:2px solid rgba(251,248,243,.3);box-shadow:0 40px 90px -30px #000;overflow:hidden}
+.phone .notch{position:absolute;left:120px;top:12px;width:100px;height:24px;background:#000;border-radius:14px}
+.phone .hd{position:absolute;left:28px;top:60px;right:28px;font-size:17px;color:var(--fg3)}
+.phone .tt{position:absolute;left:28px;top:90px;right:28px;font-size:33px;font-weight:600;line-height:1.15}
+.box{position:absolute;left:22px;right:22px;border-radius:20px;background:#232323;border:1px solid var(--line);padding:18px 20px}
+.box b{display:block;font-size:24px;line-height:1.25;font-weight:600}
+.box span{display:block;font-size:19px;line-height:1.35;color:var(--fg2);margin-top:6px}
+.lbl{font-size:20px;color:var(--fg2);text-align:center;white-space:nowrap}
+.stat{width:410px;height:470px;border-radius:30px;padding:44px 40px;box-sizing:border-box}
+.stat b{display:block;font-family:'Anton';font-weight:400;font-size:150px;line-height:1}
+.stat b small{font-size:70px;opacity:.7}
+.stat p{margin:26px 0 0;font-size:31px;line-height:1.35}
+.stat span{position:absolute;left:40px;bottom:34px;font-size:18px;opacity:.82}
 </style>
 </head>
 <body>
 <div id="stage">
 <div id="grid"></div>
-<svg id="world" width="1920" height="1080" viewBox="0 0 1920 1080"><g id="cam"></g></svg>
-<svg id="ov" width="1920" height="1080" viewBox="0 0 1920 1080"></svg>
-<div id="tags"></div>
-<div id="cards"></div>
-<div id="insets"></div>
-<div id="phone" class="abs"><div class="bar"></div><div class="in">
-  <div class="hd mono">FootGuard · today</div><div class="tt">Right foot</div>
-  <div class="map"><svg width="210" height="330" viewBox="0 0 210 330" id="pmap" style="left:0"></svg></div>
-  <div class="st"><b id="pst1">Syncing…</b><span id="pst2">Summary from the shoe</span><span class="chip" id="pchip" style="opacity:0">Doctor review requested</span></div>
-</div></div>
-<div id="exl" class="abs ex mono">Example data</div>
-<div id="dash" class="abs"><div class="h mono"><span>Care team</span><span>Example data</span></div>
-  <div class="nm">Demo patient</div><div class="sub">Right foot · 1st metatarsal</div>
-  <div class="rv"><i></i>Review requested</div>
-  <div class="ln">Warmer than the left foot for 2 days.</div>
-  <div class="fn">Screening alert. The clinician decides the next step.</div></div>
-<div id="title" class="abs">Footguard<i>·</i>SoleSense</div>
-<div id="tag" class="abs mono">A sensing insole for therapeutic shoes</div>
-<div id="hdr" class="abs mono" style="font-size:20px;color:var(--fg2)"></div>
-<div id="progress" class="abs mono"><span id="pnum">01 / 08</span><span id="pbars"></span></div>
-<div id="cap" class="abs"></div>
-<div id="end" class="abs"><div id="endt">Footguard <i>360</i> AI</div><div id="ends" class="mono">Concept demo · not a medical device</div></div>
+
+<!-- 1 + 2 · swap the sole, pressure switch -->
+<div class="scene" id="s1">
+  <svg width="1920" height="1080" viewBox="0 0 1920 1080" id="shoeSvg"></svg>
+  <div class="a head" id="h1"><div class="k mono"><i style="background:var(--accent)"></i>Fits the shoe you already wear</div><h2 class="disp">Old sole out.<br>Smart sole in.</h2></div>
+  <div class="a head" id="h2"><div class="k mono"><i style="background:#2bc29c"></i>Pressure switch</div><h2 class="disp">Step in, it's on.<br>Step out, it sleeps.</h2><p>No weight, no power drain. The battery lasts longer.</p></div>
+  <div class="a tag mono" id="tOld" style="color:var(--fg2)">Old insole · removed</div>
+  <div class="a tag mono" id="tNew" style="background:var(--green);border-color:#2bc29c">SoleSense insole · added</div>
+  <div class="a" id="sw" style="left:1270px;top:170px;width:550px;height:150px;border-radius:30px;background:#222;border:1px solid var(--line)">
+    <div class="a" id="swTrack" style="left:36px;top:40px;width:140px;height:70px;border-radius:40px"></div>
+    <div class="a" id="swKnob" style="left:42px;top:46px;width:58px;height:58px;border-radius:50%;background:var(--bone)"></div>
+    <div class="a disp" id="swState" style="left:214px;top:28px;font-size:58px">Sleep</div>
+    <div class="a mono" id="swSub" style="left:216px;top:104px;font-size:17px;color:var(--fg2);white-space:nowrap">Waiting for a foot</div>
+  </div>
+</div>
+
+<!-- 3 · pressure + temperature -->
+<div class="scene" id="s3">
+  <div class="a head" id="h3"><div class="k mono"><i style="background:#7a72ff"></i>Pressure · 6 sites</div><h2 class="disp">Where the<br>load lands</h2><p>High pressure that stays under one spot is the one to watch.</p></div>
+  <div class="a head" id="h4"><div class="k mono"><i style="background:#ee7634"></i>Temperature · 3 sites</div><h2 class="disp">A warm spot is<br>an early warning</h2><p>Each spot is compared with the same spot on the other foot.</p></div>
+  <svg width="1920" height="1080" viewBox="0 0 1920 1080" id="soles"></svg>
+</div>
+
+<!-- 4 · vibration sense -->
+<div class="scene" id="s4">
+  <div class="a head" id="h5" style="width:640px"><div class="k mono"><i style="background:var(--accent)"></i>Vibration sense check</div><h2 class="disp">Can you feel<br>the buzz?</h2><p style="max-width:560px">The insole vibrates under the big toe. It checks the posterior (dorsal) column pathway, from the foot to the brain.</p></div>
+  <svg width="1920" height="1080" viewBox="0 0 1920 1080" id="nerve"></svg>
+  <div class="a phone" id="vph" style="left:1470px;top:200px"><div class="notch"></div><div class="hd mono">Foot check</div><div class="tt">Did you feel the buzz?</div>
+    <div class="a btn" id="vyes" style="left:28px;top:230px;width:284px;background:var(--cobalt)">Yes, I felt it</div>
+    <div class="a btn" style="left:28px;top:306px;width:284px;border:1px solid var(--line)">No</div>
+    <div class="box" id="vres" style="bottom:24px"><b>Felt on the big toe</b><span>A missed buzz is flagged for the doctor.</span></div>
+  </div>
+</div>
+
+<!-- 5 · patient, family, doctor -->
+<div class="scene" id="s5">
+  <div class="a head" id="h6" style="top:110px;width:1700px"><h2 class="disp" style="margin:0;font-size:72px">Patient, family and doctor know together</h2></div>
+  <svg width="1920" height="1080" viewBox="0 0 1920 1080" id="links"></svg>
+  <div class="a phone" id="p1" style="left:470px;top:270px"><div class="notch"></div><div class="hd mono">FootGuard · today</div><div class="tt">Right foot</div>
+    <svg width="340" height="660" id="pmap"></svg>
+    <div class="box" style="bottom:24px"><b>Warm spot found</b><span>Rest the foot. Your doctor has been told.</span></div></div>
+  <div class="a phone" id="p2" style="left:960px;top:270px"><div class="notch"></div><div class="hd mono">Family · caretaker</div><div class="tt">Check on Dad's right foot</div>
+    <div class="box" style="top:200px"><b>Warm spot today</b><span>Under the big toe joint, 2nd day.</span></div>
+    <div class="box" style="top:336px"><b>How you can help</b><span>Look at the sole. Help him rest it.</span></div>
+    <div class="a btn" style="left:28px;top:500px;width:284px;background:var(--cobalt)">Call Dad</div>
+    <div class="a btn" style="left:28px;top:572px;width:284px;border:1px solid var(--line)">Call the clinic</div></div>
+  <div class="a" id="doc" style="left:1430px;top:390px;width:420px;padding:30px 32px;border-radius:24px;background:#f4efe7;color:#191919;box-shadow:0 40px 90px -30px #000">
+    <div class="mono" style="font-size:16px;color:#6a665e">Doctor dashboard</div>
+    <div style="font-size:34px;font-weight:600;margin-top:16px">Demo patient</div>
+    <div style="font-size:21px;color:#58544d;margin-top:4px">Right foot · 1st metatarsal</div>
+    <div style="display:inline-block;margin-top:20px;background:var(--cobalt);color:#fff;border-radius:99px;padding:13px 24px;font-size:23px;font-weight:600">Review requested</div>
+    <div style="margin-top:18px;font-size:22px;line-height:1.35">Warmer than the left foot for 2 days.</div></div>
+  <div class="a lbl mono" id="l0" style="left:80px;top:800px;width:340px">Insole · Bluetooth</div>
+  <div class="a lbl mono" id="l1" style="left:470px;top:955px;width:340px">Patient</div>
+  <div class="a lbl mono" id="l2" style="left:960px;top:955px;width:340px">Family or caretaker</div>
+  <div class="a lbl mono" id="l3" style="left:1430px;top:955px;width:420px">Doctor</div>
+</div>
+
+<!-- 6 · survey -->
+<div class="scene" id="s6">
+  <div class="a head" id="h7" style="top:140px;width:1700px"><div class="k mono"><i style="background:var(--accent)"></i>Our survey · 14 responses · 11 doctors, 3 patients or family</div><h2 class="disp">What they told us</h2></div>
+  <div class="a stat" id="c0" style="left:110px;top:420px;background:var(--red)"><b><em data-n="8" style="font-style:normal">0</em><small>/11</small></b><p>doctors say patients don't notice symptoms</p><span class="mono">The problem</span></div>
+  <div class="a stat" id="c1" style="left:540px;top:420px;background:var(--cobalt)"><b><em data-n="9" style="font-style:normal">0</em><small>/11</small></b><p>doctors say early alerts could help them act sooner</p><span class="mono">Alerts</span></div>
+  <div class="a stat" id="c2" style="left:970px;top:420px;background:var(--green)"><b><em data-n="10" style="font-style:normal">0</em><small>/11</small></b><p>doctors say a record over time helps follow-up</p><span class="mono">Tracking</span></div>
+  <div class="a stat" id="c3" style="left:1400px;top:420px;background:var(--plum)"><b><em data-n="3" style="font-style:normal">0</em><small>/3</small></b><p>patients and family want alerts sent to family</p><span class="mono">Care circle</span></div>
+</div>
+
+<div class="a disp" id="brand">FootGuard<i>·</i>SoleSense</div>
+<div class="a mono" id="chap"></div>
+<div class="a mono" id="note">Concept demo · simulated data · not a medical device</div>
 </div>
 <script src="motion.js"></script>
 <script>
-const {ease,tween,seg,sstep,clamp,lerp,spring}=OM;
-const FPS=30, DUR=55.3, HOLD0=8.4, HOLDN=1.3; window.__meta={dur:DUR,fps:FPS,w:1920,h:1080};
-const C={press:'#7a72ff',temp:'#ee7634',teal:'#2bc29c',tealD:'#0f6b54',accent:'#8aa9ff',bone:'#FBF8F3'};
-const NS='http://www.w3.org/2000/svg';
+const {ease,seg,sstep,clamp,lerp,spring}=OM;
+const FPS=30, DUR=58; window.__meta={dur:DUR,fps:FPS,w:1920,h:1080};
 const $=id=>document.getElementById(id);
 const env=(t,a,b,fi=.45,fo=.35)=>sstep(a,a+fi,t)*(1-sstep(b-fo,b,t));
+const out=(t,a,d=.6)=>ease.expoOut(seg(t,a,a+d));
+const io=(t,a,d=.8)=>ease.cubicInOut(seg(t,a,a+d));
+const put=(el,op,x=0,y=0,s=1)=>{el.style.opacity=op;el.style.transform=`translate(${x.toFixed(1)}px,${y.toFixed(1)}px) scale(${s.toFixed(4)})`;};
+const rise=(el,t,a,dy=34)=>{const k=out(t,a,.7);put(el,k,0,(1-k)*dy);};
 
-// ───────────── shoe geometry (local x: heel 0 → toe 1000; world x = 460 + x)
-const LX=460;
+// ───────── shoe (local x: heel 0 → toe 1000)
 const rock=x=>x<650?0:90*Math.pow((x-650)/350,2);
-const slopeDeg=x=>x<650?0:Math.atan(2*90*(x-650)/(350*350))*180/Math.PI;
-const LAY={
-  out:{yc:752,h:52,dy:155,t0:6.50,ct:36.0},
-  mid:{yc:700,h:54,dy:55, t0:6.65,ct:35.8},
-  ins:{yc:662,h:30,dy:-45,t0:6.80,ct:36.5},
-  cov:{yc:641,dy:-120,t0:6.95,ct:37.0},
-  upp:{dy:-200,t0:7.10,ct:36.8}
-};
-function pl(x0,x1,yc,step=20){const p=[];for(let x=x0;x<x1;x+=step)p.push([x,yc-rock(x)]);p.push([x1,yc-rock(x1)]);return p.map(q=>q[0].toFixed(1)+','+q[1].toFixed(1)).join(' ');}
-function ribbon(x0,x1,yc,h,fill,edge,id){const pts=pl(x0,x1,yc);
-  return `<polyline points="${pts}" fill="none" stroke="${edge}" stroke-width="${h}" stroke-linecap="round" stroke-linejoin="round" data-e="1"/>`+
-         `<polyline points="${pts}" fill="none" stroke="${fill}" stroke-width="${h-4}" stroke-linecap="round" stroke-linejoin="round" data-f="1"/>`;}
-// sensor positions along the sole: x from SITE_POSITIONS y (toe=0 → heel=1); met1/met3 share y so they are staggered
-const PSENS=[{n:'HALLUX',x:850,w:36},{n:'MET 1',x:665,w:40},{n:'MET 3',x:722,w:36},{n:'MET 5',x:600,w:34},{n:'MIDFOOT',x:410,w:46},{n:'HEEL',x:150,w:58}];
-const TSENS=[{n:'HALLUX',x:800},{n:'MET 1',x:615},{n:'HEEL',x:100}];
-const POD={x:428,w:132,h:40}, BAT={x:207,w:116,h:38}, PORT={x:-16,w:18,h:16};
-const upperTop='M 0 640 L -3 470 C -3 392 40 356 100 356 C 205 356 285 440 380 466 C 470 490 570 448 740 440 C 860 436 930 480 1000 532 L 1000 550 ';
+const pl=(x0,x1,yc)=>{const p=[];for(let x=x0;x<x1;x+=20)p.push([x,yc-rock(x)]);p.push([x1,yc-rock(x1)]);return p.map(q=>q[0].toFixed(1)+','+q[1].toFixed(1)).join(' ');};
+const ribbon=(x0,x1,yc,h,fill,edge)=>`<polyline points="${pl(x0,x1,yc)}" fill="none" stroke="${edge}" stroke-width="${h}" stroke-linecap="round" stroke-linejoin="round"/><polyline points="${pl(x0,x1,yc)}" fill="none" stroke="${fill}" stroke-width="${h-5}" stroke-linecap="round" stroke-linejoin="round"/>`;
 let bot='';for(let x=1000;x>=0;x-=25)bot+=`L ${x} ${(640-rock(x)).toFixed(1)} `;
-const UPPER=upperTop+bot+'Z';
-const g=(id,html,extra='')=>`<g id="${id}" ${extra}>${html}</g>`;
-let sh='';
-// outsole
-sh+=g('L_out',`<g id="o_in" clip-path="url(#c_out)">${ribbon(-6,1000,LAY.out.yc,LAY.out.h,'#4b4b46','#85857d')}
-  <line id="ground" x1="-30" x2="1040" y1="${LAY.out.yc+26}" y2="${LAY.out.yc+26}" stroke="${C.accent}" stroke-width="2" stroke-dasharray="10 8" opacity="0"/></g>`);
-// midsole + pods
-let pods=`<rect x="${BAT.x}" y="${LAY.mid.yc-BAT.h/2}" width="${BAT.w}" height="${BAT.h}" rx="8" fill="#0f6b54" stroke="#3fd1a9" stroke-width="2" id="bat"/>
-  <rect x="${BAT.x+BAT.w}" y="${LAY.mid.yc-7}" width="6" height="14" rx="2" fill="#3fd1a9" id="bat2"/>
-  <rect x="${BAT.x-7}" y="${LAY.mid.yc-BAT.h/2-7}" width="${BAT.w+20}" height="${BAT.h+14}" rx="13" fill="none" stroke="${C.teal}" stroke-width="2" stroke-dasharray="6 6" id="seal" opacity="0"/>
-  <text id="battxt" x="${BAT.x+BAT.w/2}" y="${LAY.mid.yc+5}" fill="#d6fff2" font-family="Geist Mono" font-size="14" text-anchor="middle" opacity="0">BATTERY</text>
-  <rect x="${POD.x}" y="${LAY.mid.yc-POD.h/2}" width="${POD.w}" height="${POD.h}" rx="8" fill="#0f6b54" stroke="#3fd1a9" stroke-width="2" id="pod"/>`;
-['MCU','BLE','IMU'].forEach((n,i)=>{const cx=POD.x+8+i*41;
-  pods+=`<g id="chip${n}"><rect x="${cx}" y="${LAY.mid.yc-11}" width="34" height="22" rx="4" fill="#0a4a3b" stroke="#6fe3c3" stroke-width="1.5"/><text x="${cx+17}" y="${LAY.mid.yc+5}" fill="#d6fff2" font-family="Geist Mono" font-size="11.5" font-weight="600" text-anchor="middle">${n}</text></g>`;});
-pods+=`<rect id="port" x="${PORT.x}" y="${LAY.mid.yc-PORT.h/2}" width="${PORT.w}" height="${PORT.h}" rx="4" fill="#0f6b54" stroke="#3fd1a9" stroke-width="2"/>
-  <rect x="${PORT.x+2}" y="${LAY.mid.yc-3}" width="8" height="6" fill="#0a2e25"/>`;
-sh+=g('L_mid',`<g clip-path="url(#c_mid)">${ribbon(0,996,LAY.mid.yc,LAY.mid.h,'#0e0e0e','#4a4a44')}${pods}</g>`);
-// insole + sensors
-let sens='';
-PSENS.forEach((s,i)=>{const y=LAY.ins.yc-rock(s.x)-4;sens+=`<g id="ps${i}" transform="translate(${s.x},${y}) rotate(${slopeDeg(s.x).toFixed(1)})"><rect x="${-s.w/2}" y="-8" width="${s.w}" height="16" rx="4" fill="#6c63f5" stroke="#b8b3ff" stroke-width="1.5"/></g>`;});
-TSENS.forEach((s,i)=>{const y=LAY.ins.yc-rock(s.x)-12;sens+=`<g id="ts${i}" transform="translate(${s.x},${y})"><circle r="8.5" fill="#ee7634" stroke="#ffc3a1" stroke-width="2"/></g>`;});
-sh+=g('L_ins',`<g clip-path="url(#c_ins)">${ribbon(14,986,LAY.ins.yc,LAY.ins.h,'#0f6b54','#35bb94')}<g id="sens">${sens}</g></g>`);
-// cover
-sh+=g('L_cov',`<g clip-path="url(#c_cov)"><polyline points="${pl(14,986,LAY.cov.yc)}" fill="none" stroke="#d8d2c4" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></g>`);
-// upper
-sh+=g('L_upp',`<clipPath id="upclip"><path d="${UPPER}"/></clipPath>
-  <path id="upfill" d="${UPPER}" fill="rgba(251,248,243,0.05)"/>
-  <defs><linearGradient id="gt" x1="0" x2="1"><stop offset="0" stop-color="${C.accent}" stop-opacity="0"/><stop offset="1" stop-color="${C.accent}" stop-opacity="1"/></linearGradient><linearGradient id="gh" x1="0" x2="1"><stop offset="0" stop-color="${C.accent}" stop-opacity="1"/><stop offset="1" stop-color="${C.accent}" stop-opacity="0"/></linearGradient></defs><g clip-path="url(#upclip)"><rect id="toeHi" x="560" y="300" width="460" height="420" fill="url(#gt)" opacity="0"/><rect id="heelHi" x="-20" y="300" width="230" height="420" fill="url(#gh)" opacity="0"/></g>
-  <path id="upline" d="${UPPER}" pathLength="1" fill="none" stroke="#b5b1a7" stroke-width="3" stroke-linejoin="round" stroke-dasharray="1" stroke-dashoffset="1"/>
-  <path id="heelline" d="M 0 640 L -3 470 C -3 392 40 356 100 356 C 125 356 150 362 175 376" fill="none" stroke="${C.accent}" stroke-width="8" stroke-linecap="round" opacity="0"/>
-  <g id="toeArrow" opacity="0"><line x1="870" x2="870" y1="470" y2="${640-rock(870)-14}" stroke="${C.accent}" stroke-width="3"/>
-   <path d="M 862 482 L 870 466 L 878 482 M 862 ${640-rock(870)-26} L 870 ${640-rock(870)-10} L 878 ${640-rock(870)-26}" fill="none" stroke="${C.accent}" stroke-width="3"/></g>`);
-$('cam').innerHTML=`<defs>
- <clipPath id="c_out"><rect id="cr_out" x="-80" y="0" width="1200" height="1000"/></clipPath>
- <clipPath id="c_mid"><rect id="cr_mid" x="-80" y="0" width="1200" height="1000"/></clipPath>
- <clipPath id="c_ins"><rect id="cr_ins" x="-80" y="0" width="1200" height="1000"/></clipPath>
- <clipPath id="c_cov"><rect id="cr_cov" x="-80" y="0" width="1200" height="1000"/></clipPath>
- <filter id="glowA" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
- <g id="shoe" transform="translate(${LX},0)">${sh}</g>`;
+const UPPER='M 0 640 L -3 470 C -3 392 40 356 100 356 C 205 356 285 440 380 466 C 470 490 570 448 740 440 C 860 436 930 480 1000 532 L 1000 550 '+bot+'Z';
+const FOOTSIDE='M 70 60 L 245 60 C 250 250 262 390 340 455 C 430 522 590 520 720 540 C 815 550 872 560 868 586 C 850 604 780 626 700 628 L 130 628 C 60 628 34 592 46 540 C 58 488 96 450 98 360 C 100 250 80 160 70 60 Z';
+const SX=[[850,'#6c63f5'],[722,'#6c63f5'],[665,'#6c63f5'],[600,'#6c63f5'],[410,'#6c63f5'],[150,'#6c63f5']], TX=[800,615,100];
+let smart=ribbon(14,986,642,30,'#0f6b54','#35bb94');
+smart+=`<rect x="250" y="628" width="130" height="28" rx="8" fill="#0a4a3b" stroke="#6fe3c3" stroke-width="2"/><text x="315" y="647" fill="#d6fff2" font-family="Geist Mono" font-size="14" text-anchor="middle">MCU·BLE</text>`;
+SX.forEach(([x,c],i)=>smart+=`<rect class="sens" x="${x-19}" y="${630-rock(x)}" width="38" height="13" rx="4" fill="${c}" stroke="#b8b3ff" stroke-width="1.5"/>`);
+TX.forEach(x=>smart+=`<circle class="sens" cx="${x}" cy="${630-rock(x)}" r="9" fill="#ee7634" stroke="#ffc3a1" stroke-width="2"/>`);
+$('shoeSvg').innerHTML=`<g id="cam"><g transform="translate(460,0)">
+  <path d="${UPPER}" fill="rgba(251,248,243,.05)" stroke="#b5b1a7" stroke-width="3" stroke-linejoin="round"/>
+  ${ribbon(-6,1000,688,62,'#4b4b46','#85857d')}
+  <g id="oldS">${ribbon(14,986,648,24,'#8d7f68','#b7a88c')}</g>
+  <g id="footS" opacity="0"><path d="${FOOTSIDE}" fill="#d9b99b" fill-opacity=".34" stroke="#e8cdb2" stroke-width="3"/></g>
+  <g id="newS">${smart}</g>
+  <g id="press" opacity="0">${[170,420,660,820].map(x=>`<path d="M ${x} 556 v 44 m -12 -14 l 12 16 12 -16" fill="none" stroke="#2bc29c" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>`).join('')}</g>
+</g></g>`;
 
-
-// ───────────── camera
-const CAMS=[ // arrival time, scale, world focus, screen position
- {t:0,   s:1.0, wx:960,wy:566,sx:960,sy:590},
- {t:5.6, s:1.0, wx:960,wy:566,sx:960,sy:590},
- {t:8.0, s:.92, wx:960,wy:545,sx:960,sy:560},
- {t:9.5, s:1.2,wx:960,wy:617,sx:860,sy:690},
- {t:14.2,s:1.2,wx:960,wy:617,sx:860,sy:700},
- {t:18.6,s:2.2, wx:965,wy:745,sx:1180,sy:590},
- {t:22.4,s:2.3, wx:965,wy:745,sx:1180,sy:600},
- {t:25.6,s:1.7, wx:600,wy:745,sx:1130,sy:560},
- {t:29.6,s:1.3, wx:1180,wy:500,sx:1000,sy:575},
- {t:31.8,s:1.3, wx:760, wy:500,sx:1000,sy:575},
- {t:34.0,s:1.2, wx:960, wy:600,sx:960, sy:560},
- {t:37.2,s:.92, wx:960,wy:566,sx:960,sy:590},
- {t:39.0,s:.62, wx:960,wy:566,sx:430,sy:650},
- {t:54, s:.62, wx:960,wy:566,sx:430,sy:650}];
-const MOVE=1.15;
-function cam(t){let i=0;while(i<CAMS.length-1&&t>=CAMS[i+1].t-MOVE)i++;
-  if(i===0)return CAMS[0];
-  const a=CAMS[i-1],b=CAMS[i];
-  const k=ease.cubicInOut(seg(t,b.t-MOVE,b.t));
-  const o={s:Math.exp(lerp(Math.log(a.s),Math.log(b.s),k))};
-  for(const q of['wx','wy','sx','sy'])o[q]=lerp(a[q],b[q],k);
-  return o;}
-let CAM=CAMS[0];
-const proj=(wx,wy)=>({x:CAM.sx+(wx-CAM.wx)*CAM.s,y:CAM.sy+(wy-CAM.wy)*CAM.s});
-
-// ───────────── layer offsets
-function lp(k,t){const L=LAY[k];const e=spring(t-L.t0,.72,13)*(1-ease.cubicInOut(seg(t,L.ct,L.ct+1.5)));return e;}
-const off=(k,t)=>LAY[k].dy*lp(k,t);
-const insY=(x,t,o=0)=>LAY.ins.yc-rock(x)+o+off('ins',t);
-
-// ───────────── cards
-const CALL=[
- {id:'press',t0:9.2,t1:13.9,col:C.press,k:'Pressure · 6 sites',h:'Where the load lands',p:'Hallux, metatarsal heads 1, 3 and 5, midfoot and heel. Sustained high pressure under the metatarsal heads and heel is the one to watch.'},
- {id:'temp',t0:13.9,t1:18.4,col:C.temp,k:'Temperature · 3 sites',h:'A warm spot is an early warning',p:'Hallux, 1st metatarsal and heel. A spot that stays warmer than the other foot can be an early sign of a foot ulcer.'},
- {id:'imu',t0:18.4,t1:22.2,col:C.teal,k:'IMU · motion',h:'Steps and activity',p:'Senses movement, so the app knows the shoe is being worn and walked in.'},
- {id:'mcu',t0:22.2,t1:25.4,col:C.teal,k:'MCU + BLE · electronics pod',h:'Reads, then sends',p:'Reads every sensor, rolls readings into a short summary, and sends it to the phone over Bluetooth LE.',extra:'<span class="pill t">Sensors</span><span style="color:var(--fg3)">&rarr;</span> <span class="pill t">MCU</span><span style="color:var(--fg3)">&rarr;</span> <span class="pill t">BLE</span><span style="color:var(--fg3)">&rarr;</span> <span class="pill t">Phone</span>'},
- {id:'batt',t0:25.4,t1:29.1,col:C.teal,k:'Battery · charging',h:'Sealed in the midsole',p:'A protected battery sits in the midsole, out of the foot’s way. A charging port at the heel tops it up.'},
- {id:'toe',t0:29.1,t1:31.3,col:C.accent,k:'Therapeutic shoe · upper',h:'Wide, extra-depth toe box',p:'Seamless, low-friction lining. Room for the toes means less rubbing.'},
- {id:'heel',t0:31.3,t1:33.5,col:C.accent,k:'Therapeutic shoe · heel',h:'Rigid heel counter',p:'Holds the heel steady inside the shoe.'},
- {id:'rock',t0:33.5,t1:35.9,col:C.accent,k:'Therapeutic shoe · outsole',h:'Rocker outsole',p:'The curved sole helps offload the forefoot with each step.'}
-];
-CALL.forEach((c,i)=>{const d=document.createElement('div');d.className='card';d.style.left='110px';d.style.top=(c.id==='toe'||c.id==='heel'?'690px':'130px');
-  d.innerHTML=`<div class="k mono"><i style="background:${c.col}"></i>${c.k}</div><h2>${c.h}</h2><p>${c.p}</p>${c.extra?'<div style="margin-top:20px">'+c.extra+'</div>':''}`;
-  d.style.opacity=0;$('cards').appendChild(d);c.el=d;});
-$('pbars').innerHTML=CALL.map(()=>'<b></b>').join('');const PB=[...$('pbars').children];
-
-// leader + marker overlay pieces (pre-created)
-const OV=$('ov');
-function mk(tag,attrs,parent=OV){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);parent.appendChild(e);return e;}
-const LEAD=[...Array(4)].map(()=>({ln:mk('line',{stroke:'#FBF8F3','stroke-width':2,'stroke-linecap':'round',opacity:0}),dot:mk('circle',{r:7,fill:'#FBF8F3',opacity:0}),ring:mk('circle',{r:14,fill:'none','stroke-width':2.5,opacity:0})}));
-function leader(i,t,t0,from,to,col){const L=LEAD[i];const k=ease.expoOut(seg(t,t0,t0+.7));
-  if(k<=0){L.ln.setAttribute('opacity',0);L.dot.setAttribute('opacity',0);L.ring.setAttribute('opacity',0);return;}
-  const x=lerp(from.x,to.x,k),y=lerp(from.y,to.y,k);
-  L.ln.setAttribute('x1',from.x);L.ln.setAttribute('y1',from.y);L.ln.setAttribute('x2',x);L.ln.setAttribute('y2',y);L.ln.setAttribute('stroke',col);L.ln.setAttribute('opacity',.95);
-  L.dot.setAttribute('cx',x);L.dot.setAttribute('cy',y);L.dot.setAttribute('fill',col);L.dot.setAttribute('opacity',k>.9?1:0);
-  const ph=((t-t0-.7)%1.4)/1.4;L.ring.setAttribute('cx',to.x);L.ring.setAttribute('cy',to.y);L.ring.setAttribute('stroke',col);
-  L.ring.setAttribute('r',10+ph*26);L.ring.setAttribute('opacity',k>.95?(1-ph)*.9:0);}
-function hideLeads(from=0){for(let i=from;i<LEAD.length;i++){const L=LEAD[i];L.ln.setAttribute('opacity',0);L.dot.setAttribute('opacity',0);L.ring.setAttribute('opacity',0);}}
-// numbered badges (6 pressure + 3 temp)
-const BADGE=[...Array(9)].map((_,i)=>{const gg=mk('g',{opacity:0});const l=mk('line',{'stroke-width':2},gg);const c=mk('circle',{r:17},gg);const tx=mk('text',{'text-anchor':'middle','font-family':'Geist Mono','font-size':19,'font-weight':600,fill:'#fff'},gg);return{gg,l,c,tx};});
-function badge(i,x,y,ty,col,label,k){const b=BADGE[i];if(k<=0){b.gg.setAttribute('opacity',0);return;}
-  b.gg.setAttribute('opacity',clamp(k*1.5,0,1));b.l.setAttribute('x1',x);b.l.setAttribute('x2',x);b.l.setAttribute('y1',lerp(ty,y,0));b.l.setAttribute('y2',y-12);b.l.setAttribute('y1',ty+17);b.l.setAttribute('stroke',col);
-  b.c.setAttribute('cx',x);b.c.setAttribute('cy',ty);b.c.setAttribute('fill',col);b.tx.setAttribute('x',x);b.tx.setAttribute('y',ty+7);b.tx.textContent=label;}
-
-// ───────────── insets (foot plans)
+// ───────── top-view soles
 const FOOT='M .34 .03 C .20 .03 .14 .12 .14 .22 C .10 .34 .12 .48 .20 .60 C .26 .72 .28 .84 .32 .93 C .38 1.0 .58 1.0 .64 .92 C .70 .84 .68 .72 .76 .62 C .86 .50 .90 .38 .86 .30 C .82 .18 .70 .12 .62 .12 C .54 .04 .44 .02 .34 .03 Z';
 const SITES={hallux:[.30,.10],met1:[.28,.30],met3:[.50,.30],met5:[.72,.36],midfoot:[.62,.60],heel:[.48,.88]};
-function footSVG(w,h,id,inner,mirror=false){return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" style="overflow:visible;position:relative;display:block"><g transform="${mirror?`translate(${w},0) scale(-1,1)`:''}"><path d="${FOOT}" transform="scale(${w},${h})" fill="rgba(251,248,243,.05)" stroke="rgba(251,248,243,.45)" stroke-width="2" vector-effect="non-scaling-stroke"/>${inner(w,h)}</g></svg>`;}
-// pressure inset
-const PI={x:1450,y:130,w:230,h:350};
-const pDots=[['hallux','HALLUX','r'],['met1','MET 1','l'],['met3','MET 3','t'],['met5','MET 5','r'],['midfoot','MIDFOOT','r'],['heel','HEEL','r']];
-let pin=document.createElement('div');pin.className='abs';pin.style.cssText=`left:${PI.x}px;top:${PI.y}px;width:${PI.w+220}px;height:${PI.h+50}px;opacity:0`;
-pin.innerHTML=`<div class="mono" style="position:absolute;left:0;top:-38px;font-size:19px;color:var(--fg3)">Right foot, from above</div><div style="position:absolute;left:110px;top:0">${footSVG(PI.w,PI.h,'pf',()=>'')}</div>`;
-const pdEls=[];pDots.forEach(([s,n,side],i)=>{const [fx,fy]=SITES[s];const cx=110+fx*PI.w,cy=fy*PI.h;
-  const d=document.createElement('div');d.style.cssText=`position:absolute;left:${cx-17}px;top:${cy-17}px;width:34px;height:34px;border-radius:50%;background:${C.press};color:#fff;font:600 19px 'Geist Mono';text-align:center;line-height:34px;opacity:0`;d.textContent=i+1;pin.appendChild(d);
-  const l=document.createElement('div');l.className='mono';l.style.cssText=`position:absolute;font-size:16px;color:var(--fg2);white-space:nowrap;opacity:0;`+(side==='r'?`left:${cx+26}px;top:${cy-10}px`:side==='l'?`right:${PI.w+220-cx+26}px;top:${cy-10}px`:`left:${cx-30}px;top:${cy-44}px`);l.textContent=n;pin.appendChild(l);pdEls.push([d,l]);});
-$('insets').appendChild(pin);
-// temp inset: two feet
-const TI={x:1510,y:150,w:150,h:240};
-let tin=document.createElement('div');tin.className='abs';tin.style.cssText=`left:${TI.x}px;top:${TI.y}px;width:520px;height:500px;opacity:0`;
-function tdots(warm){return (w,h)=>Object.entries({hallux:SITES.hallux,met1:SITES.met1,heel:SITES.heel}).map(([k,[x,y]])=>{const wm=warm&&k==='met1';return `${wm?`<circle id="warmglow" cx="${x*w}" cy="${y*h}" r="${.5*w}" fill="url(#wg)"/>`:''}<circle cx="${x*w}" cy="${y*h}" r="${wm?11:8}" fill="${C.temp}" stroke="#ffc3a1" stroke-width="2"/>`;}).join('');}
-tin.innerHTML=`<svg width="0" height="0"><defs><radialGradient id="wg"><stop offset="0" stop-color="#ff8a3d" stop-opacity=".95"/><stop offset="1" stop-color="#ee7634" stop-opacity="0"/></radialGradient></defs></svg>
-<div class="mono" style="position:absolute;left:0;top:-38px;font-size:19px;color:var(--fg3)">Same spot, both feet</div>
-<div style="position:absolute;left:0;top:30px">${footSVG(TI.w,TI.h,'',tdots(false),true)}<div class="mono" style="font-size:19px;color:var(--fg2);text-align:center;margin-top:14px">Left</div></div>
-<div style="position:absolute;left:190px;top:30px">${footSVG(TI.w,TI.h,'',tdots(true),false)}<div class="mono" style="font-size:19px;color:var(--fg2);text-align:center;margin-top:14px">Right</div></div>
-<div id="warmtag" class="mono" style="position:absolute;left:150px;top:350px;font-size:20px;color:#ffb48c;opacity:0;white-space:nowrap">&uarr; warmer · review</div>`;
-$('insets').appendChild(tin);
-// imu waveform inset (inside card area, lower right of card)
-const wv=document.createElement('div');wv.className='abs';wv.style.cssText='left:110px;top:430px;width:700px;height:150px;opacity:0';
-wv.innerHTML=`<svg width="700" height="120" style="overflow:visible"><polyline id="wvl" fill="none" stroke="${C.teal}" stroke-width="3" stroke-linejoin="round"/></svg><div id="wvt" class="mono" style="font-size:20px;color:var(--fg2);margin-top:10px"></div>`;
-$('insets').appendChild(wv);
-const LB0=document.createElement('div'),LB1=document.createElement('div');[[LB0,'Battery'],[LB1,'Charging port']].forEach(([e,tx])=>{e.className='abs mono';e.style.cssText='font-size:20px;color:#8be6cc;white-space:nowrap;opacity:0';e.textContent=tx;$('tags').appendChild(e);});
-// layer tags
-const TAGS=[['cov','Top cover','Soft, washable'],['ins','Sensor insole','6 pressure + 3 temperature'],['mid','Midsole','Cushioned · holds the parts'],['out','Outsole','Rocker shape']];
-TAGS.forEach(([k,a,b],i)=>{const d=document.createElement('div');d.className='lt mono';d.innerHTML=`${a}<b>${b}</b>`;d.style.opacity=0;$('tags').appendChild(d);TAGS[i].push(d);});
-const tagLn=TAGS.map(()=>mk('line',{stroke:'rgba(251,248,243,.45)','stroke-width':1.5,opacity:0}));
+const sole=(x,y,w,h,mirror,inner,fill='rgba(251,248,243,.05)')=>`<g transform="translate(${x},${y})"><g transform="${mirror?`translate(${w},0) scale(-1,1)`:''}"><path d="${FOOT}" transform="scale(${w},${h})" fill="${fill}" stroke="rgba(251,248,243,.45)" stroke-width="2" vector-effect="non-scaling-stroke"/>${inner}</g></g>`;
+const NAMES=['Big toe','1st met','3rd met','5th met','Midfoot','Heel'];
+const keys=['hallux','met1','met3','met5','midfoot','heel'];
+let pd='';keys.forEach((k,i)=>{const [fx,fy]=SITES[k];const cx=fx*420,cy=fy*680;pd+=`<g class="pdot" data-i="${i}" opacity="0"><circle cx="${cx}" cy="${cy}" r="30" fill="#6c63f5" stroke="#b8b3ff" stroke-width="3"/><text x="${cx}" y="${cy+9}" text-anchor="middle" fill="#fff" font-family="Geist Mono" font-size="26" font-weight="600">${i+1}</text></g>`;});
+const tdots=warm=>['hallux','met1','heel'].map(k=>{const [fx,fy]=SITES[k];const w=warm&&k==='met1';return `${w?`<circle id="glow" cx="${fx*300}" cy="${fy*500}" r="150" fill="url(#wg)"/>`:''}<circle cx="${fx*300}" cy="${fy*500}" r="${w?20:15}" fill="#ee7634" stroke="#ffc3a1" stroke-width="3"/>`;}).join('');
+const mono=(x,y,s,txt,fill='rgba(251,248,243,.78)',anchor='middle')=>`<text x="${x}" y="${y}" fill="${fill}" font-family="Geist Mono" font-size="${s}" letter-spacing="2" text-anchor="${anchor}">${txt}</text>`;
+$('soles').innerHTML=`<defs><radialGradient id="wg"><stop offset="0" stop-color="#ff8a3d" stop-opacity=".95"/><stop offset="1" stop-color="#ee7634" stop-opacity="0"/></radialGradient></defs>
+ <g id="gp">${sole(1180,200,420,680,false,pd)}${keys.map((k,i)=>{const [fx,fy]=SITES[k];const r=[2,3,5].includes(i)||i===0||i===4;const left=i===1||i===0;const x=1180+fx*420+(left?-48:48),y=200+fy*680+8;return `<g class="pn" opacity="0">${i===2?mono(1180+fx*420,200+fy*680-46,21,NAMES[i].toUpperCase()):mono(x,y,21,NAMES[i].toUpperCase(),'rgba(251,248,243,.78)',left?'end':'start')}</g>`;}).join('')}</g>
+ <g id="gt">${sole(1030,300,300,500,true,tdots(false))}${sole(1480,300,300,500,false,tdots(true))}${mono(1180,860,24,'LEFT')}${mono(1630,860,24,'RIGHT')}<g id="warm" opacity="0">${mono(1630,262,24,'↑ WARMER · REVIEW','#ffb48c')}</g></g>`;
 
-// phone map
-$('pmap').innerHTML=`<defs><radialGradient id="hw"><stop offset="0" stop-color="#ff7a2e"/><stop offset=".45" stop-color="#ee7634" stop-opacity=".7"/><stop offset="1" stop-color="#ee7634" stop-opacity="0"/></radialGradient>
-<radialGradient id="hc"><stop offset="0" stop-color="#4f6bd8" stop-opacity=".55"/><stop offset="1" stop-color="#4f6bd8" stop-opacity="0"/></radialGradient><clipPath id="pfc"><path d="${FOOT}" transform="scale(210,330)"/></clipPath></defs>
-<path d="${FOOT}" transform="scale(210,330)" fill="#1b1b1b" stroke="rgba(251,248,243,.5)" stroke-width="2" vector-effect="non-scaling-stroke"/>
-<g clip-path="url(#pfc)" id="pheat">${Object.entries(SITES).map(([k,[x,y]])=>k==='met1'?'':`<circle cx="${x*210}" cy="${y*330}" r="46" fill="url(#hc)"/>`).join('')}
-<circle id="pwarm" cx="${.28*210}" cy="${.30*330}" r="60" fill="url(#hw)"/></g>
-<path d="${FOOT}" transform="scale(210,330)" fill="none" stroke="rgba(251,248,243,.5)" stroke-width="2" vector-effect="non-scaling-stroke"/>`;
+// ───────── nerve pathway
+const NP='M 897 590 C 960 700 1160 710 1160 610 L 1160 480 C 1160 430 1210 400 1210 330';
+$('nerve').innerHTML=`
+ ${sole(800,540,240,400,false,'')}
+ <path id="npbase" d="${NP}" fill="none" stroke="rgba(251,248,243,.18)" stroke-width="8" stroke-linecap="round"/>
+ <path id="nplive" d="${NP}" pathLength="1" fill="none" stroke="#8aa9ff" stroke-width="8" stroke-linecap="round" stroke-dasharray="1" stroke-dashoffset="1"/>
+ <g id="cord" transform="translate(1160,520)"><ellipse rx="104" ry="88" fill="#262626" stroke="rgba(251,248,243,.45)" stroke-width="2"/>
+  <path d="M -8 0 C -30 -34 -56 -52 -60 -40 C -62 -26 -34 -8 -30 4 C -52 22 -56 56 -38 56 C -22 54 -16 22 0 14 C 16 22 22 54 38 56 C 56 56 52 22 30 4 C 34 -8 62 -26 60 -40 C 56 -52 30 -34 8 0 Z" fill="#4a4a44"/>
+  <path id="dcol" d="M -34 -72 C -12 -84 12 -84 34 -72 L 4 -8 L -4 -8 Z" fill="#8aa9ff"/></g>
+ <g id="brain" transform="translate(1210,290)"><path d="M -78 6 C -92 -34 -52 -66 -18 -52 C 0 -76 46 -70 56 -44 C 92 -40 98 6 70 20 C 68 50 26 54 12 34 C -8 52 -50 46 -52 24 C -64 28 -76 20 -78 6 Z" fill="#262626" stroke="rgba(251,248,243,.6)" stroke-width="3"/><path d="M -40 -20 q 22 -14 36 6 q 16 -20 40 -4 M -30 12 q 20 -12 34 4 q 20 -14 38 -2" fill="none" stroke="rgba(251,248,243,.45)" stroke-width="3" stroke-linecap="round"/></g>
+ ${mono(1210,196,20,'BRAIN')}
+ <g>${mono(1284,512,20,'DORSAL COLUMN','#8aa9ff','start')}${mono(1284,544,18,'SPINAL CORD','rgba(251,248,243,.6)','start')}</g>
+ <circle class="ring" cx="897" cy="590" r="20" fill="none" stroke="#8aa9ff" stroke-width="3"/><circle class="ring" cx="897" cy="590" r="20" fill="none" stroke="#8aa9ff" stroke-width="3"/><circle class="ring" cx="897" cy="590" r="20" fill="none" stroke="#8aa9ff" stroke-width="3"/>
+ <g id="motor"><circle cx="897" cy="590" r="26" fill="#1d4ed8" stroke="#8aa9ff" stroke-width="3"/><path d="M 884 590 q 6 -12 13 0 t 13 0" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/></g>
+ ${mono(920,990,20,'VIBRATOR IN THE INSOLE')}
+ <circle id="pulse" r="15" fill="#fff"/>`;
 
-// ───────────── frame
-const place=(el,x,y,s=1,op=1)=>{el.style.transform=`translate(${x.toFixed(1)}px,${y.toFixed(1)}px) scale(${s.toFixed(4)})`;el.style.opacity=op;};
-function glow(el,level,col){ // level: 1 emphasised, 0 neutral, -1 dim
-  el.style.opacity=level<0?.28:1; el.style.filter=level>0?`drop-shadow(0 0 ${6+level*8}px ${col})`:'none';}
-let titleW=0;
-function seek(real){
-  const t=real<HOLD0?real:(real<HOLD0+HOLDN?HOLD0:real-HOLDN);
-  CAM=cam(t);
-  $('cam').setAttribute('transform',`translate(${CAM.sx - CAM.wx*CAM.s},${CAM.sy - CAM.wy*CAM.s}) scale(${CAM.s})`);
-  // build / wipe
-  const build={out:2.35,mid:2.6,ins:2.85,cov:3.1};
-  for(const k in build){const w=ease.expoOut(seg(t,build[k],build[k]+1.4));$('cr_'+k).setAttribute('width',(1200*w).toFixed(1));$('cr_'+k).setAttribute('x',-80);
-    $('cr_'+k).setAttribute('width',(20+1100*w).toFixed(1));
-    const L=$('L_'+(k==='cov'?'cov':k==='ins'?'ins':k==='mid'?'mid':'out'));L.style.opacity=t<build[k]?0:1;}
-  // upper draw-in
-  const up=ease.cubicInOut(seg(t,3.2,5.0));$('upline').setAttribute('stroke-dashoffset',(1-up).toFixed(4));
-  $('upfill').style.opacity=sstep(4.2,5.2,t);
-  // explode transforms
-  for(const k of['out','mid','ins','cov','upp']){$('L_'+k).setAttribute('transform',`translate(0,${off(k,t).toFixed(2)})`);}
-  // upper ghost / emphasis
-  const feat=env(t,29.0,35.9,.6,.5), integ=1;
-  const exploded=sstep(6.4,8,t)*(1-sstep(35.5,37,t));
-  const ghost=lerp(1,.3,exploded*(1-feat));
-  // emphasis by callout window
-  const A=id=>{const c=CALL.find(c=>c.id===id);return env(t,c.t0,c.t1,.5,.4);};
-  const aP=A('press'),aT=A('temp'),aI=A('imu'),aM=A('mcu'),aB=A('batt'),aToe=A('toe'),aHeel=A('heel'),aRock=A('rock');
-  const sensorPhase=aP+aT+aI+aM+aB; // dim non-focus during sensor tour
-  const focusLayer=(k,v)=>{$('L_'+k).style.opacity=v;};
-  const dimOthers=env(t,9.2,29.1,.6,.5), dimFeat=feat;
-  // layers: during sensor callouts keep all visible at .55 except focus; during features dim non-upper
-  const base=t<build.cov?1:1;
-  const pf=env(t,18.4,29.1,.7,.6), pfk=lerp(1,.06,pf);
-  $('L_upp').style.opacity=ghost*pfk*lerp(1,.25,aRock);
-  $('L_cov').style.opacity=(t<build.cov?0:lerp(1,.5,dimOthers)*lerp(1,.3,dimFeat))*pfk;
-  $('L_ins').style.opacity=(t<build.ins?0:lerp(1,.9,dimOthers)*lerp(1,.3,dimFeat))*pfk;
-  $('L_mid').style.opacity=t<build.mid?0:lerp(1,.35,dimFeat*(1-aRock));
-  $('L_out').style.opacity=(t<build.out?0:lerp(1,.35,dimOthers*(1-aB)))*(dimFeat>0&&aRock<.5?lerp(1,.3,dimFeat):1)*(aB>0?lerp(1,.25,aB):pfk);
-  // part glows
-  PSENS.forEach((s,i)=>{const e=$('ps'+i);const k=env(t,10.0+i*.42,13.9,.3,.4);e.style.filter=k>0?`drop-shadow(0 0 ${8*k}px ${C.press})`:'none';
-    const pop=aP>0?1+.35*Math.exp(-Math.max(0,t-(10.0+i*.42))*5)*sstep(10.0+i*.42-.01,10.0+i*.42,t):1;
-    e.querySelector('rect').setAttribute('transform',`scale(1,${pop.toFixed(3)})`);});
-  TSENS.forEach((s,i)=>{const e=$('ts'+i);const st=14.6+i*.5;const k=env(t,st,18.4,.3,.4);e.style.filter=k>0?`drop-shadow(0 0 ${10*k}px ${C.temp})`:'none';
-    const warm=(i===1)?1+.25*aT*sstep(16.2,16.8,t)*(.5+.5*Math.sin((t-16.2)*7)):1;e.setAttribute('transform',`translate(${s.x},${insY(s.x,0,-12)-off('ins',0)}) scale(${warm.toFixed(3)})`);});
-  // dim sensor types that are not the focus
-  $('sens').querySelectorAll('[id^=ps]').forEach(e=>{e.style.opacity=1-.7*aT*1;});
-  $('sens').querySelectorAll('[id^=ts]').forEach(e=>{e.style.opacity=1-.7*aP*1;});
-  // pod chips
-  const chipLvl=n=>n==='IMU'?aI:(aM);
-  ['MCU','BLE','IMU'].forEach(n=>{const e=$('chip'+n);const l=(n==='IMU')?aI:aM;e.style.opacity=lerp(1,.35,(aI+aM>0)?1-l:0);e.style.filter=l>0?`drop-shadow(0 0 ${9*l}px #3fe0b5)`:'none';});
-  $('pod').style.filter=(aI+aM>0)?`drop-shadow(0 0 ${8*(aI+aM)}px #3fe0b5)`:'none';
-  const bl=env(t,25.4,29.1,.5,.4);const sealK=sstep(26.0,26.6,t)*(1-sstep(28.0,28.5,t))*(.6+.4*Math.sin(t*5));
-  $('seal').setAttribute('opacity',(env(t,25.8,28.6,.4,.4)*(.65+.35*Math.sin(t*5))).toFixed(3));$('battxt').setAttribute('opacity',bl);
-  $('bat').style.filter=bl>0?`drop-shadow(0 0 ${8*bl}px #3fe0b5)`:'none';
-  $('port').style.filter=env(t,27.0,29.1,.4,.4)>0?`drop-shadow(0 0 ${12*env(t,27.0,29.1,.4,.4)}px #6ff0c8)`:'none';
-  // therapeutic highlights
-  $('toeHi').setAttribute('opacity',(aToe*(.5+.1*Math.sin(t*4))).toFixed(3));$('toeArrow').setAttribute('opacity',aToe*sstep(29.8,30.3,t));
-  $('heelHi').setAttribute('opacity',(aHeel*(.55+.1*Math.sin(t*4))).toFixed(3));$('heelline').setAttribute('opacity',aHeel);
-  $('upline').style.stroke=(aToe+aHeel)>0?C.accent:'#b5b1a7';
-  $('ground').setAttribute('opacity',aRock);
-  $('L_out').querySelector('[data-e]').setAttribute('stroke',aRock>.05?C.accent:'#85857d');$('L_out').querySelector('[data-f]').setAttribute('stroke',aRock>.05?'#56648f':'#4b4b46');
-  // title
-  { const tIn=ease.expoOut(seg(t,.2,1.3)), tM=ease.cubicInOut(seg(t,2.0,3.3));
-    const s=lerp(1,.205,tM), w=titleW*s;
-    const x=lerp((1920-titleW)/2,64,tM), y=lerp(425,34,tM);
-    const el=$('title');place(el,x,y+ (1-tIn)*36,s,tIn*(1-sstep(48.0,48.7,t)));
-    place($('tag'),(1920-$('tag').offsetWidth)/2,lerp(640,640,0)+(1-tIn)*20,1,tIn*(1-sstep(1.8,2.4,t)));}
-  // progress
-  { const idx=CALL.findIndex(c=>t>=c.t0-.3&&t<c.t1+.0);const vis=t>=9&&t<36.3;place($('progress'),0,0,1,vis?1:0);
-    const n=Math.max(0,idx);$('pnum').textContent=String(n+1).padStart(2,'0')+' / 08 ';PB.forEach((b,i)=>b.style.background=i<n?'rgba(251,248,243,.7)':i===n?CALL[n].col:'rgba(251,248,243,.18)');}
-  // layer tags (explode)
-  { const kTag=env(real,7.6,9.6,.5,.5); const cc=CAMS[2];
-    TAGS.forEach(([k,a,b,el],i)=>{const L=LAY[k];const yc=(k==='cov'?LAY.cov.yc:L.yc)+L.dy;const p=proj(LX+(k==='out'?-6:k==='mid'?0:14),yc);
-      const x=440, y=p.y; const op=kTag*sstep(0,1,seg(real,7.7+i*.25,8.3+i*.25));
-      el.style.transform=`translate(${x-(el.offsetWidth||0)}px,${(y-34).toFixed(1)}px)`;el.style.opacity=op;el.style.textAlign='right';
-      const ln=tagLn[i];ln.setAttribute('x1',x+12);ln.setAttribute('x2',p.x-20);ln.setAttribute('y1',y);ln.setAttribute('y2',y);ln.setAttribute('opacity',op);});
-  }
-  // cards
-  hideLeads(0);
-  CALL.forEach((c,i)=>{const k=spring(t-c.t0,.8,16),o=1-sstep(c.t1-.35,c.t1,t);
-    const vis=t>=c.t0-.02&&t<c.t1+.05;place(c.el,0,(1-k)*30,.97+.03*k,vis?clamp(k*2,0,1)*o:0);});
-  // pressure callout
-  { const a=aP; place(pin,0,(1-ease.expoOut(seg(t,9.5,10.4)))*24,1,a);
-    PSENS.forEach((s,i)=>{const st=10.0+i*.42;const k=ease.expoOut(seg(t,st,st+.5))*a;
-      const wp=proj(LX+s.x,insY(s.x,t,-4-rock(s.x)*0)-4+4); const top=proj(LX+s.x,insY(s.x,t)-LAY.ins.h/2-4);
-      badge(i,top.x,top.y,top.y-72-(i%2)*0,C.press,String(i+1),a*k);
-      const [d,l]=pdEls[i];d.style.opacity=k;l.style.opacity=k*.95;d.style.transform=`scale(${.7+.3*ease.backOut(seg(t,st,st+.5))})`;});
-    if(a<=0){PSENS.forEach((s,i)=>badge(i,0,0,0,C.press,'',0));}
-  }
-  // temperature callout
-  { const a=aT; place(tin,0,(1-ease.expoOut(seg(t,14.3,15.1)))*24,1,a);
-    $('warmtag').style.opacity=sstep(16.3,16.9,t);
-    $('warmglow')&&0;
-    const wg=tin.querySelectorAll('#warmglow')[0];if(wg)wg.setAttribute('opacity',(.7+.3*Math.sin((t-16)*6)).toFixed(3)*sstep(16.1,16.7,t));
-    TSENS.forEach((s,i)=>{const st=14.6+i*.5;const k=ease.expoOut(seg(t,st,st+.5))*a;const top=proj(LX+s.x,insY(s.x,t)-LAY.ins.h/2-12);
-      badge(6+i,top.x,top.y,top.y-72,C.temp,'T'+(i+1),k);});
-    if(a<=0){TSENS.forEach((s,i)=>badge(6+i,0,0,0,C.temp,'',0));}
-    if(aP<=0&&aT>0){} }
-  // hide unused badges when neither
-  
-  if(aT<=0&&aP>0){}
-  // IMU
-  { const a=aI; place(wv,0,0,1,a);
-    const act=sstep(20.0,20.6,t);let pts='';for(let x=0;x<=700;x+=7){const u=x/700*6+t*3.2;const amp=act*(26+14*Math.sin(u*1.7))*Math.abs(Math.sin(u*2.1+.4))+1.2;pts+=`${x},${(60-amp*Math.sin(u*9)).toFixed(1)} `;}
-    $('wvl').setAttribute('points',pts);$('wvt').textContent=act>.5?'Moving · steps counted · shoe in use':'Still · nothing to count';
-    if(a>0){const pp=proj(965,off('mid',t)+745-LAY.mid.dy*0);const pod=proj(LX+POD.x+POD.w*.83,LAY.mid.yc+off('mid',t));
-      const ic=proj(LX+POD.x+107,LAY.mid.yc+off('mid',t)-11);leader(0,t,18.9,{x:700,y:560},ic,C.teal);} }
-  // MCU
-  { if(aM>0){const pod=proj(LX+POD.x+POD.w*.33,LAY.mid.yc+off('mid',t));const pod2=proj(LX+POD.x+POD.w*.5,LAY.mid.yc+off('mid',t)-POD.h/2);
-      const mc=proj(LX+POD.x+45,LAY.mid.yc+off('mid',t)-11);leader(0,t,22.7,{x:700,y:514},mc,C.teal);} }
-  // battery + port
-  { if(aB<=0){LB0.style.opacity=0;LB1.style.opacity=0;}
-    if(aB>0){const b=proj(LX+BAT.x+BAT.w/2,LAY.mid.yc+off('mid',t));const p=proj(LX+PORT.x+PORT.w/2,LAY.mid.yc+off('mid',t));
-      const bt={x:b.x,y:b.y-19*CAM.s};leader(0,t,25.9,{x:560,y:440},bt,C.teal);leader(1,t,27.1,{x:330,y:440},{x:p.x,y:p.y-8*CAM.s},C.teal);
-      place(LB1,p.x-60,p.y+30*CAM.s,1,sstep(27.7,28.2,t)*aB);} }
-  // therapeutic
-  { if(aToe>0){const a=proj(LX+880,485+off('upp',t));leader(0,t,29.9,{x:560,y:690},a,C.accent);}
-    if(aHeel>0){const a=proj(LX+30,545+off('upp',t));leader(0,t,32.1,{x:420,y:690},a,C.accent);}
-    if(aRock>0){const a=proj(LX+920,LAY.out.yc-rock(920)+off('out',t)+8);leader(0,t,34.3,{x:520,y:394},a,C.accent);} }
-  // ── integration
-  { const camMv=ease.cubicInOut(seg(t,37.5,39));
-    // phone
-    const pk=spring(t-39.3,.8,14),pOut=1-sstep(48.0,48.7,t);const px=930,py=190;
-    place($('phone'),px+(1-pk)*80,py,1,clamp(pk*2,0,1)*pOut);
-    place($('exl'),px+8,py+706,1,clamp(pk*2,0,1)*pOut);
-    const synced=sstep(41.4,41.8,t);const warm=sstep(41.6,42.4,t);
-    $('pst1').textContent=t<41.4?'Waiting for the shoe…':'Warm spot on your foot';
-    $('pst2').textContent=t<41.4?'Summary arrives over Bluetooth LE':'1st metatarsal, warmer than your left foot';
-    $('pheat').style.opacity=synced; $('pwarm').setAttribute('r',(52+8*Math.sin(t*4)).toFixed(1));$('pwarm').style.opacity=warm;
-    $('pchip').style.opacity=sstep(44.6,45.1,t);
-    // dash
-    const dk=spring(t-44.6,.8,14);place($('dash'),1400+(1-dk)*70,270,1,clamp(dk*2,0,1)*pOut);
-    // BLE pulses + links
-    const pod=proj(LX+POD.x+POD.w/2,LAY.mid.yc);const phL={x:px,y:py+350};
-    const bleOn=env(t,40.0,43.4,.3,.6);
-    OVR.forEach((c,i)=>{const ph=((t-40.0-i*.55)%1.65)/1.65;const o=(t>40.0+i*.55&&t<43.4)?(1-ph)*.9*bleOn:0;c.setAttribute('cx',pod.x);c.setAttribute('cy',pod.y);c.setAttribute('r',(10+ph*190).toFixed(1));c.setAttribute('opacity',Math.max(0,o).toFixed(3));});
-    const lk=ease.cubicInOut(seg(t,40.3,41.2));
-    link1.setAttribute('x1',pod.x);link1.setAttribute('y1',pod.y);link1.setAttribute('x2',lerp(pod.x,phL.x,lk));link1.setAttribute('y2',lerp(pod.y,phL.y,lk));link1.setAttribute('opacity',lk>0?.9:0);
-    const pkt=seg(t,40.5,41.4);dot1.setAttribute('cx',lerp(pod.x,phL.x,pkt));dot1.setAttribute('cy',lerp(pod.y,phL.y,pkt));dot1.setAttribute('opacity',pkt>0&&pkt<1?1:0);
-    const bleLabel=$('blel');bleLabel.style.opacity=lk*(1-sstep(43.6,44.2,t))*(t>37?1:0);place(bleLabel,lerp(pod.x,phL.x,.66)-70,lerp(pod.y,phL.y,.66)-62,1,bleLabel.style.opacity);
-    const l2=ease.cubicInOut(seg(t,43.8,44.7));const a2={x:px+340,y:py+330},b2={x:1400,y:440};
-    link2.setAttribute('x1',a2.x);link2.setAttribute('y1',a2.y);link2.setAttribute('x2',lerp(a2.x,b2.x,l2));link2.setAttribute('y2',lerp(a2.y,b2.y,l2));link2.setAttribute('opacity',l2>0?.9*pOut:0);
-    const pk2=seg(t,44.0,44.8);dot2.setAttribute('cx',lerp(a2.x,b2.x,pk2));dot2.setAttribute('cy',lerp(a2.y,b2.y,pk2));dot2.setAttribute('opacity',(pk2>0&&pk2<1?1:0));
-    // captions
-    const caps=[[39.5,42.0,'The shoe sends a summary over Bluetooth LE'],[42.0,44.4,'The app shows where it is warm'],[44.4,47.2,'The care team is asked to review'],[47.2,48.3,'Screening and escalation, not diagnosis']];
-    let ct='',co=0;caps.forEach(([a,b,s])=>{const o=env(t,a,b,.4,.3);if(o>co){co=o;ct=s;}});$('cap').textContent=ct;place($('cap'),0,(1-co)*14,1,co);
-    // header text becomes small header
-    place($('hdr'),0,0,1,0);
-  }
-  // end card
-  { const ek=ease.cubicInOut(seg(t,48.2,49.4));const e=$('end');place(e,0,(1-ek)*30,1,ek);
-    $('endt').style.transform=`scale(${.96+.04*ek})`; const s2=ease.expoOut(seg(t,49.0,50));$('ends').style.opacity=s2;$('ends').style.transform=`translateY(${(1-s2)*16}px)`;
-    const shoeOut=1-sstep(48.0,48.8,t);$('cam').style.opacity=shoeOut;}
-  // fade integ elements during end handled above
-  OV.style.opacity=1-sstep(48.0,48.6,t);
+// ───────── care circle
+const IN_X=70;
+$('links').innerHTML=`<g id="mini" transform="translate(${IN_X},590) scale(.35)"><g transform="translate(0,-420)"><path d="${UPPER}" fill="rgba(251,248,243,.06)" stroke="#b5b1a7" stroke-width="6"/>${ribbon(-6,1000,700,62,'#4b4b46','#85857d')}${smart}</g></g>
+ <path id="k1" d="M 260 650 C 320 540 400 520 470 560" pathLength="1" fill="none" stroke="#2bc29c" stroke-width="5" stroke-dasharray="1" stroke-dashoffset="1"/>
+ <path id="k2" d="M 810 430 C 860 380 910 380 960 430" pathLength="1" fill="none" stroke="#8aa9ff" stroke-width="5" stroke-dasharray="1" stroke-dashoffset="1"/>
+ <path id="k3" d="M 780 292 C 960 170 1480 190 1620 385" pathLength="1" fill="none" stroke="#8aa9ff" stroke-width="5" stroke-dasharray="1" stroke-dashoffset="1"/>
+ <circle class="pk" r="12" fill="#fff"/><circle class="pk" r="12" fill="#fff"/><circle class="pk" r="12" fill="#fff"/>`;
+$('pmap').innerHTML=`<defs><radialGradient id="hw"><stop offset="0" stop-color="#ff7a2e"/><stop offset=".5" stop-color="#ee7634" stop-opacity=".7"/><stop offset="1" stop-color="#ee7634" stop-opacity="0"/></radialGradient></defs>${sole(70,160,200,320,false,`<circle id="pwarm" cx="56" cy="96" r="62" fill="url(#hw)"/>`,'#1b1b1b')}`;
+
+const CHAPS=[[0,'Drop-in insole'],[9.5,'Wakes on pressure'],[18,'What it senses'],[26,'Nerve check'],[35,'Care circle'],[46,'Survey']];
+const SCENES=[['s1',0,18],['s3',18,26],['s4',26,35],['s5',35,46],['s6',46,DUR+1]];
+function along(path,dot,k){if(k<=0||k>=1){dot.style.opacity=0;return;}const p=path.getPointAtLength(path.getTotalLength()*k);dot.setAttribute('cx',p.x);dot.setAttribute('cy',p.y);dot.style.opacity=1;}
+
+function seek(t){
+  for(const [id,a,b] of SCENES){$(id).style.opacity=a===0?1-sstep(b-.35,b,t):env(t,a,b,.45,.35);}
+  let c=CHAPS[0];for(const x of CHAPS)if(t>=x[0])c=x;$('chap').textContent=c[1];$('chap').style.opacity=sstep(c[0],c[0]+.4,t);
+  // 1 · swap
+  { const lift=io(t,1.4,.9), away=io(t,2.5,1.1), come=io(t,3.8,1.1), drop=io(t,5.0,.9);
+    $('oldS').setAttribute('transform',`translate(${-1000*away},${-330*lift})`);$('oldS').setAttribute('opacity',(1-sstep(3.0,3.6,t)).toFixed(3));
+    $('newS').setAttribute('transform',`translate(${1250*(1-come)},${-330*(1-drop)})`);$('newS').setAttribute('opacity',sstep(3.8,4.1,t).toFixed(3));
+    const shoeIn=out(t,0,1);$('cam').setAttribute('transform',`translate(${390*io(t,9.2,1.1)},${110+(1-shoeIn)*60})`);$('cam').setAttribute('opacity',sstep(0,.5,t).toFixed(3));
+    const k1=out(t,.5,.8)*(1-sstep(9.1,9.5,t));put($('h1'),k1,0,(1-out(t,.5,.8))*30);
+    put($('tOld'),env(t,2.2,3.7,.3,.3),420-260*away,392);put($('tNew'),env(t,5.6,9.5,.4,.3),835,925); }
+  // 2 · switch
+  { const k2=env(t,9.6,18,.6,.35);put($('h2'),k2,0,(1-out(t,9.6,.8))*30);
+    const down=io(t,10.8,1.0), up=io(t,15.0,1.0);const fy=-520*(1-down)-520*up;
+    $('footS').setAttribute('transform',`translate(0,${fy.toFixed(1)})`);$('footS').setAttribute('opacity',(sstep(10.7,11.1,t)*(1-sstep(15.5,16.0,t))).toFixed(3));
+    const on=sstep(11.7,12.0,t)*(1-sstep(15.1,15.4,t));
+    $('press').setAttribute('opacity',(on*(.7+.3*Math.sin(t*7))).toFixed(3));
+    const dim=t<9.5?1:lerp(.28,1,on);document.querySelectorAll('#newS .sens').forEach(e=>{e.style.opacity=dim;e.style.filter=on>0?`drop-shadow(0 0 ${8*on}px ${e.getAttribute('fill')})`:'none';});
+    put($('sw'),env(t,9.9,18,.5,.35),0,(1-out(t,9.9,.7))*30);
+    $('swTrack').style.background=`rgb(${Math.round(lerp(80,23,on))},${Math.round(lerp(80,150,on))},${Math.round(lerp(76,115,on))})`;
+    $('swKnob').style.transform=`translateX(${70*on}px)`;$('swState').textContent=on>.5?'On':'Sleep';
+    $('swSub').textContent=on>.5?'Foot detected · reading':t>15?'Foot removed · saving power':'Waiting for a foot'; }
+  // 3 · pressure + temperature
+  { put($('h3'),env(t,18.2,22,.5,.3),0,(1-out(t,18.2,.7))*30);put($('h4'),env(t,22,26,.5,.35),0,(1-out(t,22,.7))*30);
+    $('gp').style.opacity=1-sstep(21.7,22,t);$('gt').style.opacity=sstep(22,22.4,t);
+    document.querySelectorAll('.pdot').forEach((e,i)=>e.setAttribute('opacity',out(t,18.5+i*.28,.4).toFixed(3)));
+    document.querySelectorAll('.pn').forEach((e,i)=>e.setAttribute('opacity',out(t,18.6+i*.28,.4).toFixed(3)));
+    $('warm').setAttribute('opacity',sstep(23.4,23.9,t).toFixed(3));$('glow').setAttribute('opacity',(sstep(23,23.6,t)*(.75+.25*Math.sin(t*6))).toFixed(3)); }
+  // 4 · vibration
+  { rise($('h5'),t,26.2);
+    const buzz=env(t,27.2,30.6,.2,.4);$('motor').setAttribute('transform',`translate(${(buzz*4*Math.sin(t*90)).toFixed(2)},${(buzz*3*Math.cos(t*77)).toFixed(2)})`);
+    document.querySelectorAll('#s4 .ring').forEach((e,i)=>{const ph=((t-27.2)/1.2+i/3)%1;e.setAttribute('r',(26+ph*100).toFixed(1));e.setAttribute('opacity',t<27.2?0:((1-ph)*buzz).toFixed(3));});
+    const k=ease.cubicInOut(seg(t,28.0,30.4));$('nplive').setAttribute('stroke-dashoffset',(1-k).toFixed(4));along($('npbase'),$('pulse'),k);
+    const hit=sstep(29.1,29.4,t);$('dcol').setAttribute('fill',hit>0?'#8aa9ff':'#55554f');$('dcol').style.filter=`drop-shadow(0 0 ${14*hit}px #8aa9ff)`;
+    $('brain').style.filter=`drop-shadow(0 0 ${16*sstep(30.2,30.6,t)}px #8aa9ff)`;
+    const p=out(t,30.4,.8);put($('vph'),p,(1-p)*80,0);
+    const tap=sstep(31.9,32.0,t)*(1-sstep(32.15,32.35,t));$('vyes').style.transform=`scale(${1-.06*tap})`;$('vyes').style.background=t>32?'#0f6b54':'#1d4ed8';
+    const r=out(t,32.4,.6);put($('vres'),r,0,(1-r)*20); }
+  // 5 · care circle
+  { rise($('h6'),t,35.2);rise($('p1'),t,36.4,50);rise($('p2'),t,38.7,50);rise($('doc'),t,38.7,50);
+    rise($('l0'),t,35.5);rise($('l1'),t,36.6);rise($('l2'),t,38.9);rise($('l3'),t,38.9);
+    $('mini').setAttribute('opacity',out(t,35.4,.7).toFixed(3));
+    const a=io(t,35.9,.8),b=io(t,38.2,.8);
+    $('k1').setAttribute('stroke-dashoffset',(1-a).toFixed(4));$('k2').setAttribute('stroke-dashoffset',(1-b).toFixed(4));$('k3').setAttribute('stroke-dashoffset',(1-b).toFixed(4));
+    const pk=document.querySelectorAll('.pk');along($('k1'),pk[0],seg(t,36.0,36.8));along($('k2'),pk[1],seg(t,38.3,39.1));along($('k3'),pk[2],seg(t,38.3,39.1));
+    $('pwarm').setAttribute('r',(56+9*Math.sin(t*4)).toFixed(1)); }
+  // 6 · survey
+  { rise($('h7'),t,46.2);
+    for(let i=0;i<4;i++){const a=46.9+i*.55;const el=$('c'+i);rise(el,t,a,60);const em=el.querySelector('em');em.textContent=Math.round(+em.dataset.n*ease.cubicOut(seg(t,a+.1,a+1.2)));} }
   return Promise.resolve();
 }
-// BLE overlay elements
-const OVR=[0,1,2].map(()=>mk('circle',{fill:'none',stroke:C.teal,'stroke-width':3,opacity:0}));
-const link1=mk('line',{stroke:C.teal,'stroke-width':3,'stroke-dasharray':'3 10','stroke-linecap':'round',opacity:0});
-const dot1=mk('circle',{r:9,fill:'#fff',opacity:0});
-const link2=mk('line',{stroke:C.accent,'stroke-width':3,'stroke-dasharray':'3 10','stroke-linecap':'round',opacity:0});
-const dot2=mk('circle',{r:9,fill:'#fff',opacity:0});
-const bl=document.createElement('div');bl.id='blel';bl.className='abs mono';bl.style.cssText='font-size:20px;color:#8be6cc;background:rgba(30,30,30,.9);border:1px solid rgba(43,194,156,.6);border-radius:99px;padding:8px 18px;opacity:0;white-space:nowrap';bl.textContent='BLE summary';$('stage').appendChild(bl);
-
-window.__seek=async t=>{ seek(t); return true; };
-window.__ready=document.fonts.load("20px Anton").then(()=>document.fonts.load("20px 'Geist'")).then(()=>document.fonts.load("20px 'Geist Mono'")).then(()=>document.fonts.ready).then(()=>{
-  titleW=$('title').offsetWidth; return seek(0); });
+window.__seek=async t=>{seek(t);return true;};
+window.__ready=Promise.all(["20px Anton","20px 'Geist'","20px 'Geist Mono'"].map(f=>document.fonts.load(f))).then(()=>document.fonts.ready).then(()=>seek(0));
 const q=new URLSearchParams(location.search);
-if(q.has('t')) __ready.then(()=>seek(parseFloat(q.get('t'))));
-if(q.has('play')) __ready.then(()=>{const t0=performance.now();(function loop(){seek(((performance.now()-t0)/1000)%DUR);requestAnimationFrame(loop);})();});
+if(q.has('t'))__ready.then(()=>seek(parseFloat(q.get('t'))));
+if(q.has('play'))__ready.then(()=>{const t0=performance.now();(function loop(){seek(((performance.now()-t0)/1000)%DUR);requestAnimationFrame(loop);})();});
 </script>
 </body>
 </html>

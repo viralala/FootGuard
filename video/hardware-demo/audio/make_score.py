@@ -1,4 +1,4 @@
-"""Synthesised score + UI sound effects for the 55.3 s hardware demo.
+"""Synthesised score + UI sound effects for the 58 s product demo (no voiceover).
 
 Writes music.wav (ambient pad + soft arpeggio + light pulse) and sfx.wav (whooshes, callout ticks, BLE ping,
 notification chime, end hit), both 48 kHz stereo, timed to the scene changes of hardware-demo.mp4.
@@ -8,7 +8,7 @@ import numpy as np
 import soundfile as sf
 
 SR = 48000
-DUR = 55.3
+DUR = 58.0
 N = int(SR * DUR)
 rng = np.random.default_rng(7)
 t_all = np.arange(N) / SR
@@ -116,22 +116,22 @@ while tq < DUR - 2.0:
     s = (np.sin(2 * np.pi * f * tt) + 0.35 * np.sin(2 * np.pi * 2 * f * tt) + 0.12 * np.sin(2 * np.pi * 3 * f * tt))
     s *= np.exp(-tt * 6.5) * np.minimum(1, tt / 0.004)
     # quieter under the dense callout section, brighter in the integration section
-    g = 0.07 if tq < 37.5 else 0.09
+    g = 0.07 if tq < 35.0 else 0.09
     place(music, s, tq, g, pan=0.35 if i % 2 else -0.35)
     tq += step
     i += 1
 
-# Soft pulse: muted kick + shaker from 10 s to 49 s
+# Soft pulse: muted kick + shaker, out of the way while the vibration check plays
 tq = 10.0
-while tq < 49.0:
+while tq < 56.0:
     n = int(0.35 * SR)
     tt = np.arange(n) / SR
     f = 95 * np.exp(-tt * 18) + 45
     kick = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-tt * 9)
-    place(music, kick, tq, 0.22)
+    place(music, kick, tq, 0.22 if not 26.0 < tq < 35.0 else 0.0)
     tq += beat
 tq = 10.0 + beat / 2
-while tq < 49.0:
+while tq < 56.0:
     n = int(0.06 * SR)
     tt = np.arange(n) / SR
     sh = rng.standard_normal(n) * np.exp(-tt * 70)
@@ -183,28 +183,34 @@ def chime(notes, spacing=0.09):
     return out
 
 
-# layers separate (explode) and close up
-place(sfx, whoosh(1.2, 300, 4000), 5.0, 0.35)
-place(sfx, whoosh(1.1, 4000, 300, rising=False), 37.0, 0.3)
-# each callout card appears
-for tc, f in [(11.3, 1600), (15.3, 1700), (20.3, 1800), (24.3, 1900), (27.3, 1700), (31.3, 1600)]:
-    place(sfx, tick(f), tc, 0.22, pan=-0.3)
-# BLE pulse rings
-for j in range(3):
-    n = int(0.5 * SR)
-    tt = np.arange(n) / SR
-    s = np.sin(2 * np.pi * 1320 * tt) * np.exp(-tt * 9)
-    place(sfx, s, 39.8 + j * 0.45, 0.12 * (1 - j * 0.25), pan=-0.2)
-# app notification + doctor's review request
-place(sfx, chime([84, 88]), 42.6, 0.16, pan=0.25)
-place(sfx, chime([79, 84, 88]), 46.6, 0.16, pan=0.25)
-# end card hit
-n = int(2.5 * SR)
+# old insole out, new one in and seated
+place(sfx, whoosh(1.1, 300, 3500), 2.2, 0.32, pan=-0.3)
+place(sfx, whoosh(1.1, 3500, 300, rising=False), 3.9, 0.32, pan=0.3)
+place(sfx, tick(520), 5.9, 0.5)
+# pressure switch: click on, click off
+for tc, f, ch in [(11.8, 1500, [72, 79]), (15.2, 900, [79, 72])]:
+    place(sfx, tick(f), tc, 0.4)
+    place(sfx, chime(ch, 0.08), tc, 0.12, pan=0.3)
+# six pressure sites, then the warm spot
+for j in range(6):
+    place(sfx, tick(1400 + 110 * j), 18.5 + 0.28 * j, 0.16, pan=0.35)
+place(sfx, chime([81, 76]), 23.4, 0.14, pan=0.3)
+# the vibration itself: a low motor buzz
+n = int(3.4 * SR)
 tt = np.arange(n) / SR
-hit = (np.sin(2 * np.pi * midi(45) * tt) + 0.5 * np.sin(2 * np.pi * midi(57) * tt)) * np.exp(-tt * 1.6)
-hit += lp_fft(rng.standard_normal(n), 2500) * np.exp(-tt * 6) * 0.6
-place(sfx, whoosh(0.9, 400, 6000), 49.4, 0.25)
-place(sfx, hit, 50.3, 0.28)
+buzz = np.sin(2 * np.pi * 128 * tt) + 0.4 * np.sin(2 * np.pi * 256 * tt)
+buzz *= (np.sin(2 * np.pi * 3.2 * tt) > -0.35) * np.clip(tt / 0.05, 0, 1) * np.clip((3.4 - tt) / 0.3, 0, 1)
+place(sfx, lp_fft(buzz, 900), 27.2, 0.2, pan=-0.1)
+place(sfx, whoosh(2.2, 200, 2500), 28.2, 0.16)
+place(sfx, tick(1900), 31.95, 0.35, pan=0.4)
+place(sfx, chime([84, 88]), 32.4, 0.12, pan=0.4)
+# alert: shoe to patient, then family and doctor together
+place(sfx, chime([84, 88]), 36.7, 0.16, pan=-0.3)
+place(sfx, chime([79, 84, 88]), 39.0, 0.18, pan=0.25)
+# survey cards
+place(sfx, whoosh(0.8, 400, 4000), 45.7, 0.22)
+for j in range(4):
+    place(sfx, tick(1300 + 150 * j), 46.9 + 0.55 * j, 0.22, pan=-0.45 + 0.3 * j)
 
 
 def norm(x, peak):
