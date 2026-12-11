@@ -27,3 +27,12 @@ Takes about 10 to 15 minutes on 8 cores.
 Copy and timings are in `CALL` (callout cards), `CAMS` (camera keys) and the integration block at the end of `seek()`.
 Story time is held for 1.3 s after the explode (`HOLD0`, `HOLDN`) so the layer tags can be read.
 Sensor sites follow `backend/app/sensors.py` `SITE_POSITIONS`. Phone and dashboard values are labelled "Example data".
+
+## Sound (added after the picture)
+
+The picture is untouched; sound is mixed on top of `work/hardware-demo-silent.mp4`.
+
+- Narration: `audio_request.json` → Kokoro (local) via the media-use audio engine → `assets/voice/n01..n11.wav`.
+  Needs `pip install kokoro-onnx soundfile` and `HYPERFRAMES_PYTHON` pointing at that Python.
+- Music bed + UI sound effects: `python audio/make_score.py` → `audio/music.wav`, `audio/sfx.wav` (synthesised, no licences needed).
+- Mix: narration placed at 0.5, 6.2, 11.6, 15.6, 20.6, 24.4, 27.6, 31.6, 40.0, 43.2, 50.8 s; music ducked under the voice; loudness -16 LUFS; video stream copied.
