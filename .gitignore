@@ -31,3 +31,4 @@ apps/footguard_lite/test/shots/
 video/hardware-demo/work/
 video/hardware-demo/audio/*.wav
 pitch/assets/
+~$*

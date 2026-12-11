@@ -51,8 +51,8 @@ svg{position:absolute;left:0;top:0;overflow:visible}
 <!-- 1 + 2 · swap the sole, pressure switch -->
 <div class="scene" id="s1">
   <svg width="1920" height="1080" viewBox="0 0 1920 1080" id="shoeSvg"></svg>
-  <div class="a head" id="h1"><div class="k mono"><i style="background:var(--accent)"></i>Fits the shoe you already wear</div><h2 class="disp">Old sole out.<br>Smart sole in.</h2></div>
-  <div class="a head" id="h2"><div class="k mono"><i style="background:#2bc29c"></i>Pressure switch</div><h2 class="disp">Step in, it's on.<br>Step out, it sleeps.</h2><p>No weight, no power drain. The battery lasts longer.</p></div>
+  <div class="a head" id="h1"><div class="k mono"><i style="background:var(--accent)"></i>Drop-in sensor insole</div><h2 class="disp">Insole replaced.<br>Same footwear.</h2></div>
+  <div class="a head" id="h2"><div class="k mono"><i style="background:#2bc29c"></i>Pressure-activated switch</div><h2 class="disp">Load on: active.<br>Load off: sleep.</h2><p>No sampling while unworn, which conserves battery.</p></div>
   <div class="a tag mono" id="tOld" style="color:var(--fg2)">Old insole · removed</div>
   <div class="a tag mono" id="tNew" style="background:var(--green);border-color:#2bc29c">SoleSense insole · added</div>
   <div class="a" id="sw" style="left:1270px;top:170px;width:550px;height:150px;border-radius:30px;background:#222;border:1px solid var(--line)">
@@ -65,52 +65,52 @@ svg{position:absolute;left:0;top:0;overflow:visible}
 
 <!-- 3 · pressure + temperature -->
 <div class="scene" id="s3">
-  <div class="a head" id="h3"><div class="k mono"><i style="background:#7a72ff"></i>Pressure · 6 sites</div><h2 class="disp">Where the<br>load lands</h2><p>High pressure that stays under one spot is the one to watch.</p></div>
-  <div class="a head" id="h4"><div class="k mono"><i style="background:#ee7634"></i>Temperature · 3 sites</div><h2 class="disp">A warm spot is<br>an early warning</h2><p>Each spot is compared with the same spot on the other foot.</p></div>
+  <div class="a head" id="h3"><div class="k mono"><i style="background:#7a72ff"></i>Pressure · 6 sites</div><h2 class="disp">Plantar pressure<br>distribution</h2><p>Sustained peak pressure at one site raises ulcer risk.</p></div>
+  <div class="a head" id="h4"><div class="k mono"><i style="background:#ee7634"></i>Temperature · 3 sites</div><h2 class="disp">Contralateral<br>thermometry</h2><p>A ΔT above 2.2 °C against the same site on the other foot is flagged.</p></div>
   <svg width="1920" height="1080" viewBox="0 0 1920 1080" id="soles"></svg>
 </div>
 
 <!-- 4 · vibration sense -->
 <div class="scene" id="s4">
-  <div class="a head" id="h5" style="width:640px"><div class="k mono"><i style="background:var(--accent)"></i>Vibration sense check</div><h2 class="disp">Can you feel<br>the buzz?</h2><p style="max-width:560px">The insole vibrates under the big toe. It checks the posterior (dorsal) column pathway, from the foot to the brain.</p></div>
+  <div class="a head" id="h5" style="width:640px"><div class="k mono"><i style="background:var(--accent)"></i>Neuropathy screening</div><h2 class="disp">Vibration<br>perception</h2><p style="max-width:560px">A motor stimulates the hallux, testing large-fibre sensation via the dorsal column–medial lemniscus pathway.</p></div>
   <svg width="1920" height="1080" viewBox="0 0 1920 1080" id="nerve"></svg>
-  <div class="a phone" id="vph" style="left:1470px;top:200px"><div class="notch"></div><div class="hd mono">Foot check</div><div class="tt">Did you feel the buzz?</div>
-    <div class="a btn" id="vyes" style="left:28px;top:230px;width:284px;background:var(--cobalt)">Yes, I felt it</div>
+  <div class="a phone" id="vph" style="left:1470px;top:200px"><div class="notch"></div><div class="hd mono">Foot check</div><div class="tt">Vibration perceived?</div>
+    <div class="a btn" id="vyes" style="left:28px;top:230px;width:284px;background:var(--cobalt)">Yes</div>
     <div class="a btn" style="left:28px;top:306px;width:284px;border:1px solid var(--line)">No</div>
-    <div class="box" id="vres" style="bottom:24px"><b>Felt on the big toe</b><span>A missed buzz is flagged for the doctor.</span></div>
+    <div class="box" id="vres" style="bottom:24px"><b>Hallux: perceived</b><span>A missed stimulus is flagged for clinical review.</span></div>
   </div>
 </div>
 
 <!-- 5 · patient, family, doctor -->
 <div class="scene" id="s5">
-  <div class="a head" id="h6" style="top:110px;width:1700px"><h2 class="disp" style="margin:0;font-size:72px">Patient, family and doctor know together</h2></div>
+  <div class="a head" id="h6" style="top:110px;width:1700px"><h2 class="disp" style="margin:0;font-size:72px">Concurrent alerts: patient, caregiver, clinician</h2></div>
   <svg width="1920" height="1080" viewBox="0 0 1920 1080" id="links"></svg>
   <div class="a phone" id="p1" style="left:470px;top:270px"><div class="notch"></div><div class="hd mono">FootGuard · today</div><div class="tt">Right foot</div>
     <svg width="340" height="660" id="pmap"></svg>
-    <div class="box" style="bottom:24px"><b>Warm spot found</b><span>Rest the foot. Your doctor has been told.</span></div></div>
-  <div class="a phone" id="p2" style="left:960px;top:270px"><div class="notch"></div><div class="hd mono">Family · caretaker</div><div class="tt">Check on Dad's right foot</div>
-    <div class="box" style="top:200px"><b>Warm spot today</b><span>Under the big toe joint, 2nd day.</span></div>
-    <div class="box" style="top:336px"><b>How you can help</b><span>Look at the sole. Help him rest it.</span></div>
+    <div class="box" style="bottom:24px"><b>Thermal hotspot</b><span>Offload the foot. Clinician notified.</span></div></div>
+  <div class="a phone" id="p2" style="left:960px;top:270px"><div class="notch"></div><div class="hd mono">Caregiver</div><div class="tt">Dad: right foot hotspot</div>
+    <div class="box" style="top:200px"><b>ΔT above 2.2 °C</b><span>1st metatarsal head, day 2.</span></div>
+    <div class="box" style="top:336px"><b>Caregiver actions</b><span>Inspect the sole. Help him offload.</span></div>
     <div class="a btn" style="left:28px;top:500px;width:284px;background:var(--cobalt)">Call Dad</div>
     <div class="a btn" style="left:28px;top:572px;width:284px;border:1px solid var(--line)">Call the clinic</div></div>
   <div class="a" id="doc" style="left:1430px;top:390px;width:420px;padding:30px 32px;border-radius:24px;background:#f4efe7;color:#191919;box-shadow:0 40px 90px -30px #000">
-    <div class="mono" style="font-size:16px;color:#6a665e">Doctor dashboard</div>
+    <div class="mono" style="font-size:16px;color:#6a665e">Clinician dashboard</div>
     <div style="font-size:34px;font-weight:600;margin-top:16px">Demo patient</div>
-    <div style="font-size:21px;color:#58544d;margin-top:4px">Right foot · 1st metatarsal</div>
+    <div style="font-size:21px;color:#58544d;margin-top:4px">Right foot · 1st metatarsal head</div>
     <div style="display:inline-block;margin-top:20px;background:var(--cobalt);color:#fff;border-radius:99px;padding:13px 24px;font-size:23px;font-weight:600">Review requested</div>
-    <div style="margin-top:18px;font-size:22px;line-height:1.35">Warmer than the left foot for 2 days.</div></div>
+    <div style="margin-top:18px;font-size:22px;line-height:1.35">Warmer than the contralateral foot for 2 days.</div></div>
   <div class="a lbl mono" id="l0" style="left:80px;top:800px;width:340px">Insole · Bluetooth</div>
   <div class="a lbl mono" id="l1" style="left:470px;top:955px;width:340px">Patient</div>
-  <div class="a lbl mono" id="l2" style="left:960px;top:955px;width:340px">Family or caretaker</div>
-  <div class="a lbl mono" id="l3" style="left:1430px;top:955px;width:420px">Doctor</div>
+  <div class="a lbl mono" id="l2" style="left:960px;top:955px;width:340px">Caregiver</div>
+  <div class="a lbl mono" id="l3" style="left:1430px;top:955px;width:420px">Clinician</div>
 </div>
 
 <!-- 6 · survey -->
 <div class="scene" id="s6">
-  <div class="a head" id="h7" style="top:140px;width:1700px"><div class="k mono"><i style="background:var(--accent)"></i>Our survey · 14 responses · 11 doctors, 3 patients or family</div><h2 class="disp">What they told us</h2></div>
-  <div class="a stat" id="c0" style="left:110px;top:420px;background:var(--red)"><b><em data-n="8" style="font-style:normal">0</em><small>/11</small></b><p>doctors say patients don't notice symptoms</p><span class="mono">The problem</span></div>
-  <div class="a stat" id="c1" style="left:540px;top:420px;background:var(--cobalt)"><b><em data-n="9" style="font-style:normal">0</em><small>/11</small></b><p>doctors say early alerts could help them act sooner</p><span class="mono">Alerts</span></div>
-  <div class="a stat" id="c2" style="left:970px;top:420px;background:var(--green)"><b><em data-n="10" style="font-style:normal">0</em><small>/11</small></b><p>doctors say a record over time helps follow-up</p><span class="mono">Tracking</span></div>
+  <div class="a head" id="h7" style="top:140px;width:1700px"><div class="k mono"><i style="background:var(--accent)"></i>Our survey · 14 responses · 11 doctors, 3 patients or family</div><h2 class="disp">Survey findings</h2></div>
+  <div class="a stat" id="c0" style="left:110px;top:420px;background:var(--red)"><b><em data-n="8" style="font-style:normal">0</em><small>/11</small></b><p>doctors report that patients miss symptoms</p><span class="mono">The problem</span></div>
+  <div class="a stat" id="c1" style="left:540px;top:420px;background:var(--cobalt)"><b><em data-n="9" style="font-style:normal">0</em><small>/11</small></b><p>doctors say early alerts could allow earlier intervention</p><span class="mono">Alerts</span></div>
+  <div class="a stat" id="c2" style="left:970px;top:420px;background:var(--green)"><b><em data-n="10" style="font-style:normal">0</em><small>/11</small></b><p>doctors say longitudinal records aid follow-up</p><span class="mono">Tracking</span></div>
   <div class="a stat" id="c3" style="left:1400px;top:420px;background:var(--plum)"><b><em data-n="3" style="font-style:normal">0</em><small>/3</small></b><p>patients and family want alerts sent to family</p><span class="mono">Care circle</span></div>
 </div>
 
@@ -161,7 +161,7 @@ const tdots=warm=>['hallux','met1','heel'].map(k=>{const [fx,fy]=SITES[k];const 
 const mono=(x,y,s,txt,fill='rgba(251,248,243,.78)',anchor='middle')=>`<text x="${x}" y="${y}" fill="${fill}" font-family="Geist Mono" font-size="${s}" letter-spacing="2" text-anchor="${anchor}">${txt}</text>`;
 $('soles').innerHTML=`<defs><radialGradient id="wg"><stop offset="0" stop-color="#ff8a3d" stop-opacity=".95"/><stop offset="1" stop-color="#ee7634" stop-opacity="0"/></radialGradient></defs>
  <g id="gp">${sole(1180,200,420,680,false,pd)}${keys.map((k,i)=>{const [fx,fy]=SITES[k];const r=[2,3,5].includes(i)||i===0||i===4;const left=i===1||i===0;const x=1180+fx*420+(left?-48:48),y=200+fy*680+8;return `<g class="pn" opacity="0">${i===2?mono(1180+fx*420,200+fy*680-46,21,NAMES[i].toUpperCase()):mono(x,y,21,NAMES[i].toUpperCase(),'rgba(251,248,243,.78)',left?'end':'start')}</g>`;}).join('')}</g>
- <g id="gt">${sole(1030,300,300,500,true,tdots(false))}${sole(1480,300,300,500,false,tdots(true))}${mono(1180,860,24,'LEFT')}${mono(1630,860,24,'RIGHT')}<g id="warm" opacity="0">${mono(1630,262,24,'↑ WARMER · REVIEW','#ffb48c')}</g></g>`;
+ <g id="gt">${sole(1030,300,300,500,true,tdots(false))}${sole(1480,300,300,500,false,tdots(true))}${mono(1180,860,24,'LEFT')}${mono(1630,860,24,'RIGHT')}<g id="warm" opacity="0">${mono(1630,262,24,'ΔT > 2.2 °C · REVIEW','#ffb48c')}</g></g>`;
 
 // ───────── nerve pathway
 const NP='M 897 590 C 960 700 1160 710 1160 610 L 1160 480 C 1160 430 1210 400 1210 330';
@@ -177,7 +177,7 @@ $('nerve').innerHTML=`
  <g>${mono(1284,512,20,'DORSAL COLUMN','#8aa9ff','start')}${mono(1284,544,18,'SPINAL CORD','rgba(251,248,243,.6)','start')}</g>
  <circle class="ring" cx="897" cy="590" r="20" fill="none" stroke="#8aa9ff" stroke-width="3"/><circle class="ring" cx="897" cy="590" r="20" fill="none" stroke="#8aa9ff" stroke-width="3"/><circle class="ring" cx="897" cy="590" r="20" fill="none" stroke="#8aa9ff" stroke-width="3"/>
  <g id="motor"><circle cx="897" cy="590" r="26" fill="#1d4ed8" stroke="#8aa9ff" stroke-width="3"/><path d="M 884 590 q 6 -12 13 0 t 13 0" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/></g>
- ${mono(920,990,20,'VIBRATOR IN THE INSOLE')}
+ ${mono(920,990,20,'VIBRATION MOTOR')}
  <circle id="pulse" r="15" fill="#fff"/>`;
 
 // ───────── care circle
@@ -189,7 +189,7 @@ $('links').innerHTML=`<g id="mini" transform="translate(${IN_X},590) scale(.35)"
  <circle class="pk" r="12" fill="#fff"/><circle class="pk" r="12" fill="#fff"/><circle class="pk" r="12" fill="#fff"/>`;
 $('pmap').innerHTML=`<defs><radialGradient id="hw"><stop offset="0" stop-color="#ff7a2e"/><stop offset=".5" stop-color="#ee7634" stop-opacity=".7"/><stop offset="1" stop-color="#ee7634" stop-opacity="0"/></radialGradient></defs>${sole(70,160,200,320,false,`<circle id="pwarm" cx="56" cy="96" r="62" fill="url(#hw)"/>`,'#1b1b1b')}`;
 
-const CHAPS=[[0,'Drop-in insole'],[9.5,'Wakes on pressure'],[18,'What it senses'],[26,'Nerve check'],[35,'Care circle'],[46,'Survey']];
+const CHAPS=[[0,'Insole replacement'],[9.5,'Pressure-activated wake'],[18,'Plantar sensing'],[26,'Neuropathy screening'],[35,'Care network'],[46,'Survey']];
 const SCENES=[['s1',0,18],['s3',18,26],['s4',26,35],['s5',35,46],['s6',46,DUR+1]];
 function along(path,dot,k){if(k<=0||k>=1){dot.style.opacity=0;return;}const p=path.getPointAtLength(path.getTotalLength()*k);dot.setAttribute('cx',p.x);dot.setAttribute('cy',p.y);dot.style.opacity=1;}
 
@@ -213,7 +213,7 @@ function seek(t){
     put($('sw'),env(t,9.9,18,.5,.35),0,(1-out(t,9.9,.7))*30);
     $('swTrack').style.background=`rgb(${Math.round(lerp(80,23,on))},${Math.round(lerp(80,150,on))},${Math.round(lerp(76,115,on))})`;
     $('swKnob').style.transform=`translateX(${70*on}px)`;$('swState').textContent=on>.5?'On':'Sleep';
-    $('swSub').textContent=on>.5?'Foot detected · reading':t>15?'Foot removed · saving power':'Waiting for a foot'; }
+    $('swSub').textContent=on>.5?'Load detected · sampling':t>15?'Unloaded · low-power mode':'Awaiting load'; }
   // 3 · pressure + temperature
   { put($('h3'),env(t,18.2,22,.5,.3),0,(1-out(t,18.2,.7))*30);put($('h4'),env(t,22,26,.5,.35),0,(1-out(t,22,.7))*30);
     $('gp').style.opacity=1-sstep(21.7,22,t);$('gt').style.opacity=sstep(22,22.4,t);
@@ -223,7 +223,7 @@ function seek(t){
   // 4 · vibration
   { rise($('h5'),t,26.2);
     const buzz=env(t,27.2,30.6,.2,.4);$('motor').setAttribute('transform',`translate(${(buzz*4*Math.sin(t*90)).toFixed(2)},${(buzz*3*Math.cos(t*77)).toFixed(2)})`);
-    document.querySelectorAll('#s4 .ring').forEach((e,i)=>{const ph=((t-27.2)/1.2+i/3)%1;e.setAttribute('r',(26+ph*100).toFixed(1));e.setAttribute('opacity',t<27.2?0:((1-ph)*buzz).toFixed(3));});
+    document.querySelectorAll('#s4 .ring').forEach((e,i)=>{const ph=((((t-27.2)/1.2+i/3)%1)+1)%1;e.setAttribute('r',(26+ph*100).toFixed(1));e.setAttribute('opacity',t<27.2?0:((1-ph)*buzz).toFixed(3));});
     const k=ease.cubicInOut(seg(t,28.0,30.4));$('nplive').setAttribute('stroke-dashoffset',(1-k).toFixed(4));along($('npbase'),$('pulse'),k);
     const hit=sstep(29.1,29.4,t);$('dcol').setAttribute('fill',hit>0?'#8aa9ff':'#55554f');$('dcol').style.filter=`drop-shadow(0 0 ${14*hit}px #8aa9ff)`;
     $('brain').style.filter=`drop-shadow(0 0 ${16*sstep(30.2,30.6,t)}px #8aa9ff)`;

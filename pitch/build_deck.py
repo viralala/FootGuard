@@ -6,8 +6,10 @@ Layout is in 1920x1080 pixels. Fonts: Anton and Geist (both free, on Google Font
 Survey figures are totals from our Google Form (14 responses, 11 Dec 2026). No names or contacts are used.
 """
 import asyncio
+import json
 import pathlib
 
+import segno
 from playwright.async_api import async_playwright
 from pptx import Presentation
 from pptx.dml.color import RGBColor
@@ -25,6 +27,31 @@ ASSETS = HERE / 'assets'
 BG, BG2, BONE, MUTED = '191919', '222222', 'FBF8F3', 'B9B6B0'
 COBALT, RED, GREEN, PLUM, ACCENT, CREAM_INK = '1D4ED8', 'A11D1D', '0F5F4B', '3E2150', '8AA9FF', '191919'
 DISPLAY, SANS = 'Anton', 'Geist'
+
+
+SITE = 'https://website-rose-zeta-92.vercel.app'
+REPO = 'https://github.com/viralala/FootGuard'
+REFERENCES = [
+    'Carollo M, et al. Global epidemiology of diabetic foot: systematic review and meta-analysis. Diabetes Metab Res Rev, 2026. doi:10.1002/dmrr.70223',
+    'Li S, et al. Temperature-guided preventive care and foot ulcer recurrence: meta-analysis of RCTs. Front Med, 2026. doi:10.3389/fmed.2026.1830535',
+    'ICMR-INDIAB-17. Diabetes and metabolic disease in India. Lancet Diabetes Endocrinol, 2023.',
+    'Armstrong DG, et al. Diabetic foot ulcers: a review. JAMA, 2023.',
+    'IWGDF Guidelines on the prevention of foot ulcers in persons with diabetes, 2023.',
+    'Abbott CA, et al. Pressure-sensing smart insoles and ulcer recurrence: RCT. Lancet Digit Health, 2019.',
+    'CURES-55. Prevalence of diabetic neuropathy in urban South India. Diabet Med, 2008.',
+    'Lavery LA, et al. Home temperature monitoring to prevent foot ulcers: RCT. Diabetes Care, 2007.',
+    'Golledge J, et al. At-home foot temperature monitoring: meta-analysis. Diabetes Metab Res Rev, 2022.',
+    'Frykberg RG, et al. Remote temperature monitoring predicts foot ulcers. Diabetes Care, 2017.',
+]
+
+
+# ---------------- spoken script: (slide title, seconds, words); 300 s in total ----------------
+SCRIPT = json.loads((HERE / 'script.json').read_text('utf-8'))
+
+
+def write_script():
+    rows = [f'## Slide {n}: {t} ({s} s)\n\n{w}\n' for n, (t, s, w) in enumerate(SCRIPT, 1)]
+    (HERE / 'SCRIPT.md').write_text('# Pitch script (5 minutes)\n\n' + '\n'.join(rows), 'utf-8')
 
 
 # ---------------- layout: each slide is a list of primitives ----------------
@@ -54,7 +81,7 @@ def title(s, y=150, size=92, w=1700, h=260):
 
 def frame(n, kicker, heading, *items):
     return [text(110, 52, 600, 50, 'FOOTGUARD 360 AI', 30, BONE, DISPLAY),
-            text(1610, 56, 200, 40, f'{n:02d} / 08', 20, MUTED, align='r', space=2),
+            text(1610, 56, 200, 40, f'{n:02d} / 09', 20, MUTED, align='r', space=2),
             label(110, 150, kicker, ACCENT), title(heading, 208, 84, h=110), *items]
 
 
@@ -66,93 +93,98 @@ def card(x, y, w, h, fill, big, body, foot, big_size=150):
 
 
 def slides():
-    shoe, swap, vid_poster = ASSETS / 'shoe.png', ASSETS / 'switch.png', ASSETS / 'poster.png'
+    shoe, vid_poster = ASSETS / 'shoe.png', ASSETS / 'poster.png'
     out = []
 
     out.append(([
         text(110, 52, 600, 50, 'FOOTGUARD 360 AI', 30, BONE, DISPLAY),
-        text(110, 300, 900, 380, 'CATCH IT\nBEFORE IT\nOPENS', 150, BONE, DISPLAY, line=1.04),
-        text(110, 790, 780, 130, 'A smart insole that warns the patient, the family and the doctor.', 38, MUTED),
+        text(110, 300, 900, 440, 'PREVENTING\nDIABETIC FOOT\nULCERS', 130, BONE, DISPLAY, line=1.06),
+        text(110, 790, 820, 130, 'A sensor insole for remote plantar monitoring in diabetic peripheral neuropathy.', 38, MUTED),
         image(960, 320, 860, 430, shoe),
-        label(110, 980, 'Hackathon pitch · SSETC Symbiosis · concept demo'),
-    ], "15 s. People with diabetes can lose feeling in their feet, so a wound can start without them knowing. "
-       "FootGuard is a smart insole that notices early and tells the people who can help."))
+        label(110, 980, 'SSETC Symbiosis Hackathon · concept prototype'),
+    ],))
 
-    out.append((frame(2, 'The problem', 'A foot wound that does not hurt',
-        *card(110, 380, 540, 520, RED, '101M', 'adults in India live with diabetes', 'ICMR-INDIAB, 2023', 130),
-        *card(690, 380, 540, 520, PLUM, '19–34%', 'of people with diabetes get a foot ulcer in their lifetime', 'NEJM, 2017', 130),
-        *card(1270, 380, 540, 520, COBALT, '80%', 'of diabetes-related leg amputations start with an ulcer', 'JAMA, 2023', 130),
-        text(110, 950, 1700, 50, 'Nerve damage hides the pain, so people find out late.', 36, MUTED),
-    ), "35 s. India has about 101 million adults with diabetes. Between one in five and one in three will get a foot ulcer, "
-       "and four out of five amputations start as one. The reason it gets that far is simple: it does not hurt."))
+    out.append((frame(2, 'Clinical problem', 'Neuropathy masks foot injury',
+        *card(110, 380, 540, 520, RED, '101M', 'adults in India have diabetes', 'ICMR-INDIAB, 2023', 130),
+        *card(690, 380, 540, 520, PLUM, '3.8–7.9%', 'of people with diabetes have an active foot ulcer (pooled 5.5%)', 'Carollo et al., 2026 · 95% CI', 106),
+        *card(1270, 380, 540, 520, COBALT, '80%', 'of diabetes-related lower-limb amputations are preceded by a DFU', 'JAMA, 2023', 130),
+        text(110, 950, 1700, 50, 'Loss of protective sensation delays presentation.', 36, MUTED),
+    ),))
 
-    out.append((frame(3, 'The solution', 'Swap the insole, keep the shoe',
+    out.append((frame(3, 'Solution', 'Drop-in sensor insole',
         image(80, 360, 1000, 500, shoe),
-        rect(1130, 370, 680, 170, BG2), text(1170, 398, 600, 50, 'DROP-IN', 40, BONE, DISPLAY),
-        text(1170, 458, 620, 70, 'The old insole comes out, ours goes in.', 28, MUTED),
-        rect(1130, 560, 680, 170, BG2), text(1170, 588, 600, 50, 'WAKES ON PRESSURE', 40, BONE, DISPLAY),
-        text(1170, 648, 620, 70, 'On with your foot, asleep without it.', 28, MUTED),
-        rect(1130, 750, 680, 170, BG2), text(1170, 778, 600, 50, 'TELLS THREE PEOPLE', 40, BONE, DISPLAY),
-        text(1170, 838, 620, 70, 'Patient, family or caretaker, and doctor.', 28, MUTED),
-    ), "35 s. We do not ask anyone to buy new shoes. Take out the old insole and put ours in. "
-       "The foot itself is the switch, so no battery is spent while the shoe sits by the door. "
-       "A warning reaches the patient, the family and the doctor together."))
+        rect(1130, 370, 680, 170, BG2), text(1170, 398, 600, 50, 'RETROFIT', 40, BONE, DISPLAY),
+        text(1170, 458, 620, 70, 'Replaces the existing insole in current footwear.', 28, MUTED),
+        rect(1130, 560, 680, 170, BG2), text(1170, 588, 600, 50, 'PRESSURE-ACTIVATED', 40, BONE, DISPLAY),
+        text(1170, 648, 620, 70, 'Samples under load, sleeps when unworn.', 28, MUTED),
+        rect(1130, 750, 680, 170, BG2), text(1170, 778, 600, 50, 'CONNECTED CARE', 40, BONE, DISPLAY),
+        text(1170, 838, 620, 70, 'Alerts patient, caregiver and clinician.', 28, MUTED),
+    ),))
 
-    out.append((frame(4, 'How it works', 'Four things in one insole',
-        *card(110, 380, 400, 520, COBALT, '6', 'pressure sites show where the load stays too long', 'Pressure', 170),
-        *card(543, 380, 400, 520, RED, '3', 'temperature sites find a warm spot, compared with the other foot', 'Temperature', 170),
-        *card(976, 380, 400, 520, PLUM, 'BUZZ', '“Did you feel it?” checks vibration sense (dorsal column pathway)', 'Vibration check', 110),
-        *card(1409, 380, 400, 520, GREEN, 'ON/OFF', 'the pressure switch runs the system only while worn', 'Battery saving', 110),
-        text(110, 950, 1700, 50, 'Insole  →  Bluetooth  →  phone app  →  family and doctor', 34, MUTED),
-    ), "40 s. Six pressure points, three temperature points. A small vibrator buzzes under the big toe and asks the patient "
-       "if they felt it: missing it can point to nerve damage. It screens, it does not diagnose. "
-       "And the pressure switch keeps it asleep until someone is standing on it."))
+    out.append((frame(4, 'System design', 'Sensing and screening',
+        *card(110, 380, 400, 520, COBALT, '6', 'force-sensing resistors map plantar pressure per foot', 'Pressure', 170),
+        *card(543, 380, 400, 520, RED, '3', 'temperature sensors per foot; flag contralateral ΔT > 2.2 °C', 'Thermometry', 170),
+        *card(976, 380, 400, 520, PLUM, 'VPS', 'vibration perception screening of large-fibre, dorsal column function', 'Neuropathy', 150),
+        *card(1409, 380, 400, 520, GREEN, 'WAKE', 'pressure-triggered switch powers the system only when worn', 'Power', 130),
+        text(110, 950, 1700, 50, 'Sensors  →  ESP32  →  Bluetooth LE  →  mobile app  →  caregiver and clinician', 34, MUTED),
+    ),))
 
     out.append(([
         movie(240, 90, 1440, 810, VIDEO, vid_poster),
-        label(240, 940, '58 second demo · click to play · simulated data'),
-        text(1480, 936, 200, 40, '05 / 08', 20, MUTED, align='r', space=2),
-    ], "60 s. Click the video and let it play without talking over it."))
+        label(240, 940, 'Product demonstration · 58 s · simulated data'),
+        text(1480, 936, 200, 40, '05 / 09', 20, MUTED, align='r', space=2),
+    ],))
 
-    out.append((frame(6, 'Our survey · Google Form · 14 responses', 'What doctors and families told us',
-        *card(110, 380, 400, 470, RED, '8/11', 'doctors say patients don’t notice symptoms', 'The problem', 140),
-        *card(543, 380, 400, 470, COBALT, '9/11', 'doctors say early alerts could help them act sooner', 'Alerts', 140),
-        *card(976, 380, 400, 470, GREEN, '10/11', 'doctors say a record over time helps follow-up', 'Tracking', 140),
-        *card(1409, 380, 400, 470, PLUM, '3/3', 'patients and family want alerts sent to family', 'Care circle', 140),
-        text(110, 900, 1700, 50, '7 of 11 doctors would use a dashboard. 7 of 11 would join a pilot, 3 said maybe.', 34),
-        text(110, 960, 1700, 40, 'A small first survey (11 doctors, 3 patients or family). It shows interest, not clinical proof.', 24, MUTED),
-    ), "40 s. We asked 14 people, mostly doctors. Their biggest problem is that patients do not notice anything. "
-       "Nine of eleven say an early alert would help them act sooner. All three patients and family members asked for "
-       "family alerts. It is a small sample, and we say so."))
+    out.append((frame(6, 'Primary survey · n = 14', 'Clinician and patient findings',
+        *card(110, 380, 400, 470, RED, '8/11', 'doctors report that patients miss symptoms', 'Screening barrier', 140),
+        *card(543, 380, 400, 470, COBALT, '9/11', 'doctors say early alerts could allow earlier intervention', 'Early warning', 140),
+        *card(976, 380, 400, 470, GREEN, '10/11', 'doctors say longitudinal records aid follow-up', 'Monitoring', 140),
+        *card(1409, 380, 400, 470, PLUM, '3/3', 'patients and family want alerts sent to family', 'Caregivers', 140),
+        text(110, 900, 1700, 50, '7 of 11 doctors would use a clinician dashboard; 7 would join a pilot, 3 maybe.', 34),
+        text(110, 960, 1700, 40, 'Small convenience sample (11 doctors, 3 patients or family). Indicates acceptability, not clinical efficacy.', 24, MUTED),
+    ),))
 
-    out.append((frame(7, 'Business · planning estimates', 'Clinics pay per patient',
+    out.append((frame(7, 'Business model · projections', 'Clinic subscription model',
         rect(110, 380, 820, 560, BG2),
-        label(160, 420, 'Price'),
-        text(160, 475, 420, 110, '₹299', 96, BONE, DISPLAY), text(530, 505, 380, 80, 'per patient per month, paid by the clinic', 28, MUTED),
-        text(160, 625, 420, 110, '₹149', 96, BONE, DISPLAY), text(530, 655, 380, 80, 'per month insole lease (or ₹3,999 to buy)', 28, MUTED),
-        text(160, 775, 420, 110, '≈37%', 96, ACCENT, DISPLAY), text(530, 805, 380, 80, 'margin per patient, payback in about 10 months', 28, MUTED),
+        label(160, 420, 'Unit economics'),
+        text(160, 475, 420, 110, '₹299', 96, BONE, DISPLAY), text(530, 505, 380, 80, 'per patient per month, billed to the clinic', 28, MUTED),
+        text(160, 625, 420, 110, '₹149', 96, BONE, DISPLAY), text(530, 655, 380, 80, 'monthly insole lease (or ₹3,999 purchase)', 28, MUTED),
+        text(160, 775, 420, 110, '≈37%', 96, ACCENT, DISPLAY), text(530, 805, 380, 80, 'contribution margin; hardware payback about 10 months', 28, MUTED),
         rect(990, 380, 820, 150, COBALT), text(1030, 405, 340, 100, '26.4M', 76, BONE, DISPLAY),
-        text(1390, 418, 390, 90, 'Indians with diabetes and nerve damage', 28),
+        text(1390, 418, 390, 90, 'TAM: diabetes with neuropathy, India', 28),
         rect(990, 550, 820, 150, PLUM), text(1030, 575, 340, 100, '4.5M', 76, BONE, DISPLAY),
-        text(1390, 588, 390, 90, 'diagnosed and near partner clinics', 28),
+        text(1390, 588, 390, 90, 'SAM: diagnosed, within clinic reach', 28),
         rect(990, 720, 820, 220, GREEN), text(1030, 748, 340, 100, '45K', 76, BONE, DISPLAY),
-        text(1390, 760, 390, 90, 'patients, our 5-year target', 28),
-        text(1030, 868, 750, 50, '≈ ₹16 crore a year from subscriptions', 32),
-        text(110, 975, 1700, 40, 'Patients we surveyed leaned to ₹2,000 or less per pair, so the lease matters. Sizes rest on our assumptions.', 24, MUTED),
-    ), "45 s. Clinics pay a monthly fee per monitored patient and the patient leases the insole. "
-       "Of about 26 million Indians with diabetes and nerve damage, we aim at 45 thousand in five years, about 16 crore a year. "
-       "Others sell smart mats, socks and insoles; ours is built for India: low price, Hindi, family in the loop. "
-       "These are estimates, not sales."))
+        text(1390, 760, 390, 90, 'SOM: patients in five years', 28),
+        text(1030, 868, 750, 50, '≈ ₹16 crore annual recurring revenue', 32),
+        text(110, 975, 1700, 40, 'Team estimates. Surveyed patients preferred ≤ ₹2,000 per pair, which favours leasing.', 24, MUTED),
+    ),))
 
-    out.append((frame(8, 'What we need', 'Help us run a pilot',
-        *card(110, 380, 540, 460, COBALT, '1', 'Two or three diabetic foot clinics, with ethics approval', 'Partners', 130),
-        *card(690, 380, 540, 460, GREEN, '2', 'Funding and a footwear maker for a thin, low-cost insole', 'Hardware', 130),
-        *card(1270, 380, 540, 460, PLUM, '3', 'Test our readings and vibration check against clinic tools', 'Validation', 130),
-        text(110, 890, 1700, 80, 'CATCH IT BEFORE IT OPENS.', 60, BONE, DISPLAY),
-        text(110, 980, 1700, 40, 'FootGuard 360 AI is a concept prototype, not a medical device.', 24, MUTED),
-    ), "30 s. We are asking for pilot clinics, support to build the thin insole, and a chance to test it properly. "
-       "Thank you."))
-    return out
+    out.append((frame(8, 'Next phase', 'Pilot and validation',
+        *card(110, 380, 540, 460, COBALT, '1', 'Ethics-approved pilot at two or three diabetic foot clinics', 'Clinical', 130),
+        *card(690, 380, 540, 460, GREEN, '2', 'Low-profile insole engineering with a footwear manufacturer', 'Hardware', 130),
+        *card(1270, 380, 540, 460, PLUM, '3', 'Validation against biothesiometry and infrared thermometry', 'Validation', 130),
+        text(110, 890, 1700, 80, 'EARLIER DETECTION. TIMELY OFFLOADING.', 60, BONE, DISPLAY),
+        text(110, 980, 1700, 40, 'Concept prototype. Screening aid, not a diagnostic device.', 24, MUTED),
+    ),))
+    qr_site, qr_repo = ASSETS / 'qr_site.png', ASSETS / 'qr_repo.png'
+    refs = '\n'.join(f'{i}.  {x}' for i, x in enumerate(REFERENCES, 1))
+    out.append(([
+        text(110, 52, 600, 50, 'FOOTGUARD 360 AI', 30, BONE, DISPLAY),
+        text(1610, 56, 200, 40, '09 / 09', 20, MUTED, align='r', space=2),
+        text(110, 150, 1000, 150, 'THANK YOU', 120, BONE, DISPLAY, line=1.08),
+        label(110, 350, 'References and research', ACCENT),
+        text(110, 405, 1010, 620, refs, 23, MUTED, line=1.45),
+        rect(1190, 150, 620, 410, BG2), image(1230, 190, 250, 250, qr_site),
+        text(1510, 200, 280, 60, 'WEBSITE', 44, BONE, DISPLAY),
+        text(1510, 275, 270, 200, 'Product, research and sources', 26, MUTED),
+        text(1230, 475, 560, 70, SITE.removeprefix('https://'), 25, ACCENT),
+        rect(1190, 590, 620, 410, BG2), image(1230, 630, 250, 250, qr_repo),
+        text(1510, 640, 280, 60, 'GITHUB', 44, BONE, DISPLAY),
+        text(1510, 715, 270, 200, 'Source code, firmware and documentation', 26, MUTED),
+        text(1230, 915, 560, 70, REPO.removeprefix('https://'), 25, ACCENT),
+    ],))
+    return [(items[0], f'{secs} s. {script}') for items, (_, secs, script) in zip(out, SCRIPT)]
 
 
 # ---------------- PowerPoint ----------------
@@ -211,6 +243,8 @@ def build_pptx(deck, path):
 # ---------------- stills from the video composition ----------------
 async def stills():
     ASSETS.mkdir(exist_ok=True)
+    for name, url in (('qr_site', SITE), ('qr_repo', REPO)):
+        segno.make(url, error='m').save(ASSETS / f'{name}.png', scale=20, border=3, dark='#191919', light='#fbf8f3')
     async with async_playwright() as p:
         b = await p.chromium.launch(channel='chrome')
         pg = await b.new_page(viewport={'width': 1920, 'height': 1080})
@@ -225,6 +259,12 @@ async def stills():
 
 
 if __name__ == '__main__':
+    write_script()
     asyncio.run(stills())
-    build_pptx(slides(), HERE / 'FootGuard360-pitch.pptx')
-    print('wrote', HERE / 'FootGuard360-pitch.pptx')
+    deck, target = slides(), HERE / 'FootGuard360-pitch.pptx'
+    try:
+        build_pptx(deck, target)
+    except PermissionError:  # the deck is open in PowerPoint
+        target = HERE / 'FootGuard360-pitch-v2.pptx'
+        build_pptx(deck, target)
+    print('wrote', target)
