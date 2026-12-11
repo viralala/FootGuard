@@ -4,7 +4,7 @@
 // tasteful placeholder card stays in place.
 //
 // When the video exists: nothing is requested until the card is near the viewport (preload="none"), it then
-// autoplays muted and loops while at least half visible, pauses when scrolled away, and shows native controls
+// autoplays (with sound when the browser allows it, see below) and loops while at least half visible, pauses when scrolled away, and shows native controls
 // on hover or focus. Under prefers-reduced-motion it does not autoplay.
 
 export async function initDemoVideo() {
@@ -34,10 +34,47 @@ export async function initDemoVideo() {
     video.addEventListener('error', () => root.classList.remove('is-ready'), { once: true });
     video.load();
   };
-  const play = () => {
-    const p = video.play();
-    if (p && p.catch) p.catch(() => {});
+  // Sound: try to start WITH sound. Browsers only allow that after the visitor has interacted with the site, so
+  // if it is refused we play muted, show a "Sound on" pill, and unmute on the first click / tap / key anywhere.
+  // If the visitor mutes it themselves (player controls), we leave it muted.
+  let wantSound = true;
+  let expectMuted = false; // the muted state we set ourselves (volumechange fires later, asynchronously)
+  const pill = document.createElement('button');
+  pill.type = 'button';
+  pill.className = 'demo__sound';
+  pill.textContent = 'Sound on';
+  pill.hidden = true;
+  root.appendChild(pill);
+  const setMuted = (m) => {
+    expectMuted = m;
+    video.muted = m;
+    pill.hidden = !(m && wantSound);
   };
+  video.addEventListener('volumechange', () => {
+    if (video.muted === expectMuted) return; // our own change
+    wantSound = !video.muted;
+    pill.hidden = true;
+  });
+  const play = () => {
+    setMuted(!wantSound);
+    const p = video.play();
+    if (p && p.catch)
+      p.catch(() => {
+        setMuted(true); // refused with sound: muted autoplay instead
+        const q = video.play();
+        if (q && q.catch) q.catch(() => {});
+      });
+  };
+  const unmute = () => {
+    if (!armed || !wantSound || !video.muted) return;
+    setMuted(false);
+    if (video.paused) play();
+  };
+  pill.addEventListener('click', (e) => {
+    e.stopPropagation();
+    unmute();
+  });
+  ['pointerdown', 'keydown', 'touchstart'].forEach((ev) => window.addEventListener(ev, unmute, { passive: true }));
 
   video.addEventListener('play', () => root.classList.add('is-playing'));
   video.addEventListener('pause', () => root.classList.remove('is-playing'));
