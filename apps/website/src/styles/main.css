@@ -2841,3 +2841,8 @@ html.fg-loading:has(.fg-bars.is-intro)::before {
 .model { margin: 0; border: 1px solid var(--line-2); border-radius: var(--r-lg); background: var(--bg-2); overflow: hidden; box-shadow: 0 30px 60px -40px rgba(0, 0, 0, 0.55); }
 .model__bar { display: flex; justify-content: space-between; gap: 12px; padding: 12px 16px; border-bottom: 1px solid var(--line); color: var(--fg-3); }
 .model__img { display: block; width: 100%; max-width: 640px; height: auto; margin: 0 auto; }
+
+.model-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); gap: 20px; align-items: stretch; }
+.model-grid .model { display: flex; flex-direction: column; }
+.model-grid .model__img { max-width: none; flex: 1; min-height: 0; object-fit: contain; background: #eef1f8; }
+@media (max-width: 800px) { .model-grid { grid-template-columns: 1fr; } }
