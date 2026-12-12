@@ -3,14 +3,12 @@ import { mountLayout } from './layout.js';
 import { renderAll } from './render.js';
 import { initMotion, prefersReduced } from './motion.js';
 import { mountLoader } from './loader.js';
-import { initDemoVideo } from './demo.js';
 import { initCommitHistory } from './commits.js';
 
 // layout first (it injects the four bars), then the loader covers the page; the page entrance (initMotion) waits for it
 mountLayout();
 const loaded = mountLoader();
 renderAll();
-initDemoVideo();
 initCommitHistory();
 
 /* pricing: monthly / yearly switch (yearly = monthly x 12, plain arithmetic) */
